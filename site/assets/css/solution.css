@@ -58,12 +58,12 @@
 /* Pinned mode: desktop, JS, motion allowed */
 @media (min-width: 1068px) and (prefers-reduced-motion: no-preference) {
   .js .journey-track { height: 460vh; }
+  /* The stage is as tall as its content and sticks under the nav while the track scrolls */
   .js .journey-stage {
-    position: sticky; top: var(--nav-h);
-    height: calc(100svh - var(--nav-h));
-    display: flex; align-items: center;
+    position: sticky; top: calc(var(--nav-h) + clamp(16px, 4vh, 40px));
+    padding-block: clamp(16px, 3vh, 32px);
   }
-  .js .journey-stage > .wrap { display: flex; flex-direction: column; gap: clamp(28px, 4.5vh, 48px); }
+  .js .journey-stage > .wrap { display: flex; flex-direction: column; gap: clamp(20px, 3vh, 32px); }
 
   .js .timeline { display: block; position: relative; max-width: 760px; width: 100%; margin-inline: auto; }
   .js .timeline ol { position: relative; display: flex; justify-content: space-between; }
@@ -92,7 +92,7 @@
   .js .stop .stop-screen .browser { transform: scale(.975); transition: transform .8s var(--ease-out); }
   .js .stop.is-on .stop-screen .browser { transform: none; }
   .js .stop-n { display: none; }
-  .js .journey-after { padding-block-start: 0; margin-block-start: var(--after-pull, 0px); }
+  .js .journey-after { padding-block-start: clamp(48px, 6vw, 72px); }
 }
 
 /* Screens inside the journey */
