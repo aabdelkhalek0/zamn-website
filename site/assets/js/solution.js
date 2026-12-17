@@ -81,7 +81,18 @@
     setStop(Math.min(n - 1, Math.floor(p * n)));
     line?.style.setProperty('--p', clamp01((p * n - 0.5) / (n - 1)).toFixed(3));
   };
+  // The pinned stage is a full viewport tall with its content centred; when it unpins,
+  // pull the button up over the empty half so the gap above it matches the gap below.
+  const stage = $('.journey-stage');
+  const after = $('.journey-after');
+  const fitAfter = () => {
+    if (!stage || !after) return;
+    if (!pinned.matches) { after.style.removeProperty('--after-pull'); return; }
+    const free = (stage.clientHeight - $('.wrap', stage).offsetHeight) / 2;
+    after.style.setProperty('--after-pull', `${Math.round(56 - free)}px`);
+  };
   const resetJourney = () => {
+    fitAfter();
     current = -1;
     if (pinned.matches) { updateJourney(); return; }
     stops.forEach((s) => { s.toggleAttribute('inert', false); s.setAttribute('aria-hidden', 'false'); });
@@ -118,7 +129,7 @@
     updateJourney();
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  addEventListener('resize', updateJourney);
+  addEventListener('resize', () => { fitAfter(); updateJourney(); });
 
   resetJourney();
   onScroll();

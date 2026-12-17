@@ -15,8 +15,8 @@
 }
 
 /* A customer's academy site: always rendered light, like a real website */
-.hero-screen { aspect-ratio: 16 / 8.6; background: #fff; color: #1d1d1f; overflow: hidden; }
-.acad { --brand: #0f7b6c; height: 100%; display: flex; flex-direction: column; font-size: clamp(.625rem, .45rem + .4vw, .875rem); line-height: 1.45; }
+.hero-screen { background: #fff; color: #1d1d1f; overflow: hidden; }
+.acad { --brand: #0f7b6c; display: flex; flex-direction: column; font-size: clamp(.625rem, .45rem + .4vw, .875rem); line-height: 1.45; }
 .acad-bar { display: flex; align-items: center; gap: 14px; padding: 1.1em 1.8em; border-bottom: 1px solid #eee; }
 .acad-logo { width: 2.4em; height: 2.4em; border-radius: .7em; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9em; }
 .acad-bar > b { font-weight: 700; }
@@ -26,7 +26,7 @@
 .acad-hero { padding: 2.2em 1.8em 1.6em; background: color-mix(in srgb, var(--brand) 8%, #fff); }
 .acad-t { font-size: 2em; font-weight: 700; line-height: 1.25; color: color-mix(in srgb, var(--brand) 60%, #000); }
 .acad-s { color: #4a5a58; margin-block-start: .4em; }
-.acad-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2em; padding: 1.4em 1.8em; flex: 1; }
+.acad-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2em; padding: 1.6em 1.8em 2em; align-items: start; }
 .course { display: flex; flex-direction: column; gap: .25em; min-width: 0; }
 .course b { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-block-start: .5em; }
 .course small { color: #6e6e73; font-size: .9em; }
@@ -41,7 +41,7 @@
 .course-img i { position: absolute; z-index: 1; inset-inline-start: .7em; top: .7em; font-style: normal; font-size: .85em; font-weight: 500; background: rgb(255 255 255 / .9); padding: .15em .7em; border-radius: 999px; }
 
 /* ---------- Learner journey ---------- */
-.journey { padding-block: var(--section) 0; }
+.journey { padding-block: var(--section); }
 .journey-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-block-end: clamp(40px, 5vw, 64px); }
 
 .timeline { display: none; }
@@ -92,7 +92,7 @@
   .js .stop .stop-screen .browser { transform: scale(.975); transition: transform .8s var(--ease-out); }
   .js .stop.is-on .stop-screen .browser { transform: none; }
   .js .stop-n { display: none; }
-  .js .journey-after { padding-block-start: 0; margin-block-start: calc(-1 * clamp(24px, 4vh, 48px)); }
+  .js .journey-after { padding-block-start: 0; margin-block-start: var(--after-pull, 0px); }
 }
 
 /* Screens inside the journey */
@@ -122,7 +122,7 @@
 .buy-btn { display: block; text-align: center; background: var(--action); color: #fff; font-weight: 500; padding: .75em; border-radius: 999px; }
 
 /* 2 — enrollments */
-.ui-enroll { display: flex; flex-direction: column; gap: 1em; }
+.ui-enroll { display: flex; flex-direction: column; justify-content: center; gap: 1em; }
 .ui-enroll .ui-top { display: flex; align-items: center; justify-content: space-between; }
 .enroll { display: flex; flex-direction: column; gap: .6em; }
 .enroll li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: .9em; align-items: center; background: var(--card); border-radius: 1em; padding: .8em 1em; }
@@ -283,6 +283,8 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1067px) {
+  /* Journey not pinned: each screen takes its own content height */
+  .jscreen:has(.ui-buy), .jscreen:has(.ui-enroll), .jscreen:has(.ui-cert) { aspect-ratio: auto; }
   .sols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -294,11 +296,11 @@
   .bento { grid-template-columns: minmax(0, 1fr); }
   .bn-big { grid-column: auto; }
   .proof-cards { grid-template-columns: minmax(0, 1fr); }
-  .hero-screen { aspect-ratio: 4 / 3.4; }
   .acad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .acad-grid .course:nth-child(n+3) { display: none; }
   .acad-t { font-size: 1.6em; }
   .jscreen { aspect-ratio: 4 / 3.6; }
+  .ui-buy .course-img.big { aspect-ratio: 16 / 7; }
   .ui-buy, .ui-cert { grid-template-columns: minmax(0, 1fr); }
   .ui-buy .buy-course ul, .cohort { display: none; }
   .ui-lesson { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
