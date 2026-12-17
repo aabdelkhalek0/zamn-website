@@ -55,11 +55,10 @@
   /* ---------- Product tabs (deep-linkable: #websites, #classrooms, #nelc) ---------- */
   const tabs = $$('[role="tab"]');
   const panels = $$('.panel');
-  const ind = $('.products-ind');
   const descs = $$('[data-desc]');
   let active = null;
 
-  const selectTab = (key, { focus = false, push = true } = {}) => {
+  const selectTab = (key, { focus = false } = {}) => {
     const i = tabs.findIndex((t) => t.dataset.tab === key);
     if (i < 0 || key === active) return;
     const first = active === null;
@@ -69,7 +68,6 @@
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
     });
-    ind?.style.setProperty('--i', i);
     descs.forEach((d) => { d.hidden = d.dataset.desc !== key; });
     panels.forEach((p) => {
       const on = p.id === key;
@@ -77,7 +75,6 @@
       p.classList.toggle('is-entering', on && !first && !reduceMotion.matches);
     });
     if (focus) tabs[i].focus();
-    if (push && !first) history.replaceState(null, '', `#${key}`);
     layoutCompare();
     updateBar();
   };
@@ -96,44 +93,62 @@
     const h = location.hash.slice(1);
     return tabs.some((t) => t.dataset.tab === h) ? h : null;
   };
-  addEventListener('hashchange', () => { const h = fromHash(); if (h) selectTab(h, { push: false }); });
+  addEventListener('hashchange', () => { const h = fromHash(); if (h) selectTab(h); });
 
-  /* ---------- Billing: monthly / yearly with a short count ---------- */
+  /* ---------- Billing + currency: one state for the whole page ----------
+     Every amount carries its monthly riyal price (data-m). Dollar prices use the
+     fixed peg (3.75) rounded to whole dollars; yearly stays 10 x monthly. */
+  const PEG = 3.75;
+  const state = { billing: 'y', cur: 'sar' };
+  try { if (localStorage.getItem('zamn-cur') === 'usd') state.cur = 'usd'; } catch (e) {}
+  const monthly = (m) => (state.cur === 'usd' ? Math.round(m / PEG) : m);
+  const amount = (kind, m) => {
+    const b = monthly(m);
+    return { m: b, y: b * 10, was: b * 12, eq: Math.round((b * 10) / 12) }[kind];
+  };
+  const curLabel = () => (state.cur === 'usd' ? 'دولار' : 'ر.س');
+  const money = (kind, m) => `${fmt(amount(kind, m))} ${curLabel()}`;
+
   const animateNum = (el, to) => {
     const from = Number(el.textContent.replace(/,/g, '')) || 0;
     if (reduceMotion.matches || from === to) { el.textContent = fmt(to); return; }
     const t0 = performance.now(), dur = 320;
     const tick = (now) => {
       const p = Math.min(1, (now - t0) / dur);
-      const e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(from + (to - from) * e);
+      el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - p, 3)));
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   };
-  const setBilling = (panel, mode) => {
-    panel.dataset.billingState = mode;
-    $$('[data-billing]', panel).forEach((b) => b.setAttribute('aria-checked', String(b.dataset.billing === mode)));
-    $$('[data-m]', panel).forEach((p) => {
-      const num = $('[data-num]', p);
-      const per = $('[data-per]', p);
-      if (num) animateNum(num, Number(mode === 'm' ? p.dataset.m : p.dataset.y));
-      if (per) per.textContent = mode === 'm' ? '/ شهر' : '/ سنة';
+  const render = () => {
+    root.dataset.billingState = state.billing;
+    $$('[data-billing]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.billing === state.billing)));
+    $$('[data-currency]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.currency === state.cur)));
+    $$('.fx-note').forEach((n) => { n.hidden = state.cur !== 'usd'; });
+    $$('.price[data-m], .cmp-price[data-m]').forEach((p) => {
+      const m = Number(p.dataset.m);
+      animateNum($('[data-num]', p), amount(state.billing, m));
+      $('[data-cur]', p).textContent = curLabel();
+      $('[data-per]', p).textContent = state.billing === 'm' ? '/ شهر' : '/ سنة';
     });
+    $$('[data-money]').forEach((el) => { el.textContent = money(el.dataset.money, Number(el.dataset.m)); });
   };
-  $$('.billing').forEach((group) => {
-    const panel = group.closest('.panel');
-    const btns = $$('button', group);
-    btns.forEach((b, i) => {
-      b.addEventListener('click', () => setBilling(panel, b.dataset.billing));
-      b.addEventListener('keydown', (e) => {
-        if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-        e.preventDefault();
-        const n = btns[(i + 1) % btns.length];
-        n.focus(); setBilling(panel, n.dataset.billing);
+  const wireSeg = (sel, key, attr, persist) => {
+    $$(sel).forEach((group) => {
+      const btns = $$('button', group);
+      btns.forEach((b, i) => {
+        b.addEventListener('click', () => { state[key] = b.dataset[attr]; if (persist) persist(); render(); });
+        b.addEventListener('keydown', (e) => {
+          if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+          e.preventDefault();
+          const n = btns[(i + 1) % btns.length];
+          n.focus(); n.click();
+        });
       });
     });
-  });
+  };
+  wireSeg('.billing', 'billing', 'billing');
+  wireSeg('.currency', 'cur', 'currency', () => { try { localStorage.setItem('zamn-cur', state.cur); } catch (e) {} });
 
   /* ---------- Classrooms: seat finder ---------- */
   const seatBtns = $$('.seg [data-seats]');
@@ -237,6 +252,7 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
   /* ---------- Start ---------- */
-  selectTab(fromHash() || 'websites', { push: false });
+  selectTab(fromHash() || 'websites');
+  if (state.cur !== 'sar') render();
   onScroll();
 })();
