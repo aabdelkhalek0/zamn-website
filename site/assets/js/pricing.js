@@ -200,18 +200,36 @@
       const keep = new Set(selects.map((s) => s.value));
       $$('thead [data-c]', table).forEach((th) => th.classList.toggle('on', keep.has(th.dataset.c)));
       $$('tbody tr:not(.cmp-gh)', table).forEach((tr) => {
-        $$('td', tr).forEach((td, j) => td.classList.toggle('on', keep.has(String(j))));
+        const shown = [];
+        $$('td', tr).forEach((td, j) => {
+          const on = keep.has(String(j));
+          td.classList.toggle('on', on);
+          if (on) shown.push(td.innerHTML.trim());
+        });
+        // "Only differences" in pair mode compares the two plans on screen, not all plans
+        tr.classList.toggle('pair-same', shown.length === 2 && shown[0] === shown[1]);
+      });
+      $$('.cmp-group', table).forEach((g) => {
+        const rows = $$('tr:not(.cmp-gh)', g);
+        g.classList.toggle('pair-allsame', rows.length > 0 && rows.every((r) => r.classList.contains('pair-same')));
       });
     };
     selects.forEach((s, k) => s.addEventListener('change', () => {
       // Never compare a plan with itself
       if (selects[0].value === selects[1].value) selects[1 - k].value = String((Number(s.value) + 1) % cols);
+      // Columns keep table order, so keep the pickers in that order too (first picker = first column)
+      if (Number(selects[0].value) > Number(selects[1].value)) {
+        const v = selects[0].value; selects[0].value = selects[1].value; selects[1].value = v;
+      }
       applyPair();
     }));
+    const groupHeads = $$('.cmp-gh th', table);
     cmp._layout = () => {
       const pair = innerWidth < (cols > 3 ? 900 : 640);
       table.classList.toggle('is-pair', pair);
       $('.cmp-pick', cmp).hidden = !pair;
+      // Group rows span every column; in pair mode hidden columns would still take width
+      groupHeads.forEach((th) => { th.colSpan = pair ? 3 : cols + 1; });
       if (pair) applyPair();
     };
   });
