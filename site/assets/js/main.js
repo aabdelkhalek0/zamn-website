@@ -161,6 +161,13 @@
     });
   });
 
+  /* ---------- Story scene 1: try a brand color ---------- */
+  const identity = $('.ui-identity');
+  $$('.swatch', identity).forEach((b) => b.addEventListener('click', () => {
+    identity.style.setProperty('--brand', b.dataset.color);
+    $$('.swatch', identity).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+
   /* ---------- Showcase marquee: duplicate rows for a seamless loop ---------- */
   $$('.marquee-row, .logo-row').forEach((row) => {
     $$(':scope > li', row).forEach((li) => {
