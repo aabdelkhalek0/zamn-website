@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="صورة افتراضية">
+  <defs><clipPath id="c"><circle cx="48" cy="48" r="48"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="96" height="96" fill="#dcebff"/>
+    <!-- thobe / shoulders -->
+    <path d="M10 96c2-18 17-28 38-28s36 10 38 28Z" fill="#ffffff"/>
+    <path d="M42 68h12l-6 12Z" fill="#e6edf5"/>
+    <!-- neck -->
+    <path d="M41 58h14v10c0 3-3 6-7 6s-7-3-7-6Z" fill="#d7a37f"/>
+    <!-- head -->
+    <ellipse cx="48" cy="42" rx="15" ry="17" fill="#e2b08c"/>
+    <!-- hair -->
+    <path d="M33 40c-1-12 6-20 15-20s16 8 15 20c-2-6-6-9-15-9s-13 3-15 9Z" fill="#2f241e"/>
+    <!-- beard -->
+    <path d="M34 46c1 10 7 16 14 16s13-6 14-16c-2 5-6 7-8 7-2-2-4-3-6-3s-4 1-6 3c-2 0-6-2-8-7Z" fill="#2f241e"/>
+  </g>
+</svg>

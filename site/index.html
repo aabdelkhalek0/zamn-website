@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>زامن | منصة واحدة لكل خدماتك الرقمية</title>
+  <meta name="description" content="أطلق منصتك على نطاقك الخاص وبِع دوراتك واستشاراتك ومنتجاتك الرقمية، ونظّم حجوزاتك وفصولك المباشرة، واستقبل المدفوعات من مكان واحد وبدون برمجة. جرّب زامن مجانًا 14 يومًا.">
+  <link rel="canonical" href="https://zamn.app/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zamn.app/">
+  <meta property="og:title" content="زامن | منصة واحدة لكل خدماتك الرقمية">
+  <meta property="og:description" content="دورات، وحجوزات واستشارات، ومنتجات رقمية، وفصول مباشرة، ومدفوعات. كلها من منصة واحدة باسمك.">
+  <meta property="og:image" content="https://framerusercontent.com/assets/fjRinmioUueoIIuCl0U37R9inLY.png">
+  <meta property="og:locale" content="ar_SA">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+
+  <link rel="preload" href="assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    /* Apply the saved theme before first paint to avoid a flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem('zamn-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://zamn.app/#organization",
+        "name": "زامن",
+        "alternateName": "Zamn",
+        "url": "https://zamn.app",
+        "logo": "https://framerusercontent.com/images/VWUNYsWb3CX8Uec7Tn1Fn2F0X0.png",
+        "foundingDate": "2020",
+        "areaServed": "SA",
+        "sameAs": [
+          "https://x.com/zamn_app",
+          "https://www.instagram.com/zamn_sa/",
+          "https://www.facebook.com/Zamnonline",
+          "https://www.linkedin.com/company/zamn/",
+          "https://www.youtube.com/@zamn_app"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "هل أحتاج إلى خبرة تقنية لإنشاء منصتي؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "لا. تنشئ حسابك وتجهّز منصتك في دقائق من لوحة تحكم واضحة، وفريق الدعم معك في كل خطوة." } },
+          { "@type": "Question", "name": "كم مدة التجربة المجانية؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "14 يومًا تجرّب فيها كل خدمات زامن، ثم تختار الخطة المناسبة لتفعيل منصتك." } },
+          { "@type": "Question", "name": "لمن صُمّم زامن؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "للمعاهد ومراكز التدريب، وللمدربين والمستشارين وصنّاع المحتوى، وللشركات والجمعيات التي تقدّم خدماتها رقميًا." } },
+          { "@type": "Question", "name": "كم تكلفة الاشتراك؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "نوفّر خططًا متدرّجة تناسب حجم أعمالك، ويمكنك الترقية في أي وقت. التفاصيل في صفحة الأسعار." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner wrap">
+      <a class="nav-logo" href="https://zamn.app/" aria-label="زامن، الصفحة الرئيسية">
+        <img src="assets/img/zamn-logo.webp" width="112" height="36" alt="زامن">
+      </a>
+
+      <nav class="nav-links" aria-label="الرئيسية">
+        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="solutions-panel">
+          الحلول
+          <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="nav-link" href="https://zamn.app/pricing">الأسعار</a>
+        <a class="nav-link" href="https://zamn.app/integrations">التكاملات</a>
+        <a class="nav-link" href="https://zamn.app/blog">المدونة</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="تبديل الوضع الفاتح والداكن">
+          <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="nav-link nav-signin" href="https://web.zamn.app/signin">تسجيل الدخول</a>
+        <a class="btn btn-primary btn-sm" href="https://web.zamn.app/signup">ابدأ مجانًا</a>
+        <button class="icon-btn nav-burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="فتح القائمة">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Solutions panel (desktop) -->
+    <div class="mega" id="solutions-panel" hidden>
+      <div class="wrap mega-grid">
+        <div class="mega-col">
+          <p class="mega-title">التعليم والتدريب</p>
+          <a href="https://zamn.app/educational-platforms">المنصات التعليمية</a>
+          <a href="https://zamn.app/e-learning-management">الدبلومات والبرامج الطويلة</a>
+          <a href="https://zamn.app/online-training">الدورات القصيرة</a>
+          <a href="https://zamn.app/virtual-classroom">الفصول الافتراضية</a>
+          <a href="https://zamn.app/private-lessons">الدروس الخصوصية</a>
+        </div>
+        <div class="mega-col">
+          <p class="mega-title">البيع والخدمات</p>
+          <a href="https://zamn.app/reservations-and-appointments">الحجوزات والاستشارات</a>
+          <a href="https://zamn.app/digital-products">المنتجات الرقمية</a>
+          <a href="https://zamn.app/communities">المجتمعات</a>
+          <a href="https://zamn.app/zamn-pay">زامن باي</a>
+        </div>
+        <div class="mega-col">
+          <p class="mega-title">الأدوات</p>
+          <a href="https://zamn.app/ai">زامن AI</a>
+          <a href="https://zamn.app/page-builder">مصمّم المواقع</a>
+          <a href="https://zamn.app/connecting-with-marketing-platforms">أدوات التسويق</a>
+          <a href="https://zamn.app/cloud-storage">التخزين السحابي</a>
+          <a href="https://zamn.app/integrations">التكاملات</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="wrap">
+        <p class="mega-title">الحلول</p>
+        <a href="https://zamn.app/educational-platforms">المنصات التعليمية</a>
+        <a href="https://zamn.app/reservations-and-appointments">الحجوزات والاستشارات</a>
+        <a href="https://zamn.app/digital-products">المنتجات الرقمية</a>
+        <a href="https://zamn.app/virtual-classroom">الفصول الافتراضية</a>
+        <a href="https://zamn.app/ai">زامن AI</a>
+        <p class="mega-title">زامن</p>
+        <a href="https://zamn.app/pricing">الأسعار</a>
+        <a href="https://zamn.app/integrations">التكاملات</a>
+        <a href="https://zamn.app/blog">المدونة</a>
+        <a href="https://web.zamn.app/signin">تسجيل الدخول</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-copy">
+        <a class="hero-news" href="https://zamn.app/ai">
+          <span class="label-new">جديد</span>
+          زامن AI يكتب محتوى دورتك
+          <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <h1 id="hero-title" class="display">كل خدماتك الرقمية.<br>منصة واحدة، باسمك.</h1>
+        <p class="lede">بِع دوراتك واستشاراتك ومنتجاتك الرقمية، ونظّم حجوزاتك وفصولك المباشرة، واستقبل المدفوعات. كل ذلك على نطاقك الخاص، ومن دون برمجة.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://web.zamn.app/signup">ابدأ تجربتك المجانية</a>
+          <a class="link-arrow" href="https://zamn.app/demo">احجز عرضًا توضيحيًا
+            <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <p class="fineprint">14 يومًا مجانًا بكل الميزات.</p>
+      </div>
+
+      <div class="hero-proof">
+        <div class="marquee" id="showcase" aria-label="نماذج من منصات عملاء زامن">
+          <ul class="marquee-row row-a">
+            <li><a href="https://elaf-training.zamn.app/" rel="noopener"><img src="assets/showcase/s5.webp" width="640" height="444" loading="eager" decoding="async" alt="منصة معهد إيلاف العالي للتدريب"></a></li>
+            <li><a href="https://edufusion.zamn.app/" rel="noopener"><img src="assets/showcase/s13.webp" width="640" height="444" loading="eager" decoding="async" alt="منصة EduFusion للتدريب الطبي"></a></li>
+            <li><a href="https://training.leoron.com/" rel="noopener"><img src="assets/showcase/s6.webp" width="640" height="444" loading="eager" decoding="async" alt="منصة ليرون للتدريب"></a></li>
+            <li><a href="https://www.samiasaudiarabic.com/" rel="noopener"><img src="assets/showcase/s1.webp" width="640" height="444" loading="eager" decoding="async" alt="منصة Samia Saudi Arabic لتعليم اللهجة السعودية"></a></li>
+            <li><a href="https://online.jtraining.sa/" rel="noopener"><img src="assets/showcase/s8.webp" width="640" height="444" loading="eager" decoding="async" alt="منصة مركز جوهر للتدريب"></a></li>
+            <li><a href="https://www.cscstraining.sa/" rel="noopener"><img src="assets/showcase/s10.webp" width="640" height="444" loading="eager" decoding="async" alt="منصة مجلس الجمعيات للتدريب"></a></li>
+            <li><a href="https://alkhanfari.zamn.app/" rel="noopener"><img src="assets/showcase/s2.webp" width="640" height="444" loading="eager" decoding="async" alt="منصة نبض السياحة السعودية"></a></li>
+          </ul>
+          <ul class="marquee-row row-b">
+            <li><a href="https://www.abjadeyah.edu.sa/" rel="noopener"><img src="assets/showcase/s9.webp" width="640" height="444" loading="lazy" decoding="async" alt="منصة معهد أبجدية العالي للتدريب"></a></li>
+            <li><a href="https://uktc.zamn.app" rel="noopener"><img src="assets/showcase/s7.webp" width="640" height="444" loading="lazy" decoding="async" alt="منصة المركز البريطاني للتدريب والاستشارات"></a></li>
+            <li><a href="https://www.anashqalbi.com/" rel="noopener"><img src="assets/showcase/s4.webp" width="640" height="444" loading="lazy" decoding="async" alt="منصة مركز أنعش قلبي"></a></li>
+            <li><a href="https://ymaarik.zamn.app/" rel="noopener"><img src="assets/showcase/s3.webp" width="640" height="444" loading="lazy" decoding="async" alt="منصة يوسف المعارك"></a></li>
+            <li><a href="https://atyaf.zamn.app/" rel="noopener"><img src="assets/showcase/s11.webp" width="640" height="444" loading="lazy" decoding="async" alt="منصة مؤسسة أطياف المجتمع"></a></li>
+            <li><a href="https://thqif.zamn.app" rel="noopener"><img src="assets/showcase/s12.webp" width="640" height="444" loading="lazy" decoding="async" alt="منصة معهد روح التميز للتدريب"></a></li>
+          </ul>
+        </div>
+        <div class="wrap proof-bar">
+          <p class="proof-caption">منصات حقيقية لعملاء زامن، كل منصة بهويتها ونطاقها.</p>
+          <button type="button" class="marquee-toggle" aria-controls="showcase" aria-pressed="false">
+            <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/></svg>
+            <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+            <span>إيقاف الحركة</span>
+          </button>
+        </div>
+        <div class="wrap">
+          <dl class="numbers">
+            <div><dt>عميل يعمل على زامن</dt><dd>+800</dd></div>
+            <div><dt>منتج أطلقه عملاؤنا</dt><dd>+5,000</dd></div>
+            <div><dt>تقييم رضا العملاء من 5</dt><dd>4.7</dd></div>
+            <div><dt>نخدم عملاءنا منذ</dt><dd>2020</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. STORY (sticky, scroll-linked) ============ -->
+    <section class="story" id="how" aria-labelledby="story-title" data-scene="0">
+      <div class="story-track">
+        <div class="story-stage">
+          <div class="wrap story-grid">
+
+            <div class="story-copy">
+              <h2 id="story-title" class="kicker">من الفكرة إلى أول عملية بيع</h2>
+              <ol class="story-steps">
+                <li class="step" data-i="0">
+                  <span class="step-bar" aria-hidden="true"><i></i></span>
+                  <h3 class="statement">موقعك، على نطاقك.</h3>
+                  <p>اختر اسم منصتك وألوانك وشعارك، وصمّم صفحاتك بالسحب والإفلات. منصتك تظهر على نطاقك الخاص من اليوم الأول.</p>
+                </li>
+                <li class="step" data-i="1">
+                  <span class="step-bar" aria-hidden="true"><i></i></span>
+                  <h3 class="statement">أضف أي خدمة في دقائق.</h3>
+                  <p>دورات مسجّلة، وفصول مباشرة، واستشارات بالحجز، ومنتجات رقمية، ومجتمعات. تضيفها كلها بالخطوات نفسها.</p>
+                </li>
+                <li class="step" data-i="2">
+                  <span class="step-bar" aria-hidden="true"><i></i></span>
+                  <h3 class="statement">ادفع بالطريقة التي يفضّلها عميلك.</h3>
+                  <p>مدى وApple Pay والبطاقات وتمارا وتابي والتحويل البنكي، وأرباحك تُحوَّل إلى حسابك بشكل دوري.</p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="story-screen">
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="url"><svg width="10" height="12" viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M3 5V3.6a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="url-text" data-urls="academy.sa|academy.sa/admin/products|academy.sa/checkout">academy.sa</span></span>
+                </div>
+                <div class="screens">
+
+                  <!-- Scene 1: identity (built in code) -->
+                  <div class="screen ui-identity" data-i="0" aria-hidden="false">
+                    <div class="ui-panel">
+                      <p class="ui-h">هوية المنصة</p>
+                      <div class="ui-field"><span>اسم المنصة</span><b>أكاديمية المهارات</b></div>
+                      <div class="ui-field"><span>النطاق</span><b dir="ltr">academy.sa</b><em class="ui-ok">متصل</em></div>
+                      <div class="ui-field"><span>اللون الأساسي</span>
+                        <div class="swatches"><i style="--c:#0787ff"></i><i class="on" style="--c:#0f7b6c"></i><i style="--c:#b4532a"></i><i style="--c:#6b4fd8"></i><i style="--c:#1d1d1f"></i></div>
+                      </div>
+                      <div class="ui-field"><span>الشعار</span><div class="ui-logo">أم</div></div>
+                    </div>
+                    <div class="ui-preview" aria-hidden="true">
+                      <div class="pv-bar"><span class="pv-logo">أم</span><span class="pv-links"><i></i><i></i><i></i></span><span class="pv-btn"></span></div>
+                      <div class="pv-hero">
+                        <p class="pv-title">طوّر مهاراتك مع أكاديمية المهارات</p>
+                        <p class="pv-sub">دورات معتمدة، وفصول مباشرة، وشهادات فور الإتمام.</p>
+                        <span class="pv-cta">تصفّح الدورات</span>
+                      </div>
+                      <div class="pv-cards"><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+
+                  <!-- Scene 2: services list (built in code) -->
+                  <div class="screen ui-products" data-i="1" aria-hidden="true">
+                    <div class="ui-top"><p class="ui-h">المنتجات</p><span class="ui-add">+ منتج جديد</span></div>
+                    <ul class="prod-list">
+                      <li style="--k:0"><span class="tag t-course">دورة</span><b>أساسيات التسويق الرقمي</b><span class="meta">12 درسًا</span><span class="price">299 ر.س</span></li>
+                      <li style="--k:1"><span class="tag t-live">فصل مباشر</span><b>ورشة كتابة المحتوى</b><span class="meta">الخميس 8:00 م</span><span class="price">150 ر.س</span></li>
+                      <li style="--k:2"><span class="tag t-book">استشارة</span><b>جلسة استشارية فردية</b><span class="meta">45 دقيقة</span><span class="price">350 ر.س</span></li>
+                      <li style="--k:3"><span class="tag t-file">منتج رقمي</span><b>دليل خطة التسويق</b><span class="meta">ملف PDF</span><span class="price">49 ر.س</span></li>
+                      <li style="--k:4"><span class="tag t-comm">مجتمع</span><b>مجتمع المسوّقين</b><span class="meta">اشتراك شهري</span><span class="price">29 ر.س</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- Scene 3: real checkout -->
+                  <div class="screen ui-checkout" data-i="2" aria-hidden="true">
+                    <img src="assets/img/home-checkout-960.webp"
+                         srcset="assets/img/home-checkout-560.webp 560w, assets/img/home-checkout-960.webp 960w, assets/img/home-checkout-1600.webp 1600w"
+                         sizes="(min-width: 1068px) 640px, 92vw" width="1600" height="900" loading="lazy" decoding="async"
+                         alt="صفحة إتمام الطلب في زامن مع وسائل الدفع: مدى وApple Pay وVisa وMastercard وSTC Bank وتمارا وتابي والتحويل البنكي والمحفظة الإلكترونية">
+                    <div class="paid-callout" role="presentation">
+                      <span class="paid-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7.4 5.8 10 11 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span><b>تم استلام دفعة جديدة</b><small>450 ر.س عبر مدى</small></span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. SERVICES (carousel) ============ -->
+    <section class="services band" id="services" aria-labelledby="services-title">
+      <div class="services-pin">
+      <div class="services-stage">
+      <div class="wrap section-head split">
+        <h2 id="services-title" class="headline">كل ما تقدّمه،<br>في مكان واحد.</h2>
+        <a class="link-arrow" href="https://zamn.app/features">استكشف كل المزايا
+          <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="carousel" data-carousel>
+        <ul class="carousel-track" tabindex="0" aria-label="خدمات زامن">
+
+          <li class="svc">
+            <div class="svc-copy">
+              <h3 class="statement">الدورات والبرامج</h3>
+              <p>من دورة قصيرة إلى دبلوم كامل: وحدات، واختبارات، وشهادات تلقائية.</p>
+              <a class="link-arrow" href="https://zamn.app/educational-platforms">اعرف المزيد <span class="sr-only">عن الدورات والبرامج</span><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <div class="svc-media ui-course" aria-hidden="true">
+              <div class="course-video"><span class="play"></span><span class="course-time">12:40</span></div>
+              <p class="course-name">أساسيات التسويق الرقمي</p>
+              <div class="course-progress"><i style="--w:62%"></i></div>
+              <ul class="course-mods">
+                <li class="done">مقدمة في التسويق</li>
+                <li class="done">فهم جمهورك</li>
+                <li class="now">صناعة المحتوى</li>
+                <li>اختبار الوحدة</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc-copy">
+              <h3 class="statement">الفصول المباشرة</h3>
+              <p>بث من المتصفح بسبورة تفاعلية، وحتى 8 ورش فرعية، وتسجيل تلقائي للجلسات.</p>
+              <a class="link-arrow" href="https://zamn.app/virtual-classroom">اعرف المزيد <span class="sr-only">عن الفصول المباشرة</span><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <div class="svc-media ui-live" aria-hidden="true">
+              <div class="live-top"><span class="live-dot">مباشر</span><span>ورشة كتابة المحتوى</span></div>
+              <div class="live-grid">
+                <span class="tile main"><b>المدرّب</b></span>
+                <span class="tile" style="--h:28"><b>سارة</b></span>
+                <span class="tile" style="--h:200"><b>خالد</b></span>
+                <span class="tile" style="--h:150"><b>نورة</b></span>
+              </div>
+              <div class="live-controls"><i></i><i></i><i class="end"></i><i></i></div>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc-copy">
+              <h3 class="statement">الحجوزات والاستشارات</h3>
+              <p>حدّد أوقاتك المتاحة، ودع عملاءك يحجزون ويدفعون مسبقًا، مع تذكير تلقائي.</p>
+              <a class="link-arrow" href="https://zamn.app/reservations-and-appointments">اعرف المزيد <span class="sr-only">عن الحجوزات والاستشارات</span><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <div class="svc-media shot-light">
+              <img src="assets/img/booking-main-960.webp" srcset="assets/img/booking-main-560.webp 560w, assets/img/booking-main-960.webp 960w" sizes="(min-width: 734px) 420px, 80vw" width="960" height="920" loading="lazy" decoding="async" alt="صفحة حجز المواعيد في زامن تعرض الأوقات المتاحة والمحجوزة ليومين">
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc-copy">
+              <h3 class="statement">المنتجات الرقمية</h3>
+              <p>كتب وقوالب وملفات وتسجيلات، تُسلَّم لعميلك تلقائيًا فور الدفع.</p>
+              <a class="link-arrow" href="https://zamn.app/digital-products">اعرف المزيد <span class="sr-only">عن المنتجات الرقمية</span><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <div class="svc-media ui-store" aria-hidden="true">
+              <div class="item"><span class="cover c1">PDF</span><b>دليل خطة التسويق</b><span>49 ر.س</span></div>
+              <div class="item"><span class="cover c2">قالب</span><b>قالب تقويم المحتوى</b><span>29 ر.س</span></div>
+              <div class="item"><span class="cover c3">فيديو</span><b>تسجيل ويبنار النمو</b><span>79 ر.س</span></div>
+              <div class="item"><span class="cover c4">حزمة</span><b>الحزمة الكاملة</b><span>129 ر.س</span></div>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc-copy">
+              <h3 class="statement">المجتمعات</h3>
+              <p>مساحة نقاش خاصة لطلابك وعملائك، مرتبطة بدوراتك واشتراكاتك.</p>
+              <a class="link-arrow" href="https://zamn.app/communities">اعرف المزيد <span class="sr-only">عن المجتمعات</span><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <div class="svc-media shot-light crop-top">
+              <img src="assets/img/community-feed-960.webp" srcset="assets/img/community-feed-560.webp 560w, assets/img/community-feed-960.webp 960w" sizes="(min-width: 734px) 420px, 80vw" width="960" height="1121" loading="lazy" decoding="async" alt="نقاش داخل مجتمع على زامن مع ردود الأعضاء والإعجابات">
+            </div>
+          </li>
+
+        </ul>
+
+        <div class="carousel-controls">
+          <button type="button" class="ctrl-btn" data-dir="prev" aria-label="السابق">
+            <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2.5 2 8 8l-5.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="ctrl-btn" data-dir="next" aria-label="التالي">
+            <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M7.5 2 2 8l5.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="carousel-progress" aria-hidden="true"><i></i></div>
+      </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. AI ============ -->
+    <section class="ai" id="ai" aria-labelledby="ai-title">
+      <div class="wrap ai-grid">
+        <div class="ai-copy">
+          <p class="kicker">زامن AI</p>
+          <h2 id="ai-title" class="headline">دورتك القادمة،<br>مكتوبة في دقيقة.</h2>
+          <p class="lede">اكتب موضوع دورتك، ويقترح زامن AI الوحدات والدروس والاختبارات. ثم يساعدك في تصحيح الواجبات والرد على أسئلة طلابك.</p>
+          <a class="link-arrow" href="https://zamn.app/ai">تعرّف على زامن AI
+            <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="ai-demo" data-ai aria-label="مثال: زامن AI ينشئ مخطط دورة">
+          <div class="ai-prompt">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9L12 2.5Zm6.5 12 .9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6Z" fill="currentColor"/></svg>
+            <span class="ai-typed" data-text="أساسيات التسويق الرقمي للمبتدئين"></span><span class="caret" aria-hidden="true"></span>
+          </div>
+          <ol class="ai-out">
+            <li><b>الوحدة 1</b><span>ما هو التسويق الرقمي؟</span><em>3 دروس</em></li>
+            <li><b>الوحدة 2</b><span>بناء شخصية العميل</span><em>4 دروس</em></li>
+            <li><b>الوحدة 3</b><span>صناعة محتوى يجذب الانتباه</span><em>5 دروس</em></li>
+            <li><b>الوحدة 4</b><span>الإعلانات وقياس النتائج</span><em>4 دروس</em></li>
+            <li class="quiz"><b>اختبار نهائي</b><span>20 سؤالًا بتصحيح تلقائي</span><em>جاهز</em></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. TRUST ============ -->
+    <section class="trust" aria-labelledby="trust-title">
+      <div class="wrap trust-grid">
+        <div class="trust-copy">
+          <h2 id="trust-title" class="headline">جاهزة لأعلى المعايير.</h2>
+          <p class="lede">زامن موثّقة من المركز الوطني للتعليم الإلكتروني والمركز السعودي للأعمال، ومصمّمة لتحمي محتواك وبيانات عملائك.</p>
+          <div class="badges">
+            <img src="assets/img/nelc.png" width="138" height="50" loading="lazy" alt="المركز الوطني للتعليم الإلكتروني">
+            <img src="assets/img/sbc.png" width="208" height="50" loading="lazy" alt="المركز السعودي للأعمال">
+          </div>
+          <ul class="facts">
+            <li><b>حماية المحتوى</b><span>منع تسجيل الشاشة ونسخ النصوص وتحميل الملفات.</span></li>
+            <li><b>شهادات يمكن التحقق منها</b><span>كل شهادة تحمل رمز QR يؤكد صحتها.</span></li>
+            <li><b>صلاحيات لفريقك</b><span>أضف المدربين والإداريين وحدّد ما يراه كل منهم.</span></li>
+            <li><b>تقارير قابلة للتصدير</b><span>الحضور والأداء والمبيعات في ملفات جاهزة.</span></li>
+          </ul>
+        </div>
+
+        <div class="cert" aria-hidden="true">
+          <div class="cert-in">
+            <p class="cert-org">أكاديمية المهارات</p>
+            <p class="cert-type">شهادة إتمام</p>
+            <p class="cert-to">تُمنح إلى</p>
+            <p class="cert-name">ريم عبدالله</p>
+            <p class="cert-course">لإتمامها دورة «أساسيات التسويق الرقمي» بنجاح</p>
+            <div class="cert-foot">
+              <div class="qr"><svg viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 14h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zM8 0h1v1H8zm2 0h2v1h-2zM9 2h2v2H9zm-1 3h1v2H8zm3 0h2v1h-2zM8 8h2v1H8zm3 0h3v1h-3zm4 0h2v2h-2zm3 0h3v1h-3zM0 8h2v2H0zm3 1h3v1H3zm5 1h1v2H8zm2 1h3v1h-3zm5 1h1v3h-1zm2-1h2v2h-2zM1 11h2v2H1zm3 0h3v1H4zm4 2h2v1H8zm3 0h1v3h-1zm2 1h2v1h-2zm4 0h4v1h-4zM8 15h2v2H8zm5 1h3v1h-3zm5 0h1v2h-1zm2 1h1v4h-1zM9 18h3v1H9zm5 0h2v3h-2zm-6 2h4v1H8zm9 0h2v1h-2z"/></svg></div>
+              <div class="cert-verify"><b>تحقّق من الشهادة</b><span dir="ltr">academy.sa/verify</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap also">
+        <p class="also-title">وأيضًا</p>
+        <ul class="also-list">
+          <li>كوبونات وصفحات هبوط</li>
+          <li>تخزين سحابي</li>
+          <li>تطبيق للجوال</li>
+          <li>اختبارات تفاعلية H5P</li>
+          <li>حماية الاختبارات بـ Safe Exam Browser</li>
+        </ul>
+      </div>
+
+      <div class="integrations">
+        <div class="wrap integ-head">
+          <h3 class="statement">يتكامل مع أدواتك.</h3>
+          <a class="link-arrow" href="https://zamn.app/integrations">أكثر من 40 تكاملًا
+            <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="logo-marquee" aria-label="بعض التطبيقات التي يتكامل معها زامن">
+          <ul class="logo-row">
+            <li><span class="logo" role="img" aria-label="Apple Pay" style="--src:url(../logos/applepay.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Visa" style="--src:url(../logos/visa.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Mastercard" style="--src:url(../logos/mastercard.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Zoom" style="--src:url(../logos/zoom.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Google Meet" style="--src:url(../logos/googlemeet.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Microsoft Teams" style="--src:url(../logos/microsoftteams.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="YouTube" style="--src:url(../logos/youtube.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="WhatsApp" style="--src:url(../logos/whatsapp.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Calendly" style="--src:url(../logos/calendly.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Google Drive" style="--src:url(../logos/googledrive.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="SlideShare" style="--src:url(../logos/slideshare.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="ChatGPT" style="--src:url(../logos/openai.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Claude" style="--src:url(../logos/claude.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Google Analytics" style="--src:url(../logos/googleanalytics.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Google Tag Manager" style="--src:url(../logos/googletagmanager.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Meta Pixel" style="--src:url(../logos/meta.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="TikTok Pixel" style="--src:url(../logos/tiktok.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Snapchat Pixel" style="--src:url(../logos/snapchat.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="X Pixel" style="--src:url(../logos/x.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="HubSpot" style="--src:url(../logos/hubspot.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Hotjar" style="--src:url(../logos/hotjar.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Zapier" style="--src:url(../logos/zapier.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="Make" style="--src:url(../logos/make.svg)"></span></li>
+            <li><span class="logo" role="img" aria-label="n8n" style="--src:url(../logos/n8n.svg)"></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. VOICES + FAQ + CTA ============ -->
+    <section class="voices band" aria-labelledby="voices-title">
+      <div class="wrap">
+        <h2 id="voices-title" class="sr-only">آراء عملاء زامن</h2>
+        <div class="quote-wrap" data-quotes>
+          <figure class="quote is-on">
+            <blockquote>«زامن منصة قوية وراكزة، جمعت كل الخصائص الضرورية لإدارة المواد والاختبارات مع سهولة كبيرة في الاستخدام. وما ننسى الدعم الفني المتميز بسرعة استجابته ودقته.»</blockquote>
+            <figcaption><img class="avatar" src="assets/img/avatar-f.svg" width="56" height="56" alt="" loading="lazy"><b>رنيم الفهيد</b><span>مديرة تقنية المعلومات والتعلم</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>«ممتازة خدمتكم. أهم شيء كان سرعة ردكم علينا، كأنكم جالسون معنا 24 ساعة. صراحة خدمة مميزة.»</blockquote>
+            <figcaption><img class="avatar" src="assets/img/avatar-f.svg" width="56" height="56" alt="" loading="lazy"><b>كريمة كريم</b><span>المديرة التقنية، معهد إشراقات المملكة</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>«منصة زامن تميّزت بسرعة تقديم الخدمات للمراكز التدريبية، وبخدمة عملاء لا تأخذ الكثير من الوقت، وبالسعر أيضًا. وهذا هو المطلوب.»</blockquote>
+            <figcaption><img class="avatar" src="assets/img/avatar-m.svg" width="56" height="56" alt="" loading="lazy"><b>سطام الجبل</b><span>المدير التنفيذي، أكاديمية السعودية لعلوم التدريب</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>«تجربتي جميلة، وبصراحة لا أختار ولا أفضّل أي منصة غير زامن، من سهولة في الاستخدام ومرونة في التعامل.»</blockquote>
+            <figcaption><img class="avatar" src="assets/img/avatar-f.svg" width="56" height="56" alt="" loading="lazy"><b>نيفين يونس</b><span>مستشارة تدريب</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>«تجربة مميزة، وإن شاء الله تعاون دائم. شكرًا لاجتهادكم ودعمكم الفني في أي وقت.»</blockquote>
+            <figcaption><img class="avatar" src="assets/img/avatar-f.svg" width="56" height="56" alt="" loading="lazy"><b>دينا علي</b><span>مديرة تطوير الأعمال، مركز الاحتراف المهني</span></figcaption>
+          </figure>
+        </div>
+        <div class="quote-nav">
+          <button type="button" class="ctrl-btn" data-q="prev" aria-label="الرأي السابق"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2.5 2 8 8l-5.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="quote-count" aria-live="polite"><span data-q-i>1</span> من 5</span>
+          <button type="button" class="ctrl-btn" data-q="next" aria-label="الرأي التالي"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M7.5 2 2 8l5.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title" class="headline">أسئلة قبل أن تبدأ.</h2>
+        <div class="faq-list">
+          <details>
+            <summary>هل أحتاج إلى خبرة تقنية لإنشاء منصتي؟</summary>
+            <p>لا. تنشئ حسابك وتجهّز منصتك في دقائق من لوحة تحكم واضحة، وفريق الدعم معك في كل خطوة.</p>
+          </details>
+          <details>
+            <summary>كم مدة التجربة المجانية؟</summary>
+            <p>14 يومًا تجرّب فيها كل خدمات زامن، ثم تختار الخطة المناسبة لتفعيل منصتك.</p>
+          </details>
+          <details>
+            <summary>لمن صُمّم زامن؟</summary>
+            <p>للمعاهد ومراكز التدريب، وللمدربين والمستشارين وصنّاع المحتوى، وللشركات والجمعيات التي تقدّم خدماتها رقميًا.</p>
+          </details>
+          <details>
+            <summary>كم تكلفة الاشتراك؟</summary>
+            <p>نوفّر خططًا متدرّجة تناسب حجم أعمالك، ويمكنك الترقية في أي وقت. <a href="https://zamn.app/pricing">اطّلع على الأسعار</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="final-title">
+      <div class="wrap center">
+        <h2 id="final-title" class="display">ابدأ منصتك اليوم.</h2>
+        <p class="lede">14 يومًا مجانًا بكل الميزات، وفريقنا يساعدك في كل خطوة.</p>
+        <div class="cta-row center">
+          <a class="btn btn-primary" href="https://web.zamn.app/signup">ابدأ تجربتك المجانية</a>
+          <a class="link-arrow" href="https://zamn.app/demo">احجز عرضًا توضيحيًا
+            <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer band">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <img src="assets/img/zamn-logo.webp" width="112" height="36" alt="زامن" loading="lazy">
+          <p>منصة واحدة لكل خدماتك الرقمية.</p>
+          <div class="stores">
+            <a href="https://apps.apple.com/us/app/%D8%B2%D8%A7%D9%85%D9%86-zamn/id6783333694" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>حمّله من</small>App Store</span></a>
+            <a href="https://play.google.com/store/apps/details?id=app.zamn.mobile" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>متوفر على</small>Google Play</span></a>
+          </div>
+        </div>
+        <nav aria-label="الحلول">
+          <p class="foot-title">الحلول</p>
+          <a href="https://zamn.app/educational-platforms">المنصات التعليمية</a>
+          <a href="https://zamn.app/e-learning-management">الدبلومات والبرامج الطويلة</a>
+          <a href="https://zamn.app/online-training">الدورات القصيرة</a>
+          <a href="https://zamn.app/virtual-classroom">الفصول الافتراضية</a>
+          <a href="https://zamn.app/private-lessons">الدروس الخصوصية</a>
+          <a href="https://zamn.app/reservations-and-appointments">الحجوزات والاستشارات</a>
+          <a href="https://zamn.app/digital-products">المنتجات الرقمية</a>
+        </nav>
+        <nav aria-label="الأدوات">
+          <p class="foot-title">الأدوات</p>
+          <a href="https://zamn.app/ai">زامن AI</a>
+          <a href="https://zamn.app/page-builder">مصمّم المواقع</a>
+          <a href="https://zamn.app/zamn-pay">زامن باي</a>
+          <a href="https://zamn.app/communities">المجتمعات</a>
+          <a href="https://zamn.app/connecting-with-marketing-platforms">أدوات التسويق</a>
+          <a href="https://zamn.app/integrations">التكاملات</a>
+        </nav>
+        <nav aria-label="زامن">
+          <p class="foot-title">زامن</p>
+          <a href="https://zamn.app/about">عن زامن</a>
+          <a href="https://zamn.app/pricing">الأسعار</a>
+          <a href="https://zamn.app/blog">المدونة</a>
+          <a href="https://help.zamn.app/">مركز المساعدة</a>
+          <a href="https://changelog.zamn.app/">مركز التحديثات</a>
+          <a href="https://zamn.app/demo">تواصل معنا</a>
+        </nav>
+        <nav aria-label="تابعنا">
+          <p class="foot-title">تابعنا</p>
+          <a href="https://x.com/zamn_app" rel="noopener">X</a>
+          <a href="https://www.instagram.com/zamn_sa/" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/company/zamn/" rel="noopener">LinkedIn</a>
+          <a href="https://www.youtube.com/@zamn_app" rel="noopener">YouTube</a>
+          <a href="https://www.whatsapp.com/channel/0029VaEe8Mu17EmyaJBH6y0V" rel="noopener">قناة واتساب</a>
+        </nav>
+      </div>
+      <div class="foot-bottom">
+        <p>© 2026 عتاد الرقمية. جميع الحقوق محفوظة.</p>
+        <div class="foot-legal">
+          <a href="https://zamn.app/policy">سياسة الاستخدام</a>
+          <a href="https://zamn.app/cookie-policy">سياسة الكوكيز</a>
+        </div>
+        <div class="foot-badges">
+          <img src="assets/img/nelc.png" width="110" height="40" loading="lazy" alt="موثّق من المركز الوطني للتعليم الإلكتروني">
+          <img src="assets/img/sbc.png" width="166" height="40" loading="lazy" alt="موثّق من المركز السعودي للأعمال">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp support number taken from Zamn's own button on web.zamn.app/signup -->
+  <a class="wa-float" href="https://wa.me/966506040820" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+  </a>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
