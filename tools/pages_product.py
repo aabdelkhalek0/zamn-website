@@ -23,10 +23,12 @@ CMD = [
     ('grade', 'صحّح الواجبات', 'اقتراح درجة تقبله أو ترفضه', 'راجع واجب ليان في الوحدة الثانية', '<p>الدرجة المقترحة: <b>8 من 10</b></p><ul><li>التحليل واضح ومدعوم بمثالين</li><li>ينقصه ربط النتيجة بالجمهور المستهدف</li></ul><p class="muted">بانتظار اعتمادك</p>'),
     ('ticket', 'رُدّ على التذاكر', 'رد مقترح أو إرسال مباشر', 'اكتب ردًا على تذكرة الشهادة', '<p>أهلًا سارة، تصدر شهادتك تلقائيًا بعد اجتياز الاختبار النهائي. بقي لك درس واحد في الوحدة الرابعة.</p><p class="muted">عدّل الرد أو أرسله</p>'),
     ('article', 'انشر مقالًا', 'مقالات وصفحات تعريفية', 'اكتب مقالًا قصيرًا عن اختيار الدورة المناسبة', '<p><b>كيف تختار دورتك القادمة؟</b></p><p>ابدأ من المهارة التي تحتاجها في عملك خلال الشهور الثلاثة القادمة، ثم اسأل عن المدرّب والمخرجات.</p><p class="muted">مسودة في مدونتك</p>')]
-CONSOLE = '<div class="console" data-w="tabs">' + picks('مهمة زامن AI', [(i, t, s) for i, t, s, _, _ in CMD]) + panels([(i, out(a, o)) for i, _, _, a, o in CMD], 'cons-out') + '</div>'
+ASK = f'<div class="console one">{out(CMD[0][3], CMD[0][4])}</div>'
+CMDS = '<ul class="cmds">' + ''.join(f'<li><p class="cmd-t"><b>{t}</b><span>{s}</span></p><p class="ask">{q}</p><div class="cmd-a">{o}</div></li>' for _, t, s, q, o in CMD[1:]) + '</ul>'
 add('ai', 'زامن AI', 'زامن AI | مساعد ينشئ الدورات ويصحّح ويرد على التذاكر',
     'اطلب من زامن AI إنشاء دورة أو تصحيح واجب أو الرد على تذكرة أو قراءة أرقامك، بالكتابة أو الصوت، واربط منصتك مع ChatGPT وClaude. جرّبه 14 يومًا مجانًا.',
-    hero('اطلب بالعربية، وراجع قبل النشر.', 'مساعد يعرف منصتك ودوراتك ومتدربيك. اختر أمرًا وشاهد ما يعود به.', CONSOLE)
+    hero('اطلب بالعربية، وراجع قبل النشر.', 'مساعد يعرف منصتك ودوراتك ومتدربيك. تكتب الطلب، فتعود إليك مسودة تعدّلها.', ASK, split=True)
+    + sec('أربعة طلبات أخرى، بالطريقة نفسها.', '', CMDS)
     + rows(row2('منصتك داخل ChatGPT وClaude.', 'اربط حسابك وأدر منصتك من المحادثة التي تستخدمها كل يوم. أنت تحدد ما يُسمح للمساعد بقراءته أو تعديله.', '<div class="panel"><div style="display:flex;flex-wrap:wrap;gap:14px;margin-block-end:18px"><div class="app" style="flex:1 1 180px;background:var(--card)">' + logo('openai') + '<b>ChatGPT</b><p>متصل</p></div><div class="app" style="flex:1 1 180px;background:var(--card)">' + logo('claude') + '<b>Claude</b><p>متصل</p></div></div><div class="groups"><ul><li style="background:var(--card)"><span>قراءة التقارير</span><i>مسموح</i></li><li style="background:var(--card)"><span>إنشاء مسودة دورة</span><i>مسموح</i></li><li style="background:var(--card)"><span>حذف المستخدمين</span><i>ممنوع</i></li></ul></div></div>', ['جدولة مهام متكررة من ChatGPT', 'إعداد حملة بريدية مع MailerLite']),
            row2('تكلّم بدل أن تكتب.', 'سجّل طلبك صوتيًا، وراجع النص المكتوب وعدّله قبل التنفيذ.', '<div class="panel" style="display:grid;gap:18px"><div class="bars" style="height:72px;gap:5px">' + ''.join(f'<i style="--v:{v};background:var(--zamn)"></i>' for v in [.2, .45, .8, .55, .95, .6, .35, .7, 1, .5, .3, .65, .85, .4, .2, .55, .75, .3]) + '</div><p class="plate">جهّز اختبارًا من عشرة أسئلة عن الوحدة الأولى</p></div>', flip=True), band=True)
     + sec('القرار يبقى لك.', '', bento(
@@ -44,10 +46,10 @@ PB = ('<div class="pb" data-w="builder"><div class="pb-side"><p class="pb-t">أ�
       '<div class="pb-view" data-dev="desk"><div class="opts center"><button type="button" data-dev-btn value="desk" aria-pressed="true">كمبيوتر</button><button type="button" data-dev-btn value="phone" aria-pressed="false">جوال</button></div><div class="pb-canvas"></div></div></div>')
 add('page-builder', 'مصمّم المواقع', 'مصمّم المواقع بالسحب والإفلات | صفحات لدوراتك من زامن',
     'صمّم موقع أكاديميتك بالسحب والإفلات: أقسام جاهزة، ومعاينة على كل جهاز، وتحسين لمحركات البحث، ونطاقك الخاص. جرّب زامن 14 يومًا مجانًا.',
-    hero('رتّبها كما تتخيّلها.', 'هذا مصمّم مصغّر يعمل الآن. أضف قسمًا، وغيّر الترتيب واللون، وشاهد الجوال.', PB)
+    hero('رتّبها كما تتخيّلها.', 'هذا مصمّم مصغّر يعمل الآن. أضف قسمًا، وغيّر الترتيب واللون، وشاهد الجوال.', PB, tool=True)
     + sec('كل ما تحتاجه الصفحة الجيدة.', '', bento(
         bn('ابدأ من قالب', 'صفحة هبوط أو تعريف أو بيع، وعدّل عليها.', 'bn-big'), bn('حفظ تلقائي', 'أغلق المتصفح وارجع لتجد عملك.', 'bn-big tinted'),
-        bn('جاهز لمحركات البحث', 'عنوان ووصف ورابط لكل صفحة، وبيانات Schema. التخصيص من خطة النمو.', 'bn-big is-inverted', cta(btn('جرّب معاينة جوجل', 'blogs-and-articles.html', 'tonal'), center=False)),
+        bn('جاهز لمحركات البحث', 'عنوان ووصف ورابط لكل صفحة، وبيانات Schema. التخصيص من خطة النمو.', 'bn-big is-inverted', cta(btn('جرّب معاينة جوجل', 'blogs-and-articles.html#preview', 'tonal'), center=False)),
         bn('سريع وآمن', 'تحميل تدريجي للصور، وشبكة توزيع محتوى، وشهادة SSL في كل الخطط.', 'bn-big')), band=False)
     + rows(row2('لديك مبرمج؟ المساحة مفتوحة.', 'أضف HTML وCSS وJavaScript حيث تحتاج، ودون أن تبني الموقع من الصفر.', '<pre tabindex="0" role="region" aria-label="مثال على كود CSS" dir="ltr" style="margin:0;background:#1d1d1f;color:#f5f5f7;border-radius:var(--r-card);padding:28px;font-size:.9375rem;line-height:1.9;overflow-x:auto;text-align:left"><code>.course-card {\n  border-radius: 24px;\n  background: #eef6ff;\n}</code></pre>', ['تخصيص CSS وJS من خطة النمو', 'ربط نطاقك الخاص في كل الخطط']), band=True)
     + sec('مواقع بُنيت على زامن.', '', sites([5, 1, 10]) + cta(btn('شاهد كل المنصات', 'customers.html', 'tonal')) ),
@@ -58,12 +60,15 @@ add('page-builder', 'مصمّم المواقع', 'مصمّم المواقع با
 
 # ---------------------------------------------------------------- blogs-and-articles
 SERP = ('<div class="row2" data-w="serp"><div class="panel" style="display:grid;gap:22px"><label class="fld"><span>عنوان المقال في البحث <small></small></span><input type="text" maxlength="90" value="كيف تختار دورة إدارة المشاريع المناسبة لمستواك؟" placeholder="اكتب عنوان المقال"></label>'
-        '<label class="fld"><span>الوصف <small></small></span><textarea rows="4" maxlength="220" placeholder="اكتب وصفًا مختصرًا">خمس أسئلة تساعدك على اختيار الدورة: المستوى، والمدة، والمدرّب، والتطبيق العملي، والشهادة. مع جدول مقارنة جاهز للاستخدام.</textarea></label></div>'
+        '<label class="fld"><span>الوصف <small></small></span><textarea rows="4" maxlength="220" placeholder="اكتب وصفًا مختصرًا">خمسة أسئلة تساعدك على اختيار الدورة: المستوى، والمدة، والمدرّب، والتطبيق العملي، والشهادة. مع جدول مقارنة جاهز للاستخدام.</textarea></label></div>'
         '<div class="serp" aria-live="polite"><p class="site"><i>أ</i><span>أكاديمية المهارات<br><span dir="ltr">example.sa/blog</span></span></p><p class="t"></p><p class="d"></p></div></div>')
+FOUND = ('<div class="found"><p class="q">كيف أختار دورة إدارة مشاريع؟</p><div class="serp"><p class="site"><i>أ</i><span>أكاديمية المهارات<br><span dir="ltr">example.sa/blog</span></span></p><p class="t">كيف تختار دورة إدارة المشاريع المناسبة لمستواك؟</p><p class="d">خمسة أسئلة قبل التسجيل: المستوى، والمدة، والمدرّب، والتطبيق العملي، والشهادة.</p></div>'
+         '<div class="serp ghost" aria-hidden="true"><i></i><i></i><i></i></div><div class="serp ghost" aria-hidden="true"><i></i><i></i></div></div>')
 add('blogs-and-articles', 'المدونة والمقالات', 'أنشئ مدونة لأكاديميتك ومقالات تظهر في البحث | زامن',
     'اكتب مقالات في منصتك نفسها، واضبط عنوانها ووصفها في نتائج البحث، واربطها بدوراتك ليصل القارئ إلى التسجيل. جرّب زامن 14 يومًا مجانًا.',
-    hero('مقال اليوم يجلب متدرب الشهر القادم.', 'اكتب في منصتك، وشاهد كيف سيظهر المقال في البحث قبل نشره.', SERP)
+    hero('مقال اليوم يجلب متدرب الشهر القادم.', 'يبحث الناس عن سؤال، فيجدون إجابتك على نطاقك، وبجانبها دورتك.', FOUND, split=True)
     + sec('من القراءة إلى التسجيل.', '', seq([('يبحث القارئ', 'ويجد إجابة سؤاله في مقالك.'), ('يتعرّف عليك', 'مقال مفيد على نطاقك وبهويتك.'), ('يرى الدورة', 'رابط أو زر داخل المقال في المكان المناسب.'), ('يسجّل', 'في الموقع نفسه، دون انتقال إلى متجر آخر.')]), band=True)
+    + sec('جرّب عنوانك قبل النشر.', 'اكتب العنوان والوصف، وشاهد شكلهما في نتيجة البحث.', SERP, anchor='preview')
     + sec('اكتب أسرع، وانشر بثقة.', '', bento(
         bn('مسودة من زامن AI', 'اطلب مقالًا أو صفحة، ثم عدّلها بأسلوبك.', 'bn-big is-inverted', cta(btn('تعرّف على زامن AI', 'ai.html', 'tonal'), center=False)), bn('صور وفيديو وتنسيق', 'عناوين وقوائم وروابط ووسائط داخل المقال.', 'bn-big'),
         bn('مشاركة سهلة', 'رابط واضح لكل مقال ينتشر في الشبكات.', 'bn-big'), bn('مدونة في كل خطة', 'والتحكم الكامل في SEO من خطة النمو.', 'bn-big tinted'))),
@@ -76,11 +81,12 @@ SRC = [('ig', 'إنستغرام', 'إعلان قصة', ['يشاهد إعلان �
        ('tt', 'تيك توك', 'فيديو قصير', ['يشاهد مقطعًا تعليميًا', 'يفتح رابط الصفحة', 'يجرّب درسًا مجانيًا ثم يشتري', 'يسجّل TikTok Pixel عملية الشراء']),
        ('sc', 'سناب شات', 'إعلان عام', ['يسحب للأعلى', 'يصل إلى عرض الموسم', 'يستخدم كود الخصم', 'يقيس Snapchat Pixel العائد']),
        ('gg', 'بحث جوجل', 'مقال من مدونتك', ['يبحث عن سؤال', 'يقرأ مقالك', 'يفتح الدورة من داخل المقال', 'يعرض Google Analytics المسار كاملًا'])]
-STG = ['يراك', 'يزورك', 'يقرر', 'تعرف النتيجة']
-FLOW = '<div data-w="tabs"><div class="opts center" role="group" aria-label="قناة التسويق" style="margin-block-end:32px">' + ''.join(f'<button type="button" data-t="{i}" {pressed(k == 0)}>{t}</button>' for k, (i, t, _, _) in enumerate(SRC)) + '</div><div class="panel">' + panels([(i, '<ol class="flow">' + ''.join(f'<li><b>{a}</b><p>{b}</p></li>' for a, b in zip(STG, st)) + '</ol>') for i, _, _, st in SRC]) + '</div></div>'
+FLOW = ('<div class="receipt"><p class="rc-top"><span class="okline">اشتراك جديد</span><b>299 ر.س</b></p><p class="rc-name">دورة التسويق بالمحتوى</p><ol class="trace"><li><b>إعلان قصة في سناب شات</b><span>يراك</span></li><li><b>صفحة هبوط: عرض الموسم</b><span>يزورك</span></li><li><b>كود الخصم <bdi dir="ltr">SNAP15</bdi></b><span>يقرر</span></li><li><b>دفع بمدى، وسجّله Snapchat Pixel</b><span>تعرف النتيجة</span></li></ol><p class="fineprint">مثال توضيحي لطريق حملة واحدة.</p></div>')
+WAYS = '<div class="ways">' + ''.join(f'<article><h3>{t}<small>{s}</small></h3><p>{st[0]}، ثم {st[1]}.</p><p class="okline">{st[3]}</p></article>' for _, t, s, st in SRC) + '</div>'
 add('connecting-with-marketing-platforms', 'أدوات التسويق', 'أدوات التسويق للدورات | بكسل وبريد وكوبونات وعمولة | زامن',
     'اربط منصتك مع Meta وTikTok وSnapchat وGoogle Analytics وHubSpot وMailerLite، وتابع الحملة من الإعلان إلى الشراء. جرّب زامن 14 يومًا مجانًا.',
-    hero('من أين جاء هذا المشترك؟', 'اربط قنواتك مرة، واعرف أي حملة تبيع. اختر مصدر الزيارة وتابع الطريق.', FLOW)
+    hero('من أين جاء هذا المشترك؟', 'اربط قنواتك مرة، وتتبّع كل عملية بيع حتى الإعلان الذي بدأت منه.', FLOW, split=True)
+    + sec('لكل قناة طريق، ولكل طريق قياس.', '', WAYS)
     + rows(row2('بريد يصل في وقته.', 'اربط MailerLite وابنِ سلسلة رسائل تعمل وحدها، من قوالب جاهزة.', '<ol class="mails">' + ''.join(f'<li><small>{d}</small><span>{t}</span></li>' for d, t in [('فورًا', 'أهلًا بك، هذا درسك المجاني'), ('بعد يومين', 'كيف طبّقت سارة ما تعلّمته'), ('بعد 5 أيام', 'خصم ينتهي الخميس على الدورة كاملة')]) + '</ol>', ['جدولة الإرسال حسب وقت جمهورك', 'رسالة لمن ترك السلة قبل الدفع']), band=True)
     + sec('أدوات البيع داخل منصتك.', '', bento(
         bn('أكواد خصم', 'لكل حملة كود، فتعرف أثرها.', 'bn-big', '<div class="opts"><span class="pill hot" dir="ltr">SNAP15</span><span class="pill hot" dir="ltr">EMAIL20</span></div>'), bn('التسويق بالعمولة', 'امنح شركاءك روابط خاصة ونسبة من كل بيع.', 'bn-big is-inverted'),
@@ -96,7 +102,7 @@ TANK = ('<div class="duo panel" data-w="storage"><div style="display:flex;flex-d
         + '<p class="fineprint">تقدير منّا: ساعة الفيديو 0.7 جيجا، والصوت 60 ميجا، والعرض 20 ميجا، وملف PDF خمسة ميجا. تختلف حسب الجودة.</p></div><div class="tank" aria-live="polite"><div><span class="big" data-gb>8.3</span> جيجا</div><p data-plan style="font-weight:700">تكفيك مساحة خطة النمو: 10 جيجا</p></div></div>')
 add('cloud-storage', 'التخزين السحابي', 'التخزين السحابي لملفات الدورات | زامن',
     'احفظ ملفات دوراتك وفريقك في مكان واحد مشفّر، وشاركها برابط، ووسّع المساحة عند الحاجة. احسب المساحة التي تكفيك وجرّب زامن 14 يومًا مجانًا.',
-    hero('كم مساحة تكفي دوراتك؟', 'حرّك الأرقام لتعرف الخطة المناسبة قبل أن تشترك.', TANK)
+    hero('كم مساحة تكفي دوراتك؟', 'حرّك الأرقام لتعرف الخطة المناسبة قبل أن تشترك.', TANK, tool=True)
     + rows(row2('الملف مع الدورة، لا في بريد قديم.', 'فيديو الدرس وعرضه وواجبه في مكان واحد، يصل إليها فريقك من أي جهاز.', '<div class="panel"><div class="groups"><ul>' + ''.join(f'<li style="background:var(--card)"><span>{a}</span><i>{b}</i></li>' for a, b in [('الوحدة الأولى، فيديو', '640 ميجا'), ('عرض اللقاء المباشر', '18 ميجا'), ('نموذج الواجب', '2 ميجا')]) + '</ul></div></div>', ['مشاركة برابط مع من تختار', 'تعديل مشترك على الملف نفسه', 'ملفات مشفّرة']), band=True)
     + sec('المساحة في كل خطة.', '', nums([('2', 'جيجا في خطة البداية'), ('10', 'جيجا في خطة النمو'), ('50', 'جيجا في خطة الاحترافية')]) + cta(btn('قارن الخطط', 'pricing.html', 'tonal'), center=False)),
     ('أسئلة عن التخزين.', [('ماذا لو امتلأت المساحة؟', 'تضيف مساحة باشتراك شهري أو سنوي دون تغيير خطتك، والسنوي أوفر.'),
@@ -118,7 +124,7 @@ GRID = ('<div data-w="filter"><div class="finder"><label class="fld"><span class
         + ''.join(f'<article class="app" data-f="{k}">{logo(i) if i else "<span class=ic aria-hidden=true>" + n[0] + "</span>"}<b>{n}</b><p>{d}</p>{"<span class=sr-only>زووم</span>" if n == "Zoom" else ""}</article>' for k, _, xs in APPS for n, d, i in xs) + '</div></div>')
 add('integrations', 'التكاملات', f'تكاملات زامن | {total} تطبيقًا للدفع والتسويق والذكاء الاصطناعي',
     'اربط منصتك مع مدى وApple Pay وتابي وZoom وChatGPT وGoogle Analytics وZapier وغيرها. ابحث عن التطبيق الذي تستخدمه في قائمة تكاملات زامن.',
-    hero('أدواتك التي تعرفها، موصولة.', 'ابحث عن التطبيق الذي تستخدمه، أو تصفّح حسب المهمة.', GRID, note='')
+    hero('أدواتك التي تعرفها، موصولة.', 'ابحث عن التطبيق الذي تستخدمه، أو تصفّح حسب المهمة.', GRID, tool=True)
     + rows(row2('لم تجد تطبيقك؟ صِله بنفسك.', 'عندما يشتري متدرب، يصل الإشعار إلى الأداة التي تريدها: جدول أو CRM أو رسالة لفريقك.', '<div class="panel"><ol class="flow" style="--n:3"><li><b>شراء جديد</b><p>في منصتك</p></li><li><b>Zapier أو Make</b><p>يستلم الحدث</p></li><li><b>أداتك</b><p>تنفّذ الخطوة</p></li></ol></div>', ['Zapier وMake وn8n دون برمجة', 'API وWebhooks لفريقك التقني، والويب هوكس في الاحترافية']), band=True),
     ('أسئلة عن التكاملات.', [('هل التكاملات ضمن سعر الخطة؟', 'يختلف ذلك حسب التكامل والخطة، وبعضها باقة منفصلة. اسأل فريقنا عن التطبيق الذي تحتاجه قبل الاشتراك.'),
                              ('هل أدفع اشتراك التطبيق نفسه؟', 'نعم إذا كان تطبيقًا مدفوعًا مثل Zoom أو Zapier. زامن تصل بينهما ولا تبيع اشتراكه.')]),
@@ -161,18 +167,16 @@ FEAT = ('<div data-w="filter"><div class="finder"><label class="fld"><span class
         + '<h2 class="sr-only">الميزات حسب القسم</h2>' + ''.join(f'<section class="fgroup"><h3>{n}</h3><ul>' + ''.join(f'<li data-f="g{k}" data-plan="{l}"><span>{f}</span><small>{t}</small></li>' for f, l, t in xs) + '</ul></section>' for k, (n, xs) in enumerate(FG)) + '</div></div>')
 add('features', 'كل الميزات', 'كل ميزات زامن | ابحث في الميزات حسب خطتك',
     'ابحث في كل ميزات زامن: الدورات والاختبارات والشهادات والدفع والتقارير والحماية، واعرف الخطة التي تتوفر فيها كل ميزة.',
-    hero('هل زامن فيه…؟', f'اكتب ما تبحث عنه. {n_features} ميزة مرتبة حسب الخطة، من جدول الأسعار نفسه.', FEAT, note='')
+    hero('هل زامن فيه…؟', f'اكتب ما تبحث عنه. {n_features} ميزة مرتبة حسب الخطة، من جدول الأسعار نفسه.', FEAT, tool=True)
     + sec('اختر من المهمة، لا من القائمة.', '', lks([('online-training.html', 'أبيع دورة قصيرة', 'فيديو واختبار وشهادة وصفحة بيع.', 'الدورات القصيرة'), ('e-learning-management.html', 'أدير دبلومًا', 'فصول ومجموعات ومدرّبون وتقويم.', 'البرامج الطويلة'), ('reservations-and-appointments.html', 'أقدّم استشارات', 'مواعيد ودفع مسبق وتذكير.', 'الحجوزات')]), band=True),
     None, final('جرّب كل الميزات 14 يومًا.', 'التجربة تفتح لك كل شيء، ثم تختار الخطة المناسبة.', second=link('قارن الخطط', 'pricing.html')), kind='WebPage')
 
 # ---------------------------------------------------------------- launch-your-platform
 TL = [('موقع منفصل', 4, 10, -5, 4, 6), ('رابط اجتماعات', 38, 6, 3, 52, 13), ('نموذج تسجيل', 70, 14, -3, 6, 21), ('جدول إكسل', 12, 38, 4, 50, 31), ('تحويل بنكي', 45, 32, -4, 6, 42), ('ملفات على درايف', 72, 46, 5, 44, 51), ('مجموعة واتساب', 6, 68, -3, 5, 63), ('شهادات يدوية', 40, 62, 3, 52, 72), ('تذكير بالبريد', 71, 76, -4, 7, 83)]
-MERGE = ('<div data-w="merge"><div class="opts center" role="group" aria-label="طريقة العمل" style="margin-block-end:22px"><button type="button" value="many" aria-pressed="true">اليوم</button><button type="button" value="one" aria-pressed="false">مع زامن</button></div><div class="merge"><ul>'
-         + ''.join(f'<li style="--x:{x}%;--y:{y}%;--r:{r}deg;--mx:{mx}%;--my:{my}%">{t}</li>' for t, x, y, r, mx, my in TL)
-         + '</ul><div class="one"><img src="assets/img/zamn-logo.webp" width="190" height="61" alt=""><p class="statement">دخول واحد لك ولمتدربيك</p><p style="color:var(--ink-2)">دورات وحجوزات ومدفوعات وشهادات</p></div></div></div>')
+MERGE = ('<div class="tally"><div><p><span class="big">9</span> أدوات اليوم</p><ul>' + ''.join(f'<li style="--r:{r}deg">{t}</li>' for t, _, _, r, _, _ in TL) + '</ul></div><div class="now"><p><span class="big">1</span> منصة باسمك</p><p>دخول واحد لك ولمتدربيك: دورات وحجوزات ومدفوعات وشهادات.</p></div></div>')
 add('launch-your-platform', 'أطلق منصتك', 'أطلق منصتك التعليمية في ثلاث خطوات | زامن',
     'اجمع موقعك ودوراتك وحجوزاتك ومدفوعاتك في منصة واحدة باسمك، وأطلقها في ثلاث خطوات: سجّل وخصّص وانشر. جرّب زامن 14 يومًا مجانًا.',
-    hero('كم أداة تفتحها لتبيع دورة واحدة؟', 'كل أداة منفصلة تعني تسجيل دخول آخر ونسخ بيانات من جديد. شاهد الفرق.', MERGE)
+    hero('كم أداة تفتحها لتبيع دورة واحدة؟', 'كل أداة منفصلة تعني تسجيل دخول آخر ونسخ بيانات من جديد. ومنصتك تجمعها كلها.', MERGE, split=True)
     + sec('ثلاث خطوات وتستقبل أول متدرب.', '', seq([('سجّل', 'بريدك واسم منصتك، وتبدأ التجربة 14 يومًا.'), ('خصّص', 'شعارك ونطاقك وأول دورة أو خدمة.'), ('انشر', 'فعّل الدفع وشارك الرابط.')]), band=True)
     + sec('وصلت إلى هنا من أين؟', 'لكل بداية طريق أقصر.', lks([('compare.html', 'أستخدم أدوات منفصلة', 'اعرف ما الذي يحلّ محل كل أداة.', 'قارن'), ('use-cases.html', 'أبدأ من الصفر', 'اختر نشاطك وشاهد الأدوات المناسبة له.', 'اختر نشاطك'), ('nelc.html', 'أحتاج إلى ترخيص', 'افحص جاهزيتك لمتطلبات المركز الوطني.', 'ابدأ الفحص')])),
     ('أسئلة قبل الإطلاق.', [('كم يستغرق تجهيز المنصة؟', 'تنشئ الحساب في دقائق. ومدة الإطلاق تعتمد على جاهزية محتواك. مركز الحلول الدائمة مثلًا أطلق منصته المرخّصة خلال <a href="story-permanent-solutions.html">14 يوم عمل</a>.'),

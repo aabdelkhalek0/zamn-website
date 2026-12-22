@@ -80,7 +80,6 @@ Zamn is a Saudi no-code platform for selling courses, consultations and digital 
 - [قصص العملاء](https://zamn.app/customers.md): منصات حقيقية وآراء أصحابها
 - [قصة مركز الحلول الدائمة](https://zamn.app/story-permanent-solutions.md): منصة مرخّصة خلال 14 يوم عمل
 - [المدونة](https://zamn.app/blog.md): أدلة عملية وقصص ومقارنات
-- [دليل تنظيم الويبنار](https://zamn.app/blog-webinar.md): خطة زمنية وقائمة تجهيز ونص تذكير
 
 ## Optional
 

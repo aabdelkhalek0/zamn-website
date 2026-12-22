@@ -5,7 +5,7 @@
       zamnAudit.group(await zamnAudit.run({ width: 375, height: 812, theme: 'light' }))
    Returns { page: [problems] }. An empty object means no problem was found. */
 (() => {
-const PAGES = '404 about ai blog-webinar blog blogs-and-articles cloud-storage communities compare connecting-with-marketing-platforms cookie-policy customers demo digital-products e-learning-management educational-platforms features index integrations launch-your-platform nelc online-training page-builder policy pricing private-lessons reservations-and-appointments story-permanent-solutions use-associations use-cases use-companies use-consultants use-trainers use-training-centers virtual-classroom vs-ai-coding vs-custom-development vs-kajabi vs-moodle vs-separate-tools vs-teachable vs-zoom zamn-pay'.split(' ');
+const PAGES = '404 about ai blog blog/هرم-بلوم blog/الويبنار-الرقمي blog/build-vs-ready-lms-platform blogs-and-articles cloud-storage communities compare connecting-with-marketing-platforms cookie-policy customers demo digital-products e-learning-management educational-platforms features index integrations launch-your-platform nelc online-training page-builder policy pricing private-lessons reservations-and-appointments story-permanent-solutions use-associations use-cases use-companies use-consultants use-trainers use-training-centers virtual-classroom vs-ai-coding vs-custom-development vs-kajabi vs-moodle vs-separate-tools vs-teachable vs-zoom zamn-pay'.split(' ');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
 cv.canvas.width = cv.canvas.height = 1;
@@ -105,7 +105,7 @@ async function check(f, page, o) {
   if (hero && o.fold) {
     const c = d.querySelector('main .btn');
     if (!shown(hero)) out.add('U2 h1 hidden on load');
-    if (c && c.getBoundingClientRect().bottom > o.height && !/^(blog|policy|cookie-policy|blog-webinar|pricing)$/.test(page)) out.add('X2 first button below the fold');
+    if (c && c.getBoundingClientRect().bottom > o.height && !/^(blog|policy|cookie-policy|pricing)/.test(page) && !d.querySelector('.ph.is-tool')) out.add('X2 first button below the fold');
   }
   return [...out];
 }

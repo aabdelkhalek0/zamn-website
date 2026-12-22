@@ -44,19 +44,17 @@ add('virtual-classroom', 'الفصول الافتراضية', 'الفصول ال
     final('افتح أول قاعة اليوم.', '14 يومًا مجانًا بكل الميزات.'))
 
 # ---------------------------------------------------------------- e-learning-management
-EV = {2: ('L', 'محاضرة'), 4: ('A', 'واجب'), 7: ('L', 'محاضرة'), 9: ('L', 'محاضرة'), 11: ('A', 'واجب'), 14: ('L', 'محاضرة'), 16: ('X', 'اختبار'), 18: ('A', 'مشروع'), 21: ('L', 'محاضرة'), 23: ('L', 'مراجعة'), 25: ('X', 'اختبار نهائي'), 28: ('C', 'شهادات')}
-HUE = {'L': 210, 'A': 32, 'X': 350, 'C': 145}
-CAL = ('<div class="panel" data-w="fade">' + opts('نوع الموعد', [('*', 'كل المواعيد'), ('L', 'المحاضرات'), ('A', 'الواجبات'), ('X', 'الاختبارات'), ('C', 'الشهادات')], center=True)
-       + '<ol class="cal" style="margin-block-start:22px">' + ''.join(f'<li class="dow">{d}</li>' for d in ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'])
-       + ''.join(f'<li><b>{d}</b>' + (f'<span class="ev" data-k="{EV[d][0]}" style="--h:{HUE[EV[d][0]]}">{EV[d][1]}</span>' if d in EV else '') + '</li>' for d in range(1, 29)) + '</ol></div>')
+LANES = [('محاضرات', 210, [(1, 5), (7, 11)]), ('واجبات', 32, [(2, 2), (4, 4), (8, 8), (10, 10)]), ('اختبارات', 350, [(6, 6), (12, 12)]), ('مشروع التخرّج', 265, [(8, 11)]), ('الشهادات', 145, [(12, 12)])]
+CAL = ('<div class="gantt" role="img" aria-label="خطة دبلوم من 12 أسبوعًا: محاضرات أسبوعية، وأربعة واجبات، واختبار في الأسبوع السادس وآخر في الأسبوع 12، ومشروع تخرّج من الأسبوع الثامن، ثم الشهادات"><p class="g-row g-head"><span></span>' + ''.join(f'<b style="--a:{w};--b:{w + 1}">{w}</b>' for w in range(1, 13)) + '</p>'
+       + ''.join(f'<p class="g-row" style="--h:{h}"><span>{n}</span>' + ''.join(f'<i style="--a:{a};--b:{b + 1}"></i>' for a, b in spans) + '</p>' for n, h, spans in LANES) + '</div>')
 ROLES = [('trainer', 'المدرّب', 'يدير مقرراته', 'لوحة المدرّب', ['مقررات يشرحها فقط، لا كل المنصة', 'واجبات تنتظر التصحيح: 6', 'لقاء مباشر الساعة 7 مساءً']),
          ('coord', 'المنسّق', 'يتابع القبول والمجموعات', 'لوحة المنسّق', ['طلبات قبول جديدة: 14', 'مجموعة الصباح ومجموعة المساء', 'استيراد بيانات الطلاب من ملف واحد']),
          ('student', 'الطالب', 'يعرف خطوته التالية', 'لوحة الطالب', ['الأسبوع السادس من 12', 'واجب مستحق يوم الخميس', 'درجاته وسجل تقدّمه في مكان واحد'])]
 add('e-learning-management', 'الدبلومات والبرامج الطويلة', 'إدارة الدبلومات والبرامج الطويلة | نظام LMS من زامن',
     'نظّم الدبلومات والبرامج الطويلة بفصول وأسابيع وتقويم أكاديمي، مع مجموعات ومدرّبين بصلاحيات واختبارات وشهادات بتحقق QR. جرّب زامن 14 يومًا مجانًا.',
-    hero('دبلوم من 12 أسبوعًا، واضح من اليوم الأول.', 'فصول دراسية وأسابيع ومواعيد يراها كل طالب ومدرّب في تقويم واحد. اختر ما تريد متابعته.', CAL)
+    hero('دبلوم من 12 أسبوعًا، واضح من اليوم الأول.', 'فصول دراسية وأسابيع ومواعيد يراها كل طالب ومدرّب في تقويم واحد.', CAL)
     + sec('لكل دور لوحة تخصّه.', 'أضف أكثر من مدرّب، وحدّد ما يراه كل عضو وما يستطيع تعديله.',
-          '<div class="chooser" data-w="tabs">' + picks('الدور', [(i, t, s) for i, t, s, _, _ in ROLES]) + panels([(i, f'<h3 class="statement" style="margin-block-end:18px">{h}</h3>{ticks(p)}') for i, _, _, h, p in ROLES], 'panel') + '</div>', band=True)
+          trio([(n, f'<p>{d}</p>{ticks(p)}') for _, n, d, _, p in ROLES]), band=True)
     + sec('من القبول إلى التخرّج.', '', bento(
         bn('شروط قبول على طريقتك', 'اطلب مستندات وبيانات عند التسجيل، ووافق يدويًا أو تلقائيًا بعد الدفع.', 'bn-big', '<div class="exam"><p class="q">طلب التحاق: دبلوم إدارة المشاريع</p><ul><li class="pick">صورة المؤهل مرفقة</li><li class="pick">رقم الهوية مكتمل</li></ul><span class="okline">جاهز للموافقة</span></div>'),
         bn('اختبارات بنزاهة أعلى', 'بنك أسئلة وترتيب عشوائي ومدة محددة ومتصفح اختبارات آمن في خطة الاحترافية.', 'bn-big is-inverted', '<div class="exam" style="background:#2c2c2e"><div class="exam-top"><span class="lockchip">وضع الاختبار الآمن</span><span class="timer" style="color:#ff9f45">18:42</span></div><div class="meter"><i style="--v:.62"></i></div></div>'),
@@ -71,12 +69,12 @@ add('e-learning-management', 'الدبلومات والبرامج الطويلة
 
 # ---------------------------------------------------------------- online-training
 LES = ['مقدمة: كيف يفكّر العميل', 'اكتب وصف منتجك الأول', 'فيديو: تحليل ثلاثة أمثلة', 'واجب: صفحة بيع كاملة', 'الاختبار النهائي']
-COURSE = ('<div class="duo wide-a panel" data-w="lessons"><div><p class="statement" style="margin-block-end:16px">دورة كتابة المحتوى التسويقي</p><div class="lessons">'
+COURSE = ('<div class="panel course" data-w="lessons"><div><p class="statement" style="margin-block-end:16px">دورة كتابة المحتوى التسويقي</p><div class="lessons">'
           + ''.join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}"><span>{t}</span></button>' for i, t in enumerate(LES))
           + '</div></div><div class="reward plate"><div class="ring" role="img" aria-label="نسبة إكمال الدورة"></div><p data-say aria-live="polite" style="font-weight:500">اضغط على أول درس لتبدأ.</p><ul class="badges3"><li>أول درس</li><li>منتصف الطريق</li><li>شهادة</li></ul></div></div>')
 add('online-training', 'الدورات القصيرة', 'بيع الدورات القصيرة أونلاين | التدريب الإلكتروني من زامن',
     'انشر دورتك القصيرة وبعها من موقعك: فيديو واختبارات وواجبات وأوسمة وشهادات، ودفع إلكتروني بدون عمولة. جرّب زامن 14 يومًا مجانًا.',
-    hero('متدرب يبدأ، ومتدرب يكمل.', 'الأوسمة والتقدّم الواضح والشهادة تعطي المتدرب سببًا للعودة. اضغط على الدروس وجرّب بنفسك.', COURSE)
+    hero('متدرب يبدأ، ومتدرب يكمل.', 'الأوسمة والتقدّم الواضح والشهادة تعطي المتدرب سببًا للعودة. اضغط على الدروس وجرّب.', COURSE, split=True)
     + sec('من الفكرة إلى أول تسجيل.', '', seq([('جهّز المحتوى', 'ارفع الفيديو والملفات، أو اطلب من زامن AI مسودة للدروس ثم عدّلها.'), ('افتح صفحة البيع', 'وصف وسعر ومدرّب وأسئلة، على نطاقك وبألوانك.'), ('استقبل الدفع', 'مدى وApple Pay والبطاقات، ويفتح المحتوى فور الدفع.'), ('تابع واستمر', 'تقارير تقدّم ونقاشات وتقييمات من خطة النمو.')]), band=True)
     + rows(row2('صفحة تبيع الدورة، لا تعرضها فقط.', 'يرى الزائر ما سيتعلّمه ومن يشرحه وكم يدفع، ثم يشتري في الصفحة نفسها، حتى كزائر دون إنشاء حساب مسبق.', '<div class="panel"><div class="pcard2"><div class="pcov" style="--h:32"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 8h24v36H8a4 4 0 0 1-4-4zM36 8h24v32a4 4 0 0 1-4 4H36z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></div><p class="pt">كتابة المحتوى التسويقي</p><div class="price-line"><b>299 ر.س</b><s>399 ر.س</s></div><span class="paybtn">سجّل في الدورة</span></div></div>', ['كوبونات خصم وتقسيط من خطة النمو', 'السلة المتروكة ظاهرة لك في كل الخطط']),
            row2('الأسئلة تتجمّع في مجتمع الدورة.', 'يسأل المتدرب مرة ويستفيد الجميع. اربط كل مجتمع بدورة أو أكثر.', '<div class="panel"><div class="bubbles"><i style="background:var(--card)">هل أكتب العنوان قبل النص؟</i><i style="background:var(--card)">جرّبت الاثنين، العنوان آخرًا أسهل</i><i class="me">صحيح. اكتب ثلاثة عناوين ثم اختر</i></div></div>', flip=True, more=cta(btn('اعرف أكثر عن المجتمعات', 'communities.html', 'tonal'), center=False))),
@@ -94,8 +92,8 @@ WB = ('<div class="board-ui" data-w="board"><canvas role="img" aria-label="سب�
 add('private-lessons', 'الدروس الخصوصية', 'منصة الدروس الخصوصية | سبورة وحجز ودفع وحساب ولي الأمر | زامن',
     'أدر دروسك الخصوصية من منصة باسمك: حصة مباشرة بسبورة تفاعلية، وحجز ودفع مسبق، وباقات حصص متجددة، وحساب لولي الأمر. جرّب زامن 14 يومًا مجانًا.',
     hero('الحصة تبدأ من هنا.', 'سبورة تكتب عليها مع طالبك من المتصفح. جرّب الآن، ارسم أي شيء.', WB, split=True)
-    + sec('ولي الأمر يطمئن دون أن يسأل.', 'حساب واحد يتابع منه كل أبنائه. بدّل بينهم.',
-          '<div class="chooser" data-w="tabs">' + picks('الطالب', [(i, n, g) for i, n, g, *_ in KIDS]) + panels([(i, f'<p class="kicker">الحصة القادمة</p><h3 class="statement">{nx}</h3><div style="margin-block:22px"><p style="margin-block-end:8px">{pr}</p><div class="meter"><i style="--v:{v}"></i></div></div><p style="color:var(--ink-2)">ملاحظة المعلم: {note}</p>') for i, _, _, nx, pr, v, note in KIDS], 'panel') + '</div>', band=True)
+    + sec('ولي الأمر يطمئن دون أن يسأل.', 'حساب واحد يتابع منه كل أبنائه.',
+          '<div class="duo">' + ''.join(f'<article class="panel kid"><h3>{n}<small>{g}</small></h3><p>{nx}</p><div><p>{pr}</p><div class="meter"><i style="--v:{v}"></i></div></div><p class="muted">ملاحظة المعلم: {note}</p></article>' for _, n, g, nx, pr, v, note in KIDS) + '</div>', band=True)
     + sec('وقتك للشرح، والباقي مرتّب.', '', bento(
         bn('حجز ودفع مسبق', 'يختار الطالب وقتًا من جدولك ويدفع قبل الحصة، فلا تلاحق أحدًا.', 'bn-big', '<div class="slots"><button type="button" disabled>4:00</button><button type="button" aria-pressed="true" tabindex="-1">5:00</button><button type="button" disabled>6:00</button></div>'),
         bn('باقات تتجدد وحدها', 'حصص أسبوعية باشتراك يُحصّل تلقائيًا كل شهر، من خطة النمو.', 'bn-big is-inverted', '<p class="big" style="color:#fff">8</p><p>حصص كل شهر</p>'),
@@ -108,7 +106,7 @@ add('private-lessons', 'الدروس الخصوصية', 'منصة الدروس �
 
 # ---------------------------------------------------------------- reservations
 DAYS = [('أحد', 10), ('إثنين', 11), ('ثلاثاء', 12), ('أربعاء', 13), ('خميس', 14)]
-BOOK = ('<div class="panel book" data-w="booking"><div class="book-who"><img class="avatar" src="assets/img/avatar-f.svg" width="56" height="56" alt=""><p class="statement">استشارة تسويقية</p><p style="color:var(--ink-2)">د. هند السالم، مستشارة نمو</p>'
+BOOK = ('<div class="panel book is-tall" data-w="booking"><div class="book-who"><img class="avatar" src="assets/img/avatar-f.svg" width="56" height="56" alt=""><p class="statement">استشارة تسويقية</p><p style="color:var(--ink-2)">د. هند السالم، مستشارة نمو</p>'
         '<p><span class="pill">45 دقيقة</span> <span class="pill">عن بُعد</span></p><div class="price-line"><b>400 ر.س</b></div></div><div><div class="days">'
         + ''.join(f'<button type="button" data-d="{d} {n} يناير" aria-pressed="false">{d}<b>{n}</b></button>' for d, n in DAYS) + '</div><div class="slots">'
         + ''.join(f'<button type="button" aria-pressed="false">{t}</button>' for t in ['10:00', '11:00', '1:00', '4:00', '5:00', '7:00']) + '</div>'
@@ -116,7 +114,7 @@ BOOK = ('<div class="panel book" data-w="booking"><div class="book-who"><img cla
 DEP = ('<div class="panel" data-w="deposit" style="display:flex;flex-direction:column;gap:24px">' + rng('يدفع العميل عند الحجز', 0, 100, 50, 10) + '<div class="split-bar" aria-live="polite"><i></i><i></i></div></div>')
 add('reservations-and-appointments', 'الحجوزات والاستشارات', 'نظام حجز المواعيد والاستشارات مع الدفع المسبق | زامن',
     'اعرض أوقاتك المتاحة واستقبل الحجز والدفع من موقعك: دفعة مقدمة، وتذكيرات، وقاعات افتراضية، وسياسة إلغاء واضحة. جرّب زامن 14 يومًا مجانًا.',
-    hero('يحجز ويدفع، وأنت مشغول بعملك.', 'يرى عميلك المتاح فقط، ويختفي الموعد من جدولك فور حجزه. جرّب حجز موعد.', BOOK)
+    hero('يحجز ويدفع، وأنت مشغول بعملك.', 'يرى عميلك المتاح فقط، ويختفي الموعد من جدولك فور حجزه. جرّب حجز موعد.', BOOK, split=True)
     + rows(row2('اطلب عربونًا أو المبلغ كاملًا.', 'العميل الذي دفع يحضر. حدّد النسبة التي تناسب خدمتك.', DEP, ['سياسة إلغاء توضح متى لا يُسترد المبلغ', 'فاتورة إلكترونية وسجل مدفوعات لكل حجز']), band=True)
     + sec('لكل عضو في الفريق جدوله.', '', bento(
         bn('أوقات مستقلة', 'كل مستشار يضبط أيامه وساعاته، ويحجز العميل مع من يريد.', 'bn-big', '<div class="groups"><ul><li><span>د. هند</span><i>أحد إلى أربعاء</i></li><li><span>أ. فيصل</span><i>مساء كل يوم</i></li><li><span>أ. ريم</span><i>السبت فقط</i></li></ul></div>'),
@@ -133,16 +131,18 @@ I = {'book': 'M12 8h28a8 8 0 0 1 8 8v40H20a8 8 0 0 1-8-8zM12 48a8 8 0 0 1 8-8h28
 PRODS = [('book', 'كتاب رقمي', 'ملف يُحمّل بعد الدفع', 'دليل القيادة الفعّالة', 28), ('play', 'فيديو', 'محتوى مرئي محمي', 'سلسلة إضاءة المنتجات', 350), ('mic', 'ملف صوتي', 'بودكاست أو كتاب مسموع', 'عشرون قصة نجاح مسموعة', 265), ('deck', 'عرض أو قالب', 'ملفات جاهزة للاستخدام', 'قوالب خطة العمل', 150), ('game', 'تطبيق أو لعبة', 'روابط وملفات تشغيل', 'لعبة الحروف للأطفال', 205)]
 
 
-def prod(k, t, h):
-    return (f'<div class="pcard2"><div class="pcov" style="--h:{h}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="{I[k]}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
-            f'<p class="pt">{t}</p><div class="price-line"><b data-net>63 ر.س</b><s data-was>79 ر.س</s></div><span class="paybtn">اشترِ الآن</span></div>')
+def cover(k, h):
+    return f'<div class="pcov" style="--h:{h}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="{I[k]}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
 
 
-SHOP = ('<div data-w="price"><div class="chooser panel" data-w="tabs">' + picks('نوع المنتج', [(k, t, s) for k, t, s, _, _ in PRODS]) + panels([(k, prod(k, n, h)) for k, _, _, n, h in PRODS], 'plate')
-        + '</div><div class="duo" style="margin-block-start:24px">' + rng('السعر', 19, 499, 79, 10) + rng('خصم الكوبون', 0, 60, 20, 5) + '</div></div>')
+PRICE = [49, 199, 79, 120, 35]
+SHELF = '<ul class="shelf">' + ''.join(f'<li>{cover(k, h)}<b>{n}</b><span>{t}<bdi>{p} ر.س</bdi></span></li>' for (k, t, _, n, h), p in zip(PRODS, PRICE)) + '</ul>'
+SHOP = ('<div class="duo panel" data-w="price"><div class="pcard2 plate">' + cover('book', 28) + '<p class="pt">دليل القيادة الفعّالة</p><div class="price-line"><b data-net>63 ر.س</b><s data-was>79 ر.س</s></div><span class="paybtn">اشترِ الآن</span></div>'
+        '<div style="display:flex;flex-direction:column;gap:32px;justify-content:center">' + rng('السعر', 19, 499, 79, 10) + rng('خصم الكوبون', 0, 60, 20, 5) + '</div></div>')
 add('digital-products', 'المنتجات الرقمية', 'بيع المنتجات الرقمية: كتب وفيديو وقوالب وملفات | زامن',
     'بِع الكتب والفيديو والملفات الصوتية والقوالب من متجر باسمك، مع تسليم فوري بعد الدفع وكوبونات خصم وبدون عمولة. جرّب زامن 14 يومًا مجانًا.',
-    hero('أنجزته مرة. بِعه كل يوم.', 'اختر نوع المنتج، وحدّد السعر والخصم، وشاهد ما سيراه عميلك.', SHOP)
+    hero('أنجزته مرة. بِعه كل يوم.', 'كتاب أو فيديو أو قالب أو ملف صوتي. تضيفه مرة، ويصل إلى كل عميل فور الدفع.', SHELF, split=True)
+    + sec('سعرك وخصمك كما يراهما عميلك.', 'حرّك السعر والخصم.', SHOP)
     + sec('ماذا يحدث بعد الشراء؟', '', seq([('يدفع العميل', 'مدى أو Apple Pay أو البطاقة، أو تحويل بنكي توافق عليه.'), ('يصل المنتج فورًا', 'يفتح التحميل أو المشاهدة تلقائيًا دون رسالة منك.'), ('تصدر الفاتورة', 'وتظهر العملية في سجل المدفوعات وتقرير المبيعات.')]), band=True)
     + sec('أدوات ترفع قيمة كل طلب.', '', bento(
         bn('كوبونات وعروض', 'كود لكل حملة أو موسم، من خطة النمو.', 'bn-big is-inverted', '<p class="big" style="color:#fff" dir="ltr">EID20</p>'),
@@ -155,26 +155,20 @@ add('digital-products', 'المنتجات الرقمية', 'بيع المنتج�
     final('أضف منتجك الأول.'))
 
 # ---------------------------------------------------------------- zamn-pay
-QR = '<svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 14h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zM8 0h1v1H8zm2 0h2v1h-2zM9 2h2v2H9zm-1 3h1v2H8zm3 0h2v1h-2zM8 8h2v1H8zm4 0h1v2h-1zm3 0h2v1h-2zm4 0h2v2h-2zM0 9h2v1H0zm4 0h3v2H4zm6 2h3v1h-3zm5 1h2v2h-2zm4 0h1v3h-1zM9 13h2v2H9zm4 2h1v2h-1zm3 1h2v1h-2zm-7 2h2v3H9zm4 1h3v1h-3zm5 0h2v2h-2z"/></svg>'
 
 
 def phone(inner):
     return f'<div class="phone"><div><small style="color:var(--ink-2)">دورة تحليل البيانات</small><p class="total"><span>الإجمالي</span><b>400 ر.س</b></p></div>{inner}</div>'
 
 
-INST = '<ul class="inst">' + ''.join(f'<li><i></i><b>100</b>{t}</li>' for t in ['اليوم', 'بعد شهر', 'شهرين', '3 أشهر']) + '</ul>'
-PAY = ('<div class="chooser panel" data-w="tabs">' + picks('طريقة الدفع', [('apple', 'Apple Pay', 'لمسة واحدة على iPhone'), ('qr', 'Apple Pay على الكمبيوتر', 'يمسح الرمز بجواله'), ('card', 'مدى والبطاقات', 'مدى وفيزا وماستركارد'), ('split', 'تقسيط', 'تابي وتمارا وجيل باي'), ('bank', 'تحويل بنكي', 'يرفق الإيصال وتوافق عليه')])
-       + panels([('apple', phone('<div class="field-ghost"><span>الدفع إلى</span><b>أكاديمية المهارات</b></div><span class="paybtn dark" dir="ltr">Apple Pay</span><span class="okline">تم الدفع. المحتوى مفتوح</span>')),
-                 ('qr', phone(f'<div class="qrbox">{QR}<p>امسح الرمز بكاميرا iPhone لإكمال الدفع</p></div>')),
-                 ('card', phone('<div class="field-ghost"><span>رقم البطاقة</span><span dir="ltr">•••• 4821</span></div><div class="field-ghost"><span>تاريخ الانتهاء</span><span dir="ltr">09/28</span></div><span class="paybtn">ادفع 400 ر.س</span>')),
-                 ('split', phone(INST + '<span class="paybtn">قسّمها على 4 دفعات</span>')),
-                 ('bank', phone('<div class="field-ghost"><span>إيصال التحويل</span><b>receipt.pdf</b></div><span class="paybtn">أرسل للمراجعة</span><span class="pill">بانتظار موافقتك</span>'))]) + '</div>')
+PAY = ('<div class="payhero">' + phone('<div class="field-ghost"><span>الدفع إلى</span><b>أكاديمية المهارات</b></div><span class="paybtn dark" dir="ltr">Apple Pay</span><span class="okline">تم الدفع. المحتوى مفتوح</span>')
+       + '<ul class="chips">' + ''.join(f'<li>{x}</li>' for x in ['مدى', 'Apple Pay', 'Visa', 'Mastercard', 'تابي', 'تمارا', 'جيل باي', 'تحويل بنكي']) + '</ul></div>')
 GROW = ('<div class="duo wide-a" data-w="recurring"><div class="panel"><div class="grow-bars" role="img" aria-label="نمو الإيراد الشهري خلال سنة">' + '<i></i>' * 12 + '</div><p class="axis"><span>الشهر الأول</span><span>الشهر 12</span></p></div>'
         '<div style="display:flex;flex-direction:column;gap:26px;justify-content:center">' + rng('الاشتراك الشهري', 20, 300, 99, 1) + rng('مشتركون جدد كل شهر', 5, 100, 25, 5)
         + '<div class="verdict is-inverted"><p>إيرادك في الشهر 12</p><span class="big"><span data-sum></span></span><p>ريال. مثال حسابي بافتراض استمرار كل المشتركين.</p></div></div></div>')
 add('zamn-pay', 'زامن باي', 'زامن باي | الدفع الإلكتروني للدورات والخدمات بدون عمولة',
     'استقبل المدفوعات بمدى وApple Pay والبطاقات والتقسيط والتحويل، مع اشتراكات متكررة وتسوية تلقائية وبدون رسوم تأسيس. جرّب زامن 14 يومًا مجانًا.',
-    hero('كل عميل يدفع بالطريقة التي يفضّلها.', 'وسائل الدفع جاهزة داخل منصتك دون عقود منفصلة أو برمجة. اختر طريقة وشاهدها.', PAY)
+    hero('كل عميل يدفع بالطريقة التي يفضّلها.', 'وسائل الدفع جاهزة داخل منصتك دون عقود منفصلة أو برمجة.', PAY, split=True)
     + sec('ثلاثة أصفار واضحة.', '', nums([('0', 'رسوم تأسيس'), ('0', 'رسوم شهرية على خدمة الدفع'), ('0%', 'عمولة زامن على مبيعاتك')]) + '<p class="fineprint" style="margin-block-start:24px">تطبّق بوابة الدفع رسوم معالجة على كل عملية. يوضّحها لك فريقنا قبل التفعيل.</p>', band=True)
     + sec('اشتراك واحد يكبر كل شهر.', 'يُحصّل المبلغ تلقائيًا في موعده، ويرى المشترك مدة التجديد قبل الشراء.', GROW)
     + rows(row2('مالك يصل إلى حسابك.', 'تسوية تلقائية إلى حسابك البنكي، وسجل لكل عملية، وفاتورة إلكترونية للعميل.', '<div class="panel"><table class="report"><caption class="sr-only">مثال لسجل العمليات</caption><thead><tr><th scope="col">العملية</th><th scope="col">الطريقة</th><th scope="col">المبلغ</th></tr></thead><tbody><tr><th scope="row">دورة</th><td>مدى</td><td>400 ر.س</td></tr><tr><th scope="row">استشارة</th><td>Apple Pay</td><td>250 ر.س</td></tr><tr><th scope="row">اشتراك</th><td>فيزا</td><td>99 ر.س</td></tr></tbody></table></div>', ['تحقق بخطوتين لحماية العمليات', 'أكثر من 3 ملايين ريال عالجتها زامن باي حتى مايو 2026']), band=True),
@@ -184,15 +178,12 @@ add('zamn-pay', 'زامن باي', 'زامن باي | الدفع الإلكتر�
     final('استقبل أول دفعة.'))
 
 # ---------------------------------------------------------------- communities
-TH = [('q', 'سؤال الأسبوع', 'نقاش مفتوح', [('سارة العتيبي', 'س', 330, 'ما أصعب جزء واجهكم في مشروع التخرّج؟'), ('محمد الشهري', 'م', 32, 'تحديد نطاق المشروع. بدأت واسعًا ثم اختصرت.')]),
-      ('w', 'اعرض عملك', 'آراء من زملائك', [('ليان الشهري', 'ل', 265, 'هذه صفحة الهبوط التي صمّمتها، ما رأيكم في العنوان؟'), ('خالد الدوسري', 'خ', 150, 'واضح. جرّبي تقصيره إلى سطر واحد.')]),
-      ('n', 'إعلانات المدرّب', 'التعليقات مغلقة أو مفتوحة', [('المدرّبة منى', 'م', 210, 'لقاء الخميس في السابعة مساءً. أرسلوا أسئلتكم هنا.'), ('نورة القحطاني', 'ن', 350, 'هل نراجع الواجب الثالث؟')])]
-THREAD = ('<div data-w="thread"><div class="chooser panel" data-w="tabs">' + picks('المساحة', [(i, t, s) for i, t, s, _ in TH])
-          + '<div>' + panels([(i, '<ol class="thread">' + ''.join(f'<li class="post{" reply" if k else ""}">{face(l, h)}<b>{n}</b><p>{m}</p></li>' for k, (n, l, h, m) in enumerate(p)) + '</ol>') for i, _, _, p in TH], 'plate')
-          + '<form class="reply-form" style="margin-block-start:14px"><label class="sr-only" for="reply">ردّك</label><input id="reply" type="text" maxlength="120" placeholder="اكتب ردًا وجرّب" autocomplete="off"><button class="btn btn-primary" type="submit">أرسل</button></form></div></div></div>')
+THREAD = ('<div class="lost"><div class="pile" aria-hidden="true">' + ''.join(f'<i>{x}</i>' for x in ['وين رابط التسجيل؟', 'أحد عنده الملف؟', 'رسالة محذوفة', '👍👍', 'نفس سؤال أمس']) + '</div><div class="kept"><p class="kept-t"><b>كيف أحدّد نطاق مشروع التخرّج؟</b><span class="pill hot">دورة إدارة المشاريع</span></p><ol class="thread">'
+          + ''.join(f'<li class="post{" reply" if k else ""}">{face(l, h)}<b>{n}</b><p>{m}</p></li>' for k, (n, l, h, m) in enumerate([('سارة العتيبي', 'س', 330, 'بدأت بفكرة واسعة، ولا أعرف ماذا أحذف.'), ('المدرّبة منى', 'م', 210, 'اكتبي المخرج النهائي في سطر واحد، واحذفي كل ما لا يخدمه.')]))
+          + '</ol><p class="okline">إجابة المدرّبة، محفوظة للدفعات القادمة</p></div></div>')
 add('communities', 'المجتمعات', 'مجتمعات المتدربين والأعضاء داخل منصتك | زامن',
     'أنشئ مجتمعًا لمتدربيك داخل منصتك: مواضيع وردود وصلاحيات، مرتبط بدوراتك وعلى نطاقك. جرّب زامن 14 يومًا مجانًا.',
-    hero('النقاش يبقى في منصتك، لا في مجموعة واتساب.', 'أسئلة وردود وأعمال متدربيك محفوظة ومرتبطة بدوراتك. شارك برد.', THREAD)
+    hero('النقاش يبقى في منصتك، لا في مجموعة واتساب.', 'أسئلة وردود وأعمال متدربيك محفوظة ومرتبطة بدوراتك.', THREAD, split=True)
     + sec('جاهز في ثلاث خطوات.', '', seq([('افتح المجتمعات', 'من لوحة تحكم منصتك.'), ('أضف مجتمعًا جديدًا', 'واختر الدورة أو الدورات المرتبطة به.'), ('سمّه وابدأ', 'اكتب أول موضوع، ويصل المشتركون مباشرة.')]), band=True)
     + sec('أنت من يضع القواعد.', '', bento(
         bn('مجتمع لكل دورة', 'يدخله المسجّلون فقط، أو اربطه بأكثر من دورة.', 'bn-big'),
@@ -214,9 +205,7 @@ PATH = ('<ol class="path">' + ''.join(f'<li><b>{t}</b><p>{p}</p></li>' for t, p 
     ('قدّم الطلب إلكترونيًا', 'من بوابة التراخيص في المركز. مدة ترخيص الجهة نحو 15 يوم عمل، ويسري أربع سنوات قابلة للتجديد.'),
     ('أطلق برنامجك', 'رسوم ترخيص البرنامج 1,500 ريال للدورة بحسب ما نُشر في يونيو 2025.')]) + '</ol>')
 SHARED = ['التأهيل لترخيص الجهة ومتابعته', 'منصة تحمل اسم الجهة بالعربية والإنجليزية', 'نظام اختبارات وأدوات منع الغش', 'تقارير لكل أطراف العملية التدريبية', 'شهادات بتصميمك واستبيانات رضا']
-KIND = ('<div class="chooser" data-w="tabs">' + picks('نوع التعلّم', [('async', 'غير متزامن', 'المتدرب يتعلّم في وقته'), ('sync', 'متزامن', 'مع فصول مباشرة')])
-        + panels([('async', '<h3 class="statement" style="margin-block-end:18px">باقة التعلّم غير المتزامن</h3>' + ticks(SHARED)), ('sync', '<h3 class="statement" style="margin-block-end:18px">باقة التعلّم المتزامن</h3>' + ticks(['كل ما في باقة غير المتزامن', 'فصول افتراضية مرتبطة تقنيًا بالمنصة', 'تسجيل الفصل وإضافته إلى الدورة', 'دردشة أثناء الفصل']))], 'panel')
-        + '</div>')
+KIND = ('<div class="duo">' + ''.join(f'<article class="panel mini"><h3>{h}</h3><p>{s}</p>{ticks(p)}</article>' for h, s, p in [('باقة التعلّم غير المتزامن', 'المتدرب يتعلّم في وقته.', SHARED), ('باقة التعلّم المتزامن', 'مع فصول مباشرة.', ['كل ما في باقة غير المتزامن', 'فصول افتراضية مرتبطة تقنيًا بالمنصة', 'تسجيل الفصل وإضافته إلى الدورة', 'دردشة أثناء الفصل'])]) + '</div>')
 add('nelc', 'ترخيص المركز الوطني', 'ترخيص المركز الوطني للتعليم الإلكتروني | منصة جاهزة من زامن',
     'جهّز منصتك التدريبية لمتطلبات المركز الوطني للتعليم الإلكتروني: خطوات الترخيص، وقائمة الجاهزية، والتكامل مع FutureX، وباقات زامن المتزامنة وغير المتزامنة.',
     hero('من طلب الترخيص إلى إطلاق البرنامج.', 'زامن مزوّد منصات مرخّص من المركز الوطني للتعليم الإلكتروني منذ 2022. نجهّز منصتك ونتابع معك متطلبات الترخيص.', first=btn('احجز عرضًا توضيحيًا', 'demo.html'), second=link('افحص جاهزيتك', '#ready'),

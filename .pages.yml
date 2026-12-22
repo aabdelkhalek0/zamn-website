@@ -1,0 +1,47 @@
+# Editor settings for Pages CMS (https://pagescms.org). It edits the files in content/blog/ from the browser.
+media:
+  input: site/assets/blog
+  output: https://zamn.app/assets/blog
+content:
+  - name: blog
+    label: المدونة
+    type: collection
+    path: content/blog
+    filename: { template: "{primary}.md", field: create }
+    create:
+      label: مقال جديد
+    view:
+      fields: [title, category, date, status]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: العنوان, type: string, required: true, description: "من 30 إلى 65 حرفًا" }
+      - { name: description, label: الوصف في نتائج البحث, type: text, required: true, description: "من 105 إلى 165 حرفًا" }
+      - { name: date, label: التاريخ, type: date, required: true }
+      - name: category
+        label: التصنيف
+        type: select
+        required: true
+        options:
+          values:
+            - { value: learn, label: التعليم الإلكتروني }
+            - { value: live, label: الفصول الافتراضية }
+            - { value: sell, label: البيع الرقمي }
+            - { value: market, label: التسويق }
+            - { value: work, label: الشركات والموظفون }
+            - { value: news, label: أخبار زامن }
+            - { value: story, label: قصص العملاء }
+      - { name: author, label: الكاتب, type: string }
+      - { name: image, label: صورة المشاركة, type: image }
+      - name: status
+        label: الحالة
+        type: select
+        required: true
+        default: draft
+        options:
+          values:
+            - { value: draft, label: مسودة }
+            - { value: published, label: منشور }
+            - { value: review, label: للمراجعة }
+      - { name: body, label: نص المقال, type: rich-text }

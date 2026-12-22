@@ -43,6 +43,8 @@
       const out = $('.count', el);
       const sets = $$('[data-set]', el);
       const state = {};
+      const more = $('[data-more]', el);
+      let limit = +el.dataset.limit || Infinity;
       const norm = (s) => s.replace(/[\u064B-\u0652]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
       const run = () => {
         const q = norm(search ? search.value.trim() : '');
@@ -51,27 +53,25 @@
           const kind = q || !state.f || state.f === '*' || i.dataset.f.split(' ').includes(state.f);
           const plan = !state.plan || +i.dataset.plan <= +state.plan;
           i.hidden = !(kind && plan && (!q || norm(i.textContent).includes(q)));
-          if (!i.hidden) n++;
+          if (!i.hidden && ++n > limit) i.hidden = true;
         });
+        if (more) more.hidden = n <= limit;
         $$('.fgroup', el).forEach((g) => { g.hidden = !$('[data-f]:not([hidden])', g); });
         if (out) out.textContent = n ? out.dataset.tpl.replace('#', fmt(n)) : out.dataset.none;
       };
       sets.forEach((s) => {
         const btns = $$('button', s);
         state[s.dataset.set] = btns.find((b) => b.getAttribute('aria-pressed') === 'true')?.value;
-        btns.forEach((b) => b.addEventListener('click', () => { press(btns, b); state[s.dataset.set] = b.value; run(); }));
+        btns.forEach((b) => b.addEventListener('click', () => { press(btns, b); state[s.dataset.set] = b.value; limit = +el.dataset.limit || Infinity; run(); }));
+      });
+      more?.addEventListener('click', () => {
+        const next = items.filter((i) => !i.hidden).length;
+        limit += +el.dataset.limit;
+        run();
+        $('a', items.filter((i) => !i.hidden)[next])?.focus();
       });
       search?.addEventListener('input', run);
       run();
-    },
-
-    /* Calendar keeps its shape and fades what was not chosen */
-    fade(el) {
-      const btns = $$('.opts button', el);
-      btns.forEach((b) => b.addEventListener('click', () => {
-        press(btns, b);
-        $$('.ev', el).forEach((e) => e.classList.toggle('off', b.value !== '*' && e.dataset.k !== b.value));
-      }));
     },
 
     host(el) {
@@ -165,29 +165,6 @@
       };
       [price, add].forEach((i) => i.addEventListener('input', run));
       run();
-    },
-
-    thread(el) {
-      const form = $('form', el);
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = $('input', form);
-        const v = input.value.trim();
-        if (!v) { input.focus(); return; }
-        const on = $('[data-p].is-on .thread', el) || $('.thread', el);
-        const add = (name, letter, h, msg) => {
-          const li = document.createElement('li');
-          li.className = 'post reply is-new';
-          li.innerHTML = '<i class="face"></i><b></b><p></p>';
-          li.children[0].textContent = letter; li.children[0].style.setProperty('--h', h);
-          li.children[1].textContent = name; li.children[2].textContent = msg;
-          on.append(li);
-          while (on.children.length > 5) on.children[2].remove();
-        };
-        add('أنت', 'أ', 210, v);
-        input.value = '';
-        setTimeout(() => add('المدرّب خالد', 'خ', 150, 'مشاركة ممتازة، ثبّتها في أعلى النقاش.'), calm.matches ? 0 : 1100);
-      });
     },
 
     storage(el) {
@@ -354,41 +331,11 @@
       run();
     },
 
-    merge(el) {
-      const box = $('.merge', el); const btns = $$('.opts button', el);
-      let touched = false;
-      const set = (b) => { press(btns, b); box.classList.toggle('is-one', b.value === 'one'); };
-      btns.forEach((b) => b.addEventListener('click', () => { touched = true; set(b); }));
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); setTimeout(() => { if (!touched) set(btns[1]); }, 1500); } }, { threshold: 0.6 });
-        io.observe(box);
-      }
-    },
-
     /* Four yes/no answers and an honest verdict */
     decide(el) {
       const btns = $$('.lessons button', el);
       const said = [['ابدأ بمنصة جاهزة', 'لا شيء في وضعك يستدعي بناء كاملًا. جرّب أولًا.'], ['الأقرب منصة جاهزة', 'سبب واحد لا يكفي غالبًا لتحمّل بناء وصيانة كاملين.'], ['ادرس الخيارين', 'اطلب عرضًا للبناء يشمل صيانة ثلاث سنوات، وقارنه بالاشتراك.'], ['البناء خيار جاد', 'ظروفك تسمح به. ابدأ بنطاق صغير واختبره.'], ['ابنِ منصتك', 'لديك الفريق والميزانية والوقت والسبب. البناء الخاص يناسبك أكثر منا.']];
       toggles(btns, (n) => { text($('[data-say]', el), said[n][0]); text($('[data-why]', el), said[n][1]); });
-    },
-
-    agenda(el) {
-      const r = $('input', el); const rows = $$('[data-w8]', el);
-      const run = () => {
-        fill(r); text($('output', el), r.value);
-        let left = +r.value;
-        rows.forEach((li, i) => {
-          const m = i === rows.length - 1 ? left : Math.max(2, Math.round(r.value * li.dataset.w8 / 100));
-          left -= m; li.style.setProperty('--v', m / r.value); text($('b', li), m + ' د');
-        });
-      };
-      r.addEventListener('input', run);
-      run();
-    },
-
-    prep(el) {
-      const btns = $$('.lessons button', el);
-      toggles(btns, (n) => text($('[data-say]', el), n === btns.length ? 'أنت جاهز للبث.' : `أنجزت ${n} من ${btns.length}`));
     },
 
     /* Percentage fee on sales; the fee comes from the page, not from here */

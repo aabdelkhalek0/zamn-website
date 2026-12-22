@@ -1,5 +1,6 @@
 """Files for AI tools and search engines: page.md beside every page, llms.txt, llms-full.txt, sitemap.xml, robots.txt."""
 import re
+from urllib.parse import quote
 
 import markdown
 
@@ -47,7 +48,6 @@ ABOUT = {
     'customers': ('قصص العملاء', 'منصات حقيقية وآراء أصحابها'),
     'story-permanent-solutions': ('قصة مركز الحلول الدائمة', 'منصة مرخّصة خلال 14 يوم عمل'),
     'blog': ('المدونة', 'أدلة عملية وقصص ومقارنات'),
-    'blog-webinar': ('دليل تنظيم الويبنار', 'خطة زمنية وقائمة تجهيز ونص تذكير'),
     'demo': ('احجز عرضًا توضيحيًا', 'اجتماع من 15 دقيقة عن نشاطك'),
     'about': ('عن زامن', 'القصة والفريق ومحطات الشركة'),
     'policy': ('سياسة الاستخدام والخصوصية', 'النص القانوني الكامل'),
@@ -56,7 +56,7 @@ ABOUT = {
 
 RELATED = {
     'virtual-classroom': 'online-training private-lessons vs-zoom', 'e-learning-management': 'nelc virtual-classroom use-training-centers',
-    'online-training': 'digital-products ai blog-webinar', 'private-lessons': 'reservations-and-appointments virtual-classroom use-consultants',
+    'online-training': 'digital-products ai communities', 'private-lessons': 'reservations-and-appointments virtual-classroom use-consultants',
     'reservations-and-appointments': 'private-lessons use-consultants zamn-pay', 'digital-products': 'online-training cloud-storage connecting-with-marketing-platforms',
     'zamn-pay': 'digital-products reservations-and-appointments vs-teachable', 'communities': 'online-training use-trainers vs-separate-tools',
     'nelc': 'e-learning-management use-training-centers story-permanent-solutions', 'ai': 'online-training blogs-and-articles vs-ai-coding',
@@ -65,7 +65,7 @@ RELATED = {
     'integrations': 'connecting-with-marketing-platforms zamn-pay vs-separate-tools', 'features': 'integrations cloud-storage compare',
     'launch-your-platform': 'page-builder zamn-pay vs-separate-tools', 'use-cases': 'educational-platforms customers use-associations',
     'compare': 'features customers launch-your-platform', 'vs-teachable': 'zamn-pay vs-kajabi use-trainers', 'vs-kajabi': 'connecting-with-marketing-platforms vs-teachable use-trainers',
-    'vs-moodle': 'e-learning-management vs-custom-development use-companies', 'vs-zoom': 'virtual-classroom vs-separate-tools blog-webinar',
+    'vs-moodle': 'e-learning-management vs-custom-development use-companies', 'vs-zoom': 'virtual-classroom vs-separate-tools private-lessons',
     'vs-custom-development': 'vs-ai-coding vs-moodle launch-your-platform', 'vs-separate-tools': 'integrations vs-zoom launch-your-platform',
     'vs-ai-coding': 'vs-custom-development page-builder ai', 'customers': 'use-training-centers use-associations about',
     'story-permanent-solutions': 'nelc e-learning-management use-training-centers', 'about': 'customers nelc blog',
@@ -79,7 +79,7 @@ SECTIONS = [
     ('الأدوات', 'ai page-builder blogs-and-articles connecting-with-marketing-platforms cloud-storage integrations launch-your-platform'),
     ('حالات الاستخدام', 'use-cases use-training-centers use-trainers use-consultants use-companies use-associations'),
     ('المقارنات', 'compare vs-teachable vs-kajabi vs-moodle vs-zoom vs-custom-development vs-separate-tools vs-ai-coding'),
-    ('قصص وأدلة', 'customers story-permanent-solutions blog blog-webinar'),
+    ('قصص وأدلة', 'customers story-permanent-solutions blog'),
     ('Optional', 'policy cookie-policy'),
 ]
 
@@ -119,7 +119,7 @@ def plans(pricing_html):
     return out
 
 
-def write_all(site):
+def write_all(site, posts=()):
     slugs = [s for _, names in SECTIONS for s in names.split()]
     texts = {}
     for s in slugs:
@@ -141,8 +141,9 @@ def write_all(site):
     for s in slugs:
         html = (site / f'{s}.html').read_text(encoding='utf8')
         urls.append(re.search(r'<link rel="canonical" href="([^"]+)"', html)[1])
+    days = {u: UPDATED for u in urls} | {f'{BASE}blog/{quote(p["slug"])}': p['date'] for p in posts}
     (site / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + '\n'.join(f'  <url><loc>{u}</loc><lastmod>{UPDATED}</lastmod></url>' for u in dict.fromkeys(urls)) + '\n</urlset>\n', encoding='utf8')
+        + '\n'.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>' for u, d in days.items()) + '\n</urlset>\n', encoding='utf8')
     (site / 'robots.txt').write_text(ROBOTS, encoding='utf8')
     return len(slugs)
 

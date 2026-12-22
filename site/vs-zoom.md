@@ -73,7 +73,7 @@
 
 - [الفصول الافتراضية: لقاءات مباشرة من المتصفح بسبورة وتسجيل](https://zamn.app/virtual-classroom.md)
 - [زامن والأدوات المنفصلة: منصة واحدة أو عدة أدوات](https://zamn.app/vs-separate-tools.md)
-- [دليل تنظيم الويبنار: خطة زمنية وقائمة تجهيز ونص تذكير](https://zamn.app/blog-webinar.md)
+- [الدروس الخصوصية: حصص فردية بالحجز والمتابعة](https://zamn.app/private-lessons.md)
 
 ## احكم بنفسك في 14 يومًا.
 

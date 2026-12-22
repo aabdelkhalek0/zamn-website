@@ -31,10 +31,14 @@ ALT = [('vs-teachable', 'Teachable', 'منصة عالمية للدورات', 'و
        ('vs-custom-development', 'برمجة خاصة', 'فريق يبني لك من الصفر', 'كل تفصيلة كما تريدها.', 'الإطلاق بداية المصروف: صيانة وأمان وتحديثات ما دامت المنصة تعمل.'),
        ('vs-separate-tools', 'أدوات جاهزة منفصلة', 'ووردبريس ونماذج وجداول', 'بداية سريعة بأدوات تعرفها.', 'أنت من ينقل البيانات بينها مع كل متدرب جديد.'),
        ('vs-ai-coding', 'البرمجة بالذكاء الاصطناعي', 'منصة تصفها فتُكتب', 'نموذج أولي في ساعات.', 'المسافة كبيرة بين نموذج يعمل ومنصة تستقبل مدفوعات الناس وبياناتهم.')]
-PICK = '<div class="chooser panel" data-w="tabs">' + picks('البديل الذي تقارنه', [(s, n, d) for s, n, d, _, _ in ALT]) + panels([(s, f'<div style="display:flex;flex-direction:column;gap:22px;height:100%;justify-content:center"><div><p class="kicker">قوته</p><p class="statement">{g}</p></div><div><p class="kicker">انتبه إلى</p><p class="statement">{b}</p></div>{btn("قارن زامن مع " + n, s + ".html")}</div>'.replace('class="btn', 'style="align-self:flex-start" class="btn')) for s, n, _, g, b in ALT], 'plate') + '</div>'
+def door(names):
+    return doors([(s + '.html', 'زامن أو ' + n if s.startswith('vs-') and n.isascii() else n, d, f'<span><b>قوته:</b> {g}</span> <span><b>انتبه إلى:</b> {b}</span>') for s, n, d, g, b in ALT if s in names])
+
+
+PICK = ('<div class="doors-group"><h2>منصات عالمية</h2>' + door(['vs-teachable', 'vs-kajabi', 'vs-moodle', 'vs-zoom']) + '</div><div class="doors-group"><h2>أن تبنيها بنفسك</h2>' + door(['vs-custom-development', 'vs-separate-tools', 'vs-ai-coding']) + '</div>')
 add('compare', 'المقارنات', 'قارن زامن بالبدائل | Teachable وKajabi وMoodle وZoom',
     'مقارنات منصفة بمصادر وتواريخ: زامن مع Teachable وKajabi وMoodle وZoom، ومع البرمجة الخاصة والأدوات المنفصلة والبرمجة بالذكاء الاصطناعي.',
-    hero('ما البديل الذي تفكّر فيه؟', 'اختره لتعرف قوته وما ينبغي أن تنتبه إليه. وسنقول لك متى يكون أنسب من زامن.', PICK, note='')
+    hero('ما البديل الذي تفكّر فيه؟', 'اضغط على اسمه لتفتح المقارنة. وسنقول لك متى يكون أنسب من زامن.', PICK, tool=True)
     + sec('كيف نقارن؟', '', bento(bn('من المصدر', 'نأخذ أسعار البدائل من مواقعها الرسمية، ونكتب تاريخ المراجعة.', 'bn-big'), bn('بالريال', 'نحوّل الدولار بسعر 3.75 ريال حتى تقارن الرقم بالرقم.', 'bn-big'),
           bn('نعترف بقوة البديل', 'في كل صفحة قسم يوضّح متى تختاره بدلًا منا.', 'bn-big is-inverted'), bn('لا نخمّن', 'ما لم نجده موثّقًا نكتبه كذلك.', 'bn-big tinted')))
     , None, TRY)
@@ -44,7 +48,7 @@ FEE = ('<div class="duo panel" data-w="fee" data-pct="7.5"><div style="display:f
        + '<p class="fineprint">الحساب لرسوم المنصة فقط على خطة Starter. الخطط الأعلى في Teachable دون هذه الرسوم، وتُضاف رسوم معالجة الدفع في الحالتين.</p></div><div class="verdict plate" aria-live="polite"><p>تدفع لخطة Starter كل شهر</p><span class="big"><span data-cut>900</span></span><p>ريال من مبيعاتك، أي <b data-year>10,800</b> ريال في السنة. وفي زامن: صفر.</p></div></div>')
 add('vs-teachable', 'زامن وTeachable', 'زامن أم Teachable؟ مقارنة الرسوم والدفع والميزات',
     'قارن زامن وTeachable: عمولة المبيعات، والدفع بمدى وتابي، والأسعار بالريال، والشهادات. مع حاسبة للعمولة ومصادر رسمية محدّثة.',
-    hero('زامن أم Teachable؟', 'كلاهما يبيع الدورات جيدًا. الفرق في عمولة الخطة الأولى وفي طريقة دفع عملائك. احسب العمولة على مبيعاتك.', FEE, note='')
+    hero('زامن أم Teachable؟', 'كلاهما يبيع الدورات جيدًا. الفرق في عمولة الخطة الأولى وفي طريقة دفع عملائك. احسب العمولة على مبيعاتك.', FEE, tool=True)
     + sec('وجهًا لوجه.', '', table('Teachable', [
         ('أقل خطة', '100 ريال شهريًا', '39 دولارًا، نحو 146 ريالًا شهريًا'),
         ('عمولة المنصة', 'لا عمولة في أي خطة', '7.5% على خطة Starter، ولا عمولة في الخطط الأعلى'),
@@ -84,15 +88,13 @@ add('vs-kajabi', 'زامن وKajabi', 'زامن أم Kajabi؟ مقارنة ال�
 JOBS = ['الاستضافة', 'التحديثات', 'النسخ الاحتياطي', 'الأمان', 'بوابة الدفع', 'تصميم الواجهة', 'المحتوى', 'الدعم الفني']
 
 
-def duty(who, mine):
-    return f'<ul class="duty{" done" if mine else ""}">' + ''.join(f'<li>{j} <span>{w}</span></li>' for j, w in zip(JOBS, who)) + '</ul>'
-
-
-DUTY = ('<div class="panel" data-w="tabs"><div class="opts center" role="group" aria-label="طريقة تشغيل المنصة" style="margin-block-end:24px"><button type="button" data-t="self" aria-pressed="true">Moodle على خادمك</button><button type="button" data-t="cloud" aria-pressed="false">MoodleCloud</button><button type="button" data-t="zamn" aria-pressed="false">زامن</button></div>'
-        + panels([('self', duty(['أنت'] * 8, False)), ('cloud', duty(['Moodle', 'Moodle', 'Moodle', 'Moodle', 'أنت', 'أنت', 'أنت', 'Moodle'], False)), ('zamn', duty(['زامن', 'زامن', 'زامن', 'زامن', 'زامن', 'أنت بالسحب والإفلات', 'أنت، ومعك زامن AI', 'زامن'], True))]) + '</div>')
+MINE = {'أنت': ' class="mine"'}
+WHO = [('أنت', 'Moodle', 'زامن')] * 4 + [('أنت', 'أنت', 'زامن')] + [('أنت', 'أنت', 'أنت')] * 2 + [('أنت', 'Moodle', 'زامن')]
+DUTY = ('<div class="panel"><table class="report whodoes"><caption class="sr-only">من يتولى كل مهمة في كل خيار</caption><thead><tr><th scope="col">المهمة</th><th scope="col">Moodle على خادمك</th><th scope="col">MoodleCloud</th><th scope="col">زامن</th></tr></thead><tbody>'
+        + ''.join(f'<tr><th scope="row">{j}</th>' + ''.join(f'<td><span{MINE.get(x, "")}>{x}</span></td>' for x in w) + '</tr>' for j, w in zip(JOBS, WHO)) + '</tbody></table></div>')
 add('vs-moodle', 'زامن وMoodle', 'زامن أم Moodle؟ من يتولى الاستضافة والتحديث والدفع',
     'قارن زامن وMoodle: الاستضافة والتحديثات والدفع والدعم، ومتى يكون النظام المفتوح المصدر الخيار الأفضل. مقارنة منصفة بمصادر رسمية.',
-    hero('Moodle مجاني. فمن يشغّله؟', 'النظام مفتوح المصدر ومرن جدًا. السؤال الأهم هو من يتولى كل مهمة بعد التثبيت. بدّل بين الخيارات.', DUTY, note='')
+    hero('Moodle مجاني. فمن يشغّله؟', 'النظام مفتوح المصدر ومرن جدًا. السؤال الأهم هو من يتولى كل مهمة بعد التثبيت.', DUTY, split=True)
     + sec('وجهًا لوجه.', '', table('Moodle', [
         ('التكلفة', 'اشتراك واضح من 100 ريال شهريًا', 'البرنامج مجاني، وتدفع للخادم ولمن يديره. أو اشتراك MoodleCloud'),
         ('عدد المستخدمين', 'غير محدود في كل الخطط', 'حسب خادمك، أو حتى 750 مستخدمًا في MoodleCloud'),
@@ -134,7 +136,7 @@ DEC = ('<div class="ready panel" data-w="decide"><div class="lessons">' + ''.joi
        + '</div><div class="verdict is-inverted" aria-live="polite" style="min-height:260px"><p>إجاباتك تقول</p><p class="headline" data-say>ابدأ بمنصة جاهزة</p><p data-why>لا شيء في وضعك يستدعي بناء كاملًا. جرّب أولًا.</p></div></div>')
 add('vs-custom-development', 'زامن والبرمجة الخاصة', 'منصة جاهزة أم برمجة خاصة؟ قارن قبل أن تبني',
     'هل تبني منصتك التعليمية بفريق برمجة أم تبدأ بمنصة جاهزة مثل زامن؟ قارن الملكية والتكلفة والصيانة والوقت، واختبر قرارك بأربعة أسئلة.',
-    hero('تبني أم تبدأ؟', 'البناء من الصفر قرار سليم أحيانًا. أربعة أسئلة توضّح الصورة، فاختر ما ينطبق عليك.', DEC, note='')
+    hero('تبني أم تبدأ؟', 'البناء من الصفر قرار سليم أحيانًا. أربعة أسئلة توضّح الصورة، فاختر ما ينطبق عليك.', DEC, tool=True)
     + sec('فاتورة ما بعد الإطلاق.', 'تكلفة البناء معروفة في العرض. هذه البنود تبقى معك كل سنة.', table('البرمجة الخاصة', [
         ('الوقت حتى الإطلاق', 'المنصة جاهزة، ووقتك للمحتوى والهوية', 'تحليل وتصميم وبرمجة واختبار قبل أول متدرب'),
         ('الاستضافة والأمان', 'ضمن الاشتراك', 'عقد استضافة ومراقبة وتحديثات أمنية'),
@@ -149,12 +151,10 @@ add('vs-custom-development', 'زامن والبرمجة الخاصة', 'منصة
 
 # ---------------------------------------------------------------- separate tools
 STEPS = ['يملأ المتدرب النموذج', 'ترسل له رقم الحساب', 'تراجع إيصال التحويل', 'تضيفه إلى جدول الدورة', 'ترسل رابط الدرس واللقاء', 'تذكّره قبل الموعد', 'تصمّم شهادته وترسلها', 'تحدّث تقرير المبيعات']
-TOOL = ('<div class="panel" data-w="tabs"><div class="opts center" role="group" aria-label="طريقة العمل" style="margin-block-end:24px"><button type="button" data-t="many" aria-pressed="true">أدوات منفصلة</button><button type="button" data-t="one" aria-pressed="false">زامن</button></div>'
-        + panels([('many', '<ul class="duty">' + ''.join(f'<li>{s} <span>{t}</span></li>' for s, t in zip(STEPS, ['نموذج', 'واتساب', 'البنك', 'جدول', 'بريد', 'واتساب', 'برنامج تصميم', 'جدول'])) + '</ul>'),
-                  ('one', '<ul class="duty done">' + ''.join(f'<li>{s} <span>تلقائي</span></li>' for s in ['يسجّل المتدرب ويدفع', 'يصله تأكيد الدفع', 'تصدر الفاتورة', 'ينضم إلى الدورة', 'يفتح الدرس واللقاء', 'يصله التذكير', 'تصدر الشهادة', 'يتحدّث التقرير']) + '</ul>')]) + '</div>')
+TOOL = ('<div class="chain"><ol>' + ''.join(f'<li><b>{s}</b><span>{t}</span></li>' for s, t in zip(STEPS, ['نموذج', 'واتساب', 'البنك', 'جدول', 'بريد', 'واتساب', 'برنامج تصميم', 'جدول'])) + '</ol><p class="chain-end"><b>على زامن</b> يسجّل المتدرب ويدفع، فتجري بقية الخطوات تلقائيًا.</p></div>')
 add('vs-separate-tools', 'زامن والأدوات المنفصلة', 'منصة واحدة أم أدوات جاهزة منفصلة؟ | زامن',
     'ووردبريس ونماذج جوجل وZoom وواتساب أم منصة واحدة؟ شاهد خطوات تسجيل متدرب واحد في الحالتين، وقارن التكلفة والوقت.',
-    hero('ثماني خطوات لكل متدرب جديد.', 'الأدوات المنفصلة تعمل، وأنت الرابط بينها. بدّل وشاهد الخطوات نفسها على زامن.', TOOL, note='')
+    hero('ثماني خطوات لكل متدرب جديد.', 'الأدوات المنفصلة تعمل، وأنت الرابط بينها.', TOOL, split=True)
     + sec('وجهًا لوجه.', '', table('أدوات منفصلة', [
         ('البداية', 'حساب واحد وتجربة 14 يومًا', 'سريعة ومجانية غالبًا في أول أسبوع'),
         ('التكلفة', 'اشتراك واحد من 100 ريال شهريًا', 'اشتراك لكل أداة. إضافة LearnDash لووردبريس مثلًا من 350 دولارًا سنويًا، غير الاستضافة'),
@@ -249,10 +249,10 @@ for u in UC:
         + sec('حالات أخرى.', '', lks([(x['slug'] + '.html', x['name'], x['hub'], 'شاهد الحالة') for x in third]), band=True),
         ('أسئلة قبل البدء.', u['qs']), final('جهّز منصتك هذا الأسبوع.'), parent=UH, kind='Service')
 
-GO = '<div class="chooser panel" data-w="tabs">' + picks('نوع نشاطك', [(u['slug'], u['name'], u['hub']) for u in UC]) + panels([(u['slug'], f'<div style="display:grid;gap:24px"><h2 class="statement">{u["h1"]}</h2>{u["art"]}<div>{btn("شاهد حالة " + u["name"], u["slug"] + ".html")}</div></div>') for u in UC]) + '</div>'
+GO = doors([(u['slug'] + '.html', u['name'], u['hub'], u['lede']) for u in UC])
 add('use-cases', 'حالات الاستخدام', 'حالات استخدام زامن | مراكز ومدرّبون ومستشارون وشركات وجمعيات',
     'اختر نشاطك وشاهد كيف تبدو منصتك: مراكز التدريب والمدرّبون والمستشارون والشركات والجهات غير الربحية، مع الأدوات والخطة المناسبة لكل حالة.',
-    hero('كيف ستبدو منصتك؟', 'اختر نشاطك.', GO, note='')
+    hero('كيف ستبدو منصتك؟', 'اختر الأقرب إلى نشاطك، وشاهد مثالًا وأدوات وخطة تناسبه.', GO, tool=True)
     + sec('أو ابدأ من المهمة.', '', lks([('digital-products.html', 'أبيع ملفات وكتبًا', 'متجر رقمي بتسليم فوري.', 'المنتجات الرقمية'), ('private-lessons.html', 'أعطي دروسًا خصوصية', 'سبورة وحجز وحساب لولي الأمر.', 'الدروس الخصوصية'), ('nelc.html', 'أحتاج إلى ترخيص', 'جاهزية المتطلبات والتكامل.', 'المركز الوطني')]), band=True),
     None, final('لم تجد نشاطك؟ حدّثنا عنه.', 'اجتماع من 15 دقيقة نراجع فيه ما تقدّمه وكيف يعمل على زامن.', first=btn('احجز عرضًا توضيحيًا', 'demo.html'), second=link('ابدأ تجربتك المجانية', SIGNUP)))
 
@@ -266,18 +266,18 @@ SPAN = '<div class="span-viz panel"><div><p>مع المزوّد السابق <b>
 STORY = 'story-permanent-solutions.html'
 add('customers', 'قصص العملاء', 'قصص عملاء زامن | منصات حقيقية ونتائج موثّقة',
     'شاهد منصات حقيقية بُنيت على زامن لمعاهد ومراكز وجهات غير ربحية وأفراد، واقرأ كيف أطلق مركز الحلول الدائمة منصته المرخّصة في 14 يوم عمل.',
-    hero('سنة من المحاولة. ثم 14 يوم عمل.', 'هذه قصة مركز الحلول الدائمة للتدريب، من التعثر إلى منصة مرخّصة.', SPAN, first=btn('اقرأ القصة', STORY), second=link('تصفّح المنصات', '#sites'), note='')
-    + sec('منصات تعمل الآن.', 'افتح أي منصة وجرّبها كما يراها عملاؤها.',
-          '<div data-w="filter"><div class="opts center" role="group" aria-label="نوع الجهة" data-set="f">' + ''.join(f'<button type="button" value="{v}" {pressed(v == "*")}>{t}</button>' for v, t in [('*', 'الكل'), ('centers', 'معاهد ومراكز'), ('health', 'تدريب صحي'), ('npo', 'غير ربحي'), ('people', 'أفراد')]) + '</div>' + sites() + '</div>', anchor='sites')
+    hero('افتح منصاتهم بنفسك.', f'{len(SITES)} منصة حقيقية تعمل الآن على زامن. افتح أيًّا منها كما يراها عملاؤها.', tool=True, art=
+          '<div data-w="filter"><div class="opts center" role="group" aria-label="نوع الجهة" data-set="f">' + ''.join(f'<button type="button" value="{v}" {pressed(v == "*")}>{t}</button>' for v, t in [('*', 'الكل'), ('centers', 'معاهد ومراكز'), ('health', 'تدريب صحي'), ('npo', 'غير ربحي'), ('people', 'أفراد')]) + '</div>' + '<h2 class="sr-only">المنصات</h2>' + sites() + '</div>')
+    + sec('', '', f'<a class="tale" href="{STORY}"><span class="big">14</span><span class="tale-c"><b>سنة كاملة بلا إطلاق. ثم 14 يوم عمل.</b><span>قصة مركز الحلول الدائمة للتدريب، من التعثر إلى منصة مرخّصة.</span></span><span class="btn btn-primary">اقرأ القصة</span></a>')
     + sec('بكلماتهم.', '', '<div class="voices3">' + ''.join(quote(*q) for q in QUOTES) + '</div>', band=True)
     + sec('زامن في أرقام.', '', nums([('+800', 'عميل منذ 2020'), ('+5,000', 'منتج رقمي منشور'), ('4.7', 'من 5 في تقييمات العملاء')])),
     None, final('قصتك هي التالية.'))
 add('story-permanent-solutions', 'مركز الحلول الدائمة', 'قصة مركز الحلول الدائمة | منصة مرخّصة في 14 يوم عمل مع زامن',
     'كيف انتقل مركز الحلول الدائمة للتدريب من عام دون إطلاق إلى منصة مرخّصة من المركز الوطني وأول برنامج معتمد خلال 14 يوم عمل مع زامن.',
-    hero('من عام متوقف إلى أول برنامج مرخّص.', 'مركز الحلول الدائمة للتدريب أطلق منصته وحصل على الترخيص خلال 14 يوم عمل.', SPAN, note='')
+    hero('من عام متوقف إلى أول برنامج مرخّص.', 'مركز الحلول الدائمة للتدريب أطلق منصته وحصل على الترخيص خلال 14 يوم عمل.', SPAN, split=True)
     + '<section class="pg-sec"><div class="wrap story-body"><h2 style="margin-block-start:0">قبل زامن</h2><p>اشترك المركز لدى مزوّد آخر لأنظمة إدارة التعلّم بتكلفة مرتفعة. ومرّت سنة كاملة دون إطلاق المنصة ودون ترخيص، مع نقص في الدعم المتخصص وغياب للإرشاد في خطوات الترخيص.</p>'
       '<h2>نقطة التحوّل</h2><p>سمع فريق المركز عن زامن عبر إذاعة UFM، وبدأت القصة بمكالمة تعريفية. بعدها جهّز فريق زامن المنصة، وربط النطاق، وهيّأها لمتطلبات المركز الوطني للتعليم الإلكتروني، مع مدير حساب يتابع التفاصيل.</p>'
-      '<figure class="quote is-on" style="position:static;opacity:1;visibility:visible;margin-block:28px"><blockquote class="statement">«خدمتكم راقية ومميزة وفعلاً ريحتونا من المجال التقني للتدريب بأكمله.»</blockquote><figcaption style="margin-block-start:16px;color:var(--ink-2)">ديمة، مديرة البرامج في المركز</figcaption></figure>'
+      '<figure class="quote is-on" style="position:static;opacity:1;visibility:visible;margin-block:28px"><blockquote class="statement">«خدمتكم راقية ومميزة وفعلاً ريحتونا من المجال التقني للتدريب بأكمله.»</blockquote><figcaption style="display:block;margin:16px 0 0;text-align:start;color:var(--ink-2)">ديمة، مديرة البرامج في المركز</figcaption></figure>'
       '<h2>النتيجة</h2><p>خلال 14 يوم عمل كانت المنصة مطلقة ومرخّصة. وأول برنامج مرخّص عليها هو «أساسيات استخدام برنامج Power BI»، ويجمع بين التعلّم المتزامن وغير المتزامن.</p></div></section>'
     + sec('القصة في أرقام.', '', nums([('14', 'يوم عمل حتى الإطلاق والترخيص'), ('30', 'ساعة تدريبية في أول برنامج'), ('1', 'مدير حساب من البداية إلى الإطلاق')]) + '<p class="srcs">المصدر: <a href="https://zamn.app/blog/launch-permanent-solutions-center" rel="noopener">دراسة الحالة المنشورة في مدونة زامن</a>، مايو 2026. تختلف المدة من جهة إلى أخرى حسب اكتمال المتطلبات.</p>', band=True)
     + sec('ما استخدمه المركز.', '', lks([('nelc.html', 'باقة المركز الوطني', 'تأهيل المنصة لمتطلبات الترخيص.', 'افحص جاهزيتك'), ('virtual-classroom.html', 'الفصول الافتراضية', 'للجزء المتزامن من البرنامج.', 'شاهد القاعة'), ('e-learning-management.html', 'إدارة البرامج', 'محتوى واختبارات وشهادات.', 'شاهد التقويم')])),

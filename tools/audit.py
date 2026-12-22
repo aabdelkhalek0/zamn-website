@@ -9,8 +9,10 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote, unquote
 
 import ai_files
+import blog
 import markdown
 from dom import Node, parse
 
@@ -29,6 +31,43 @@ def load():
     for f in sorted(SITE.glob('*.html')):
         pages[f.stem] = parse(f.read_text(encoding='utf8'))
     return pages
+
+
+def posts():
+    """Every blog post shares one template, so only what an editor can break is checked here."""
+    bad = []
+    for p in blog.load():
+        text = (SITE / 'blog' / f'{p["slug"]}.html').read_text(encoding='utf8')
+        r = parse(text).root
+        main = next(r.all('main'))
+        add = lambda code, msg: bad.append((p['slug'], code, msg))
+        if len(list(main.all('h1'))) != 1:
+            add('S3', 'not one h1')
+        lv = [int(h.tag[1]) for h in main.all('h1', 'h2', 'h3', 'h4')]
+        if any(b > a + 1 for a, b in zip(lv, lv[1:])):
+            add('S3', 'heading level skipped')
+        for x in r.all('a', 'link', 'script', 'img'):
+            u = x.attrs.get('href') or x.attrs.get('src') or ''
+            if x.attrs.get('rel') == 'canonical' and unquote(u) != f'{BASE}blog/{p["slug"]}':
+                add('S5', u)
+            if u and not re.match(r'https?:|mailto:|tel:|#|data:', u) and not (SITE / 'blog' / unquote(u.split('#')[0].split('?')[0])).exists():
+                add('S8', 'broken link ' + unquote(u))
+        if 'framerusercontent' in text:
+            add('S8', 'picture still on Framer')
+        if p.get('image', '').startswith(blog.MEDIA_URL) and not (blog.MEDIA / unquote(p['image'][len(blog.MEDIA_URL):])).exists():
+            add('S6', 'missing share picture ' + p['image'])
+        for a in main.all('a'):
+            if not a.text() and not a.attrs.get('aria-label') and not next(a.all('img'), None):
+                add('A4', 'empty link ' + a.attrs.get('href', ''))
+        shown = main.text()
+        if '**' in shown or '](' in shown:
+            add('W1', 'raw Markdown shows: ' + shown[max(0, shown.find('**') - 30):shown.find('**') + 30])
+        for w in RIVALS:
+            if w in shown and w not in ('مساق', 'تيرا'):
+                add('W10', 'names a local competitor: ' + w)
+        if re.search(r'منصة (مساق|إدراك|رواق|المنتور|نفهم|سلة|زد)', shown):
+            add('W10', 'names a local competitor: ' + re.search(r'منصة (مساق|إدراك|رواق|المنتور|نفهم|سلة|زد)', shown)[0])
+    return bad
 
 
 def audit(pages):
@@ -66,7 +105,7 @@ def audit(pages):
             add('S4', 'empty heading')
         canon = [l.attrs['href'] for l in r.all('link') if l.attrs.get('rel') == 'canonical']
         want = BASE + ('' if n == 'index' else n)
-        if not noindex and (len(canon) != 1 or (canon[0] != want and n != 'blog-webinar')):
+        if not noindex and (len(canon) != 1 or canon[0] != want):
             add('S5', f'canonical {canon}')
         for k in ['og:title', 'og:description', 'og:url', 'og:type', 'og:locale', 'og:site_name', 'og:image', 'og:image:alt', 'twitter:card']:
             if not metas.get(k) and not noindex:
@@ -136,6 +175,9 @@ def audit(pages):
                 add('A7', 'input without a label')
             if x.attrs.get('target') == '_blank' and 'noopener' not in x.attrs.get('rel', ''):
                 add('S12', 'target blank without noopener')
+        for u in main.all('ul'):                # post titles are the writers' own words
+            if 'plist' in u.attrs.get('class', ''):
+                u.kids = []
         if n not in LEGAL:
             blocks = [x for x in main.all('p', 'li', 'h1', 'h2', 'h3', 'button', 'a', 'summary', 'td', 'figcaption', 'small', 'span', 'b')]
             for x in blocks:
@@ -192,8 +234,7 @@ def audit(pages):
         out['(site)'].append(('S8', 'no sitemap.xml'))
     else:
         locs = set(re.findall('<loc>(.*?)</loc>', sm.read_text(encoding='utf8')))
-        want = {BASE + ('' if n == 'index' else n) for n in pages if n not in ('404', 'blog-webinar')}
-        want |= {x.attrs['href'] for x in pages['blog-webinar'].root.all('link') if x.attrs.get('rel') == 'canonical'}
+        want = {BASE + ('' if n == 'index' else n) for n in pages if n != '404'} | {BASE + 'blog/' + quote(p['slug']) for p in blog.load()}
         if locs != want:
             out['(site)'].append(('S8', f'sitemap differs: {sorted(locs ^ want)}'))
     if not (SITE / 'robots.txt').exists():
@@ -244,5 +285,8 @@ if __name__ == '__main__':
         items = collections.OrderedDict.fromkeys(res[n])
         print(f'{n}: ' + ' ; '.join(f'[{c}] {m}' for c, m in items))
         tot.update(c for c, _ in items)
+    for slug, c, m in posts():
+        print(f'blog/{slug}: [{c}] {m}')
+        tot[c] += 1
     print('\nTOTAL', sum(tot.values()), dict(sorted(tot.items())))
     sys.exit(1 if tot else 0)
