@@ -17,6 +17,7 @@ Facts for this repository only. For method, use the general skills when availabl
 ## Content facts
 
 - Free trial: 14 days, all features.
+- Customers: more than 800 (confirmed 2026-12-22). Do not use the 6,500 platforms figure from the old live `llms.txt`.
 - Keep current product names: المواقع الإلكترونية، الفصول الافتراضية، المركز الوطني للتعليم الإلكتروني.
 - Page copy is Modern Standard Arabic. Conversation and plan files are in Egyptian Arabic.
 - Sample academy: أكاديمية المهارات. Sample domain: `example.sa`, never a real one.
