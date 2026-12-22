@@ -39,6 +39,8 @@
     btn.setAttribute('aria-expanded', String(open));
     panel.hidden = !open;
     nav.classList.toggle('is-open', !mega.hidden || !mobileMenu.hidden);
+    // The phone menu covers the page, so the keyboard and screen readers stay out of what is behind it
+    document.querySelectorAll('main, .footer').forEach((el) => { el.inert = !mobileMenu.hidden; });
   };
   menuBtn?.addEventListener('click', () => setOpen(menuBtn, mega, mega.hidden));
   burger?.addEventListener('click', () => {
@@ -50,7 +52,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (!mega.hidden) { setOpen(menuBtn, mega, false); menuBtn.focus(); }
-    if (!mobileMenu.hidden) { setOpen(burger, mobileMenu, false); document.body.style.overflow = ''; burger.focus(); }
+    if (!mobileMenu.hidden) { setOpen(burger, mobileMenu, false); document.body.style.overflow = ''; burger.setAttribute('aria-label', 'فتح القائمة'); burger.focus(); }
   });
   document.addEventListener('click', (e) => {
     if (!mega.hidden && !mega.contains(e.target) && !menuBtn.contains(e.target)) setOpen(menuBtn, mega, false);
@@ -59,10 +61,15 @@
   /* ---------- One scroll loop for everything scroll-linked ---------- */
   const story = $('.story');
   const track = $('.story-track');
+  const storyStage = $('.story-stage');
   const steps = $$('.step', story);
   const screens = $$('.screen', story);
   const urlText = $('.url-text', story);
-  const urls = urlText ? urlText.dataset.urls.split('|') : [];
+  const urls = urlText.dataset.urls.split('|');
+  const products = $$('.prod-list li', story);
+  const pay = $('.ui-pay', story);
+  const payMethods = $$('.pay-methods li', pay);
+  const swatches = $$('.swatch', story);
   const wa = $('.wa-float');
   const heroBrowser = $('.hero-proof .marquee');
   const heroCopy = $('.hero-copy');
@@ -80,16 +87,27 @@
   const svcRtl = svcTrack && getComputedStyle(svcTrack).direction === 'rtl';
   let pinned = false;
   let maxX = 0;
+  const cards = $$('.svc', svcTrack);
   const layoutPin = () => {
     if (!svc) return;
-    pinned = !reduceMotion.matches && innerHeight >= 600;
-    svc.classList.toggle('is-pinned', pinned);
-    // Only pin when the heading and cards fit on screen; short windows scroll normally.
-    if (pinned && stage.scrollHeight > stage.clientHeight + 2) { pinned = false; svc.classList.remove('is-pinned'); }
-    if (!pinned) { pin.style.height = ''; return; }
+    svc.classList.add('is-pinned');
     pin.style.height = '';
+    // Short windows and landscape phones keep the normal sideways swipe. The stage is measured with the
+    // browser bar showing, so the answer does not change while the bar slides in and out.
+    const fits = stage.scrollHeight <= stage.clientHeight + 2 && stage.offsetHeight + nav.offsetHeight <= innerHeight + 2;
+    pinned = !reduceMotion.matches && fits;
+    svc.classList.toggle('is-pinned', pinned);
+    if (!pinned) return;
     maxX = Math.max(0, svcTrack.scrollWidth - svcTrack.clientWidth);
     pin.style.height = `${stage.offsetHeight + maxX}px`;
+  };
+  // Story: center the stage on wide screens; on phones it sits right under the bar.
+  let stick = 0;
+  const layoutStory = () => {
+    const navH = nav.offsetHeight;
+    const free = innerHeight - navH - storyStage.offsetHeight;
+    stick = navH + (innerWidth > 860 ? Math.max(16, free / 2) : 16);
+    storyStage.style.setProperty('--stick', `${stick}px`);
   };
   const pinSpan = () => pin.offsetHeight - stage.offsetHeight;
   const pinTop = () => scrollY + pin.getBoundingClientRect().top - nav.offsetHeight;
@@ -97,10 +115,46 @@
   const setScene = (n) => {
     if (n === scene) return;
     scene = n;
-    story.dataset.scene = String(n);
     steps.forEach((s, i) => s.classList.toggle('on', i === n));
-    screens.forEach((s, i) => s.setAttribute('aria-hidden', String(i !== n)));
-    if (urlText) urlText.textContent = urls[n] || urls[0];
+    screens.forEach((s, i) => {
+      s.classList.toggle('is-on', i === n);
+      s.classList.toggle('is-past', i < n);
+      s.setAttribute('aria-hidden', String(i !== n));
+    });
+    urlText.textContent = urls[n];
+  };
+
+  // The brand color: scrolling tries a few, a click keeps one and carries it to the closing section.
+  const launch = $('.launch');
+  let brandPicked = false;
+  let brandNow = '#0787ff';
+  const setBrand = (color) => {
+    if (color === brandNow) return;
+    brandNow = color;
+    story.style.setProperty('--brand', color);
+    swatches.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.color === color)));
+  };
+  swatches.forEach((b) => b.addEventListener('click', () => {
+    brandPicked = true;
+    setBrand(b.dataset.color);
+    launch.style.setProperty('--brand', b.dataset.color);
+  }));
+
+  // Every scene has its own small timeline, t runs 0 to 1 inside it.
+  const TOUR = ['#0787ff', '#6b4fd8', '#0f7b6c'];
+  const last = {};
+  const once = (key, value, run) => { if (last[key] !== value) { last[key] = value; run(value); } };
+  const playScene = (n, t, approach) => {
+    once('build', Math.round(approach * 5), (v) => { story.dataset.build = String(v); });
+    if (n === 0 && !brandPicked) setBrand(TOUR[Math.min(2, Math.floor(t * 3))]);
+    const shown = n < 1 ? 0 : n > 1 ? products.length : Math.min(products.length, 1 + Math.floor(t * 1.15 * products.length));
+    once('shown', shown, (v) => products.forEach((li, i) => {
+      li.classList.toggle('in', i < v);
+      li.classList.toggle('is-new', i === v - 1 && n === 1);
+    }));
+    const method = n < 2 ? -1 : Math.min(3, Math.floor(t / 0.13));
+    once('method', method, (v) => payMethods.forEach((li, i) => li.classList.toggle('on', i === v)));
+    once('pay', n < 2 || t < 0.52 ? 'idle' : t < 0.6 ? 'press' : 'paid', (v) => { pay.dataset.pay = v; });
   };
 
   const update = () => {
@@ -123,23 +177,30 @@
       const p = clamp((scrollY - pinTop()) / pinSpan(), 0, 1);
       svcTrack.scrollLeft = (svcRtl ? -1 : 1) * p * maxX;
       svcProg?.style.setProperty('--p', p.toFixed(4));
+      once('card', Math.round(p * (cards.length - 1)), (v) => cards.forEach((c, i) => c.classList.toggle('is-now', i === v)));
     }
 
-    if (story && track) {
-      const r = track.getBoundingClientRect();
-      const span = r.height - vh;
-      const p = clamp(-r.top / span, 0, 0.9999);
-      const pos = p * steps.length;
+    const r = track.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < vh) {
+      const pos = clamp((stick - r.top) / (r.height - storyStage.offsetHeight), 0, 0.9999) * steps.length;
       const n = Math.floor(pos);
       setScene(n);
-      steps.forEach((s, i) => s.style.setProperty('--fill', i < n ? 1 : i === n ? (pos - n).toFixed(3) : 0));
+      playScene(n, pos - n, clamp(1.15 - (r.top - stick) / (vh * 0.6), 0, 1));
+      steps.forEach((s, i) => s.style.setProperty('--p', i < n ? 1 : i === n ? (pos - n).toFixed(3) : 0));
     }
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { layoutPin(); onScroll(); }, { passive: true });
-  addEventListener('load', () => { layoutPin(); onScroll(); });
+  let lastW = innerWidth;
+  let lastH = innerHeight;
+  addEventListener('resize', () => {
+    // A phone's browser bar changes the height while scrolling: not a reason to lay out again.
+    if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 130) { lastW = innerWidth; lastH = innerHeight; layoutStory(); layoutPin(); }
+    onScroll();
+  }, { passive: true });
+  addEventListener('load', () => { layoutStory(); layoutPin(); onScroll(); });
   reduceMotion.addEventListener('change', () => { layoutPin(); onScroll(); });
+  layoutStory();
   layoutPin();
   update();
 
@@ -152,21 +213,29 @@
     });
   });
 
+  // A sideways swipe on the pinned cards moves to the next or previous card.
+  let swipe = null;
+  svcTrack?.addEventListener('pointerdown', (e) => { if (pinned && e.pointerType === 'touch') swipe = { x: e.clientX, y: scrollY, card: last.card || 0 }; });
+  svcTrack?.addEventListener('pointermove', (e) => {
+    if (swipe) scrollTo({ top: swipe.y + (svcRtl ? 1 : -1) * (e.clientX - swipe.x) * (pinSpan() / maxX), behavior: 'instant' });
+  });
+  svcTrack?.addEventListener('pointerup', (e) => {
+    if (!swipe) return;
+    const dx = (svcRtl ? 1 : -1) * (e.clientX - swipe.x);
+    const to = clamp(swipe.card + (Math.abs(dx) > 40 ? Math.sign(dx) : 0), 0, cards.length - 1);
+    if (Math.abs(dx) > 8) scrollTo({ top: pinTop() + (to / (cards.length - 1)) * pinSpan(), behavior: 'smooth' });
+    swipe = null;
+  });
+  svcTrack?.addEventListener('pointercancel', () => { swipe = null; }); // the browser took over: vertical scroll
+
   // Clicking a story step jumps to that scene.
   steps.forEach((s, i) => {
     s.addEventListener('click', () => {
       const r = track.getBoundingClientRect();
-      const top = scrollY + r.top + (r.height - innerHeight) * ((i + 0.15) / steps.length);
+      const top = scrollY + r.top - stick + (r.height - storyStage.offsetHeight) * ((i + 0.15) / steps.length);
       scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     });
   });
-
-  /* ---------- Story scene 1: try a brand color ---------- */
-  const identity = $('.ui-identity');
-  $$('.swatch', identity).forEach((b) => b.addEventListener('click', () => {
-    identity.style.setProperty('--brand', b.dataset.color);
-    $$('.swatch', identity).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  }));
 
   /* ---------- Showcase marquee: duplicate rows for a seamless loop ---------- */
   $$('.marquee-row, .logo-row').forEach((row) => {
@@ -211,60 +280,158 @@
     sync();
   });
 
-  /* ---------- AI demo: type the prompt, then reveal the outline ---------- */
-  const ai = $('[data-ai]');
-  if (ai) {
-    const typed = $('.ai-typed', ai);
-    const text = typed.dataset.text;
-    const rows = $$('.ai-out li', ai);
-    const run = () => {
-      if (reduceMotion.matches) {
-        typed.textContent = text;
-        rows.forEach((li) => li.classList.add('in'));
-        ai.classList.add('done');
-        return;
-      }
-      let i = 0;
-      const type = () => {
-        typed.textContent = text.slice(0, ++i);
-        if (i < text.length) setTimeout(type, 42 + Math.random() * 40);
-        else rows.forEach((li, k) => setTimeout(() => {
-          li.classList.add('in');
-          if (k === rows.length - 1) ai.classList.add('done');
-        }, 380 + k * 220));
-      };
-      type();
-    };
-    new IntersectionObserver((entries, obs) => {
-      if (entries[0].isIntersecting) { obs.disconnect(); run(); }
-    }, { threshold: 0.45 }).observe(ai);
-  }
+  /* ---------- Rows of logos and sites rest while off screen ---------- */
+  const rest = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)));
+  $$('.marquee, .logo-marquee').forEach((m) => rest.observe(m));
 
-  /* ---------- Testimonials ---------- */
+  /* ---------- Drawings that play once, when seen ---------- */
+  const seen = new IntersectionObserver((es, obs) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); obs.unobserve(e.target); }
+  }), { threshold: 0.4 });
+  $$('[data-seen]').forEach((el) => seen.observe(el));
+
+  /* ---------- AI: pick a topic, the course gets built ---------- */
+  const ai = $('[data-ai]');
+  const COURSES = [
+    { prompt: 'أساسيات التسويق الرقمي للمبتدئين', mods: [['ما هو التسويق الرقمي؟', 3], ['بناء شخصية العميل', 4], ['صناعة محتوى يجذب الانتباه', 5], ['الإعلانات وقياس النتائج', 4]] },
+    { prompt: 'تصوير المنتجات بكاميرا الجوال', mods: [['إعدادات الكاميرا', 3], ['الإضاءة والزوايا', 5], ['تكوين الصورة', 4], ['التعديل والنشر', 3]] },
+    { prompt: 'المحادثة الإنجليزية في العمل', mods: [['التعارف وتقديم نفسك', 4], ['الاجتماعات والمكالمات', 5], ['العروض التقديمية', 3], ['التفاوض بثقة', 5]] },
+  ];
+  const typed = $('.ai-typed', ai);
+  const map = $('.ai-map', ai);
+  const topicBtns = $$('.ai-topics button', ai);
+  let typing;
+  const buildCourse = (i) => {
+    const course = COURSES[i];
+    clearInterval(typing);
+    topicBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    ai.classList.remove('built', 'done');
+    const finish = () => {
+      let n = 0;
+      map.replaceChildren(...course.mods.map(([name, lessons]) => {
+        const li = document.createElement('li');
+        const blks = document.createElement('div');
+        blks.className = 'blks';
+        blks.setAttribute('aria-hidden', 'true');
+        for (let l = 0; l < lessons; l += 1) {
+          const b = document.createElement('i');
+          b.style.setProperty('--l', l);
+          b.style.setProperty('--n', n);
+          n += 1;
+          blks.append(b);
+        }
+        const mod = document.createElement('div');
+        mod.className = 'mod';
+        const title = document.createElement('b');
+        title.textContent = name;
+        const count = document.createElement('span');
+        count.textContent = `${lessons} دروس`;
+        mod.append(title, count);
+        li.append(blks, mod);
+        return li;
+      }));
+      $('.ai-count', ai).textContent = `${course.mods.length} وحدات، و${n} درسًا،`;
+      ai.classList.add('built', 'done');
+    };
+    if (reduceMotion.matches) { typed.textContent = course.prompt; finish(); return; }
+    let c = 0;
+    typed.textContent = '';
+    typing = setInterval(() => {
+      c += 1;
+      typed.textContent = course.prompt.slice(0, c);
+      if (c >= course.prompt.length) { clearInterval(typing); finish(); }
+    }, 18);
+  };
+  const aiSeen = new IntersectionObserver((es) => {
+    if (es[0].isIntersecting) { aiSeen.disconnect(); buildCourse(0); }
+  }, { threshold: 0.25 });
+  topicBtns.forEach((b, i) => b.addEventListener('click', () => { aiSeen.disconnect(); buildCourse(i); }));
+  aiSeen.observe(ai);
+
+  /* ---------- Trust: roles and copy protection ---------- */
+  const roleBtns = $$('.roles button');
+  roleBtns.forEach((b) => b.addEventListener('click', () => {
+    const can = b.dataset.role.split(' ');
+    roleBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $$('.role-sees li').forEach((li) => {
+      const on = can.includes(li.dataset.k);
+      li.classList.toggle('off', !on);
+      $('.state', li).textContent = on ? 'متاح' : 'غير متاح';
+    });
+  }));
+  const copyBtn = $('.copy-try');
+  let copyTimer;
+  copyBtn.addEventListener('click', () => {
+    const tile = copyBtn.closest('.proof');
+    tile.classList.remove('tried');
+    void tile.offsetWidth; // restart the animation
+    tile.classList.add('tried');
+    $('span', copyBtn).textContent = 'النسخ ممنوع';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { $('span', copyBtn).textContent = 'جرّب نسخ النص'; tile.classList.remove('tried'); }, 2600);
+  });
+
+  /* ---------- Voices: faces choose the quote, words light up ---------- */
   const qWrap = $('[data-quotes]');
-  if (qWrap) {
-    const quotes = $$('.quote', qWrap);
-    const counter = $('[data-q-i]');
-    let qi = 0;
-    let timer;
-    const show = (n) => {
-      qi = (n + quotes.length) % quotes.length;
-      quotes.forEach((q, i) => {
-        q.classList.toggle('is-on', i === qi);
-        q.setAttribute('aria-hidden', String(i !== qi));
-      });
-      counter.textContent = String(qi + 1);
-    };
-    const auto = () => {
-      clearInterval(timer);
-      if (!reduceMotion.matches) timer = setInterval(() => show(qi + 1), 7000);
-    };
-    $('[data-q="prev"]').addEventListener('click', () => { show(qi - 1); auto(); });
-    $('[data-q="next"]').addEventListener('click', () => { show(qi + 1); auto(); });
-    qWrap.addEventListener('pointerenter', () => clearInterval(timer));
-    qWrap.addEventListener('pointerleave', auto);
-    show(0);
-    // Only rotate while visible.
-    new IntersectionObserver((e) => (e[0].isIntersecting ? auto() : clearInterval(timer))).observe(qWrap);
-  }
+  const quotes = $$('.quote', qWrap);
+  const faces = $('.faces');
+  let qi = 0;
+  let timer;
+  let chosen = false;
+  quotes.forEach((q, i) => {
+    const text = $('blockquote', q);
+    const words = text.textContent.split(' ');
+    text.replaceChildren(...words.flatMap((w, k) => {
+      const s = document.createElement('span');
+      s.style.setProperty('--w', k);
+      s.textContent = w;
+      return k ? [' ', s] : [s];
+    }));
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `رأي ${$('figcaption b', q).textContent}`);
+    const img = document.createElement('img');
+    img.className = 'avatar';
+    img.src = `assets/img/avatar-${q.dataset.face}.svg`;
+    img.width = 56; img.height = 56; img.alt = ''; img.loading = 'lazy';
+    b.append(img);
+    b.addEventListener('click', () => { chosen = true; clearInterval(timer); showQuote(i); });
+    faces.append(b);
+  });
+  const showQuote = (n) => {
+    qi = n % quotes.length;
+    quotes.forEach((q, i) => {
+      q.classList.toggle('is-on', i === qi);
+      q.classList.toggle('lit', i === qi);
+      q.setAttribute('aria-hidden', String(i !== qi));
+      faces.children[i].setAttribute('aria-pressed', String(i === qi));
+    });
+  };
+  showQuote(0);
+  // Moves on by itself while visible, and stops for good once the visitor picks someone.
+  const autoQuotes = (on) => {
+    clearInterval(timer);
+    if (on && !chosen && !reduceMotion.matches) timer = setInterval(() => showQuote(qi + 1), 6500);
+  };
+  const voices = $('.voices');
+  voices.addEventListener('pointerenter', () => autoQuotes(false));
+  voices.addEventListener('pointerleave', () => autoQuotes(true));
+  voices.addEventListener('focusin', () => autoQuotes(false));
+  new IntersectionObserver((es) => {
+    if (es[0].isIntersecting && !chosen) showQuote(qi);
+    autoQuotes(es[0].isIntersecting);
+  }, { threshold: 0.35 }).observe(voices);
+
+  /* ---------- Launch: name the platform. The name stays in the page, nothing is sent or stored. ---------- */
+  const nameInput = $('#platform-name');
+  const pvTitle = $('.pv-title', launch);
+  nameInput.addEventListener('input', () => {
+    const name = nameInput.value.trim().replace(/\s+/g, ' ') || nameInput.placeholder;
+    $('.pv-name', launch).textContent = name;
+    $('.pv-title-name', launch).textContent = name;
+    $('.pv-logo', launch).textContent = name.split(' ').slice(0, 2).map((w) => Array.from(w.replace(/^ال(?=..)/, ''))[0]).join('');
+    pvTitle.classList.remove('pop');
+    void pvTitle.offsetWidth;
+    pvTitle.classList.add('pop');
+  });
 })();
