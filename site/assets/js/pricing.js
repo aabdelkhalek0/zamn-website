@@ -35,6 +35,8 @@
     btn.setAttribute('aria-expanded', String(open));
     panel.hidden = !open;
     nav.classList.toggle('is-open', !mega.hidden || !mobileMenu.hidden);
+    // The phone menu covers the page, so the keyboard and screen readers stay out of what is behind it
+    document.querySelectorAll('main, .footer').forEach((el) => { el.inert = !mobileMenu.hidden; });
   };
   menuBtn?.addEventListener('click', () => setOpen(menuBtn, mega, mega.hidden));
   burger?.addEventListener('click', () => {
@@ -46,7 +48,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (!mega.hidden) { setOpen(menuBtn, mega, false); menuBtn.focus(); }
-    if (!mobileMenu.hidden) { setOpen(burger, mobileMenu, false); document.body.style.overflow = ''; burger.focus(); }
+    if (!mobileMenu.hidden) { setOpen(burger, mobileMenu, false); document.body.style.overflow = ''; burger.setAttribute('aria-label', 'فتح القائمة'); burger.focus(); }
   });
   document.addEventListener('click', (e) => {
     if (!mega.hidden && !mega.contains(e.target) && !menuBtn.contains(e.target)) setOpen(menuBtn, mega, false);
@@ -250,7 +252,7 @@
     const quote = active === 'nelc';
     barNote.textContent = quote ? 'السعر حسب احتياج جهتك' : 'تجربة مجانية 14 يومًا';
     barCta.textContent = quote ? 'احجز اجتماعًا' : 'ابدأ مجانًا';
-    barCta.href = quote ? 'https://zamn.app/demo' : 'https://web.zamn.app/signup';
+    barCta.href = quote ? 'demo.html' : 'https://web.zamn.app/signup';
   }
   let ticking = false;
   const onScroll = () => {

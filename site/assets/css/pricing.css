@@ -55,7 +55,7 @@ html:not(.js) .panel > h2.sr-only {
 .seg-ctl { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--fill); }
 .seg-ctl button {
   display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 20px; border-radius: 999px;
-  font-size: var(--t-small); font-weight: 500; color: var(--ink-2);
+  font-size: var(--t-small); font-weight: 500; color: color-mix(in srgb, var(--ink) 82%, var(--fill));
   transition: background-color .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease);
 }
 .seg-ctl button:hover { color: var(--ink); }
@@ -82,7 +82,7 @@ html:not(.js) .panel > h2.sr-only {
   background: #1d1d1f; color: var(--card-ink); box-shadow: none;
 }
 .plan.is-featured .plan-who, .plan.is-featured .price-unit, .plan.is-featured .price-note, .plan.is-featured .plan-inc { color: var(--card-ink-2); }
-.plan.is-featured .plan-flag { background: rgb(41 151 255 / .18); color: #2997ff; }
+.plan.is-featured .plan-flag { background: rgb(41 151 255 / .18); color: #6cb8ff; }
 .plan.is-featured .plan-list li::before { color: #2997ff; }
 .plan.is-featured .tier i { background: #3a3a3c; }
 .plan.is-featured .tier i.on, .plan.is-featured .tier[data-level] i:nth-child(-n+2) { background: #2997ff; }
@@ -91,7 +91,7 @@ html:not(.js) .panel > h2.sr-only {
 .plan-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 26px; margin-block-end: 10px; }
 .plan-top:empty { display: none; }
 .plan-name { font-size: clamp(1.5rem, 1.3rem + .6vw, 1.75rem); line-height: 1.25; font-weight: 700; }
-.plan-flag { flex: none; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--zamn) 12%, transparent); color: var(--link); font-size: .75rem; font-weight: 700; }
+.plan-flag { flex: none; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--zamn) 12%, transparent); color: color-mix(in srgb, var(--link) 86%, var(--ink)); font-size: .75rem; font-weight: 700; }
 .plan.is-match .plan-name::after {
   content: "تناسبك"; margin-inline-start: 10px; vertical-align: middle; flex: none; padding: 3px 10px; border-radius: 999px; background: var(--zamn); color: #fff; font-size: .75rem; font-weight: 700;
 }
@@ -226,7 +226,7 @@ html:not(.js) .panel > h2.sr-only {
   display: flex; align-items: center; gap: 10px; width: 100%; padding-block: 22px 14px;
   font-size: var(--t-kicker); font-weight: 700; text-align: start;
 }
-.cmp-toggle small { font-size: .75rem; font-weight: 500; color: var(--ink-2); padding: 1px 8px; border-radius: 999px; background: var(--fill); }
+.cmp-toggle small { font-size: .75rem; font-weight: 500; color: color-mix(in srgb, var(--ink) 82%, var(--fill)); padding: 1px 8px; border-radius: 999px; background: var(--fill); }
 .cmp-toggle .chev { transform: rotate(90deg); transition: transform .25s var(--ease); }
 .cmp-toggle[aria-expanded="true"] .chev { transform: none; }
 .js .cmp-group:not(.is-open) tr:not(.cmp-gh) { display: none; }

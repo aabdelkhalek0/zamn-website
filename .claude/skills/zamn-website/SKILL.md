@@ -1,0 +1,66 @@
+---
+name: zamn-website
+description: Zamn (زامن) website redesign - brand identity, approved content facts, data sources, code structure and git workflow for this repository. Use for any work on Zamn pages here - homepage, pricing, educational platforms, solution pages, or their copy, styles and scripts. Not for other clients or projects.
+---
+
+# Zamn website
+
+Facts for this repository only. For method, use the general skills when available: `page-planning` before code, `arabic-apple-design` while building, `pricing-page` for plans, `page-qa` before delivery.
+
+## Identity
+
+- Tokens live in `site/assets/css/style.css`. Brand blue `--zamn #0787ff` is for graphics only; use `--action #0068d6` for buttons and `--link #0066cc` for links. Dark values are defined beside them.
+- Font: self-hosted IBM Plex Sans Arabic (400, 500, 700). Logo: `site/assets/img/zamn-logo.webp`.
+- Style reference: `design/apple-style-reference.md`. Agreed direction: `design/zamn-design-plan.md`.
+- Creative touches required on every page: data drawn as a picture, one `.is-inverted` item per group, `.btn-tonal` with `.cta-arrow`, choices as cards, large numbers.
+
+## Content facts
+
+- Free trial: 14 days, all features.
+- Customers: more than 800 (confirmed 2026-12-22). Do not use the 6,500 platforms figure from the old live `llms.txt`.
+- Keep current product names: المواقع الإلكترونية، الفصول الافتراضية، المركز الوطني للتعليم الإلكتروني.
+- Page copy is Modern Standard Arabic. Conversation and plan files are in Egyptian Arabic.
+- Sample academy: أكاديمية المهارات. Sample domain: `example.sa`, never a real one.
+- Prices come from `design/pricing-data.md`; items marked ⚠️ there still need Zamn's confirmation.
+- Dollar prices are converted at 3.75, not published by Zamn. Keep the note on the page until official prices exist.
+- Live-site content and known mistakes: `zamn-site-map.md`. No invented policies, numbers or testimonials.
+
+## Comparisons
+
+- Compare Zamn only with global products (Teachable, Kajabi, Moodle, Zoom), custom development, separate ready-made tools and coding with AI. Never name, compare with or cite an Arab or local competitor, anywhere on the site.
+- Prices and features need an official source and a review date on the page. Unknown means "لم نجده موثّقًا". Every comparison says when the alternative is the better choice.
+- Sources and open questions: `design/site-pages-plan.md`.
+
+## Code
+
+Static HTML, CSS and vanilla JS in `site/`. Preview with the `zamn-site` configuration in `.claude/launch.json`.
+
+| Pages | Source | CSS after `style.css` | JS |
+|---|---|---|---|
+| `index.html` | the HTML file | `home.css` | `main.js` (homepage only, fails elsewhere) |
+| `pricing.html` | the HTML file | `pricing.css` | `pricing.js` |
+| `educational-platforms.html` | the HTML file | `solution.css` | `solution.js` |
+| The other 40 pages | `tools/pages_*.py` | `solution.css`, `pages.css` | `pages.js` |
+
+- Run `python3 -B tools/build_pages.py` after any change in `tools/`. Never edit a generated page: the next build overwrites it.
+- The same command rewrites the header, footer and page links in the three hand-written pages. Change navigation in `tools/build_pages.py`. The template is `educational-platforms.html`.
+- `tools/kit.py` holds the shared blocks (hero, bento, picks, table, faq, final). `tools/pages_solutions.py`, `pages_product.py`, `pages_compare.py` and `pages_company.py` hold the content.
+- Interactive parts start from `data-w="name"` and live in the `W` object in `pages.js`.
+- `tools/legal/` keeps the original legal text. Do not reword it.
+- Each page has its own signature element, listed in `design/site-pages-plan.md`. Do not repeat one.
+- New article: copy the structure of `blog-webinar` in `pages_company.py`: summary, table of contents, one working tool, text ready to copy, checklist, one call to action, and add it to `POSTS`.
+
+## Quality checks
+
+- The standard is `design/quality-checklist.md` (SEO, GEO, UI, UX, writing, accessibility). Past findings and open decisions: `design/quality-audit.md`.
+- Before delivery run `python3 -B tools/build_pages.py`, then `python3 -B tools/audit.py` until it prints `TOTAL 0`, then `tools/audit.js` in the browser (how to run it is at the top of the file).
+- The build also writes `site/*.md`, `llms.txt`, `llms-full.txt`, `sitemap.xml` and `robots.txt`. Never edit them by hand. Run the build after changing a hand-written page too, or its Markdown copy goes out of date.
+- A new page needs an entry in `ABOUT`, `RELATED` and `SECTIONS` in `tools/ai_files.py`. After a price review, update `PRICES` there.
+- Key figures and widget results must be in the HTML before JavaScript runs.
+- If a drawn example should not reach AI tools as fact, add its class to `DRAWN` in `tools/markdown.py`.
+- The share image is `site/assets/img/og.png`, drawn from `tools/og.html`.
+
+## Git
+
+- Work on `design-updates`. Do not push to `main`: pushing there deploys the site. The user merges.
+- Commit or push when the user asks for it or has approved it for the task.

@@ -160,7 +160,7 @@
 .ui-live { display: flex; flex-direction: column; gap: .8em; background: #1d1d1f; color: #f5f5f7; }
 .ui-live small { color: #a1a1a6; }
 .live-top { display: flex; align-items: center; gap: 1em; font-size: .95em; }
-.live-dot { display: inline-flex; align-items: center; gap: .45em; background: #e5484d; color: #fff; font-weight: 700; font-size: .85em; padding: .2em .75em; border-radius: 999px; }
+.live-dot { display: inline-flex; align-items: center; gap: .45em; background: #ce2c31; color: #fff; font-weight: 700; font-size: .85em; padding: .2em .75em; border-radius: 999px; }
 .live-dot::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: #fff; }
 .live-n { margin-inline-start: auto; color: #a1a1a6; }
 .live-main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .8em; min-height: 0; }
