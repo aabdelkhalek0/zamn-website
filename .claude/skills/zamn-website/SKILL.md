@@ -41,11 +41,12 @@ Static HTML, CSS and vanilla JS in `site/`. Preview with the `zamn-site` configu
 | `pricing.html` | the HTML file | `pricing.css` | `pricing.js` |
 | `educational-platforms.html` | the HTML file | `solution.css` | `solution.js` |
 | Blog posts | `content/blog/*.md` | same as below | same as below |
-| The other 39 pages | `tools/pages_*.py` | `solution.css`, `pages.css` | `pages.js` |
+| The other 42 pages | `tools/pages_*.py` | `solution.css`, `pages.css` | `pages.js` |
 
 - Run `python3 -B tools/build_pages.py` after any change in `tools/`. Never edit a generated page: the next build overwrites it.
 - The same command rewrites the header, footer and page links in the three hand-written pages. Change navigation in `tools/build_pages.py`. The template is `educational-platforms.html`.
 - `tools/kit.py` holds the shared blocks (hero, bento, picks, table, faq, final). `tools/pages_solutions.py`, `pages_product.py`, `pages_compare.py` and `pages_company.py` hold the content.
+- `tools/pages_trust.py` holds moving to Zamn, security and contact. A security or data claim needs a line in the policy, the help centre or the plan table. Never add one from general knowledge.
 - Interactive parts start from `data-w="name"` and live in the `W` object in `pages.js`.
 - `tools/legal/` keeps the original legal text. Do not reword it.
 - First section of a page: `hero()` in `kit.py` has three shapes (centred, `split`, `tool`). A tool goes there only when it answers the visitor's own question (calculator, search). Never open with tabs that hide content: the owner rejected that as repetitive and dull on phones. Neighbouring pages must not share a scene.

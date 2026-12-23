@@ -5,7 +5,7 @@
       zamnAudit.group(await zamnAudit.run({ width: 375, height: 812, theme: 'light' }))
    Returns { page: [problems] }. An empty object means no problem was found. */
 (() => {
-const PAGES = '404 about ai blog blog/هرم-بلوم blog/الويبنار-الرقمي blog/build-vs-ready-lms-platform blogs-and-articles cloud-storage communities compare connecting-with-marketing-platforms cookie-policy customers demo digital-products e-learning-management educational-platforms features index integrations launch-your-platform nelc online-training page-builder policy pricing private-lessons reservations-and-appointments story-permanent-solutions use-associations use-cases use-companies use-consultants use-trainers use-training-centers virtual-classroom vs-ai-coding vs-custom-development vs-kajabi vs-moodle vs-separate-tools vs-teachable vs-zoom zamn-pay'.split(' ');
+const PAGES = '404 about ai blog blog/هرم-بلوم blog/الويبنار-الرقمي blog/build-vs-ready-lms-platform blogs-and-articles cloud-storage communities compare connecting-with-marketing-platforms cookie-policy contact customers demo move-to-zamn security digital-products e-learning-management educational-platforms features index integrations launch-your-platform nelc online-training page-builder policy pricing private-lessons reservations-and-appointments story-permanent-solutions use-associations use-cases use-companies use-consultants use-trainers use-training-centers virtual-classroom vs-ai-coding vs-custom-development vs-kajabi vs-moodle vs-separate-tools vs-teachable vs-zoom zamn-pay'.split(' ');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
 cv.canvas.width = cv.canvas.height = 1;

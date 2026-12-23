@@ -11,6 +11,9 @@ PRICES = '17 ديسمبر 2026'       # day the prices were read from the live p
 
 # One line per page. Used by llms.txt and by the "related pages" lists on the site.
 ABOUT = {
+    'move-to-zamn': ('الانتقال إلى زامن', 'ما ينتقل من منصتك الحالية وكيف'),
+    'security': ('الأمان وحماية البيانات', 'الدفع والدخول وحماية المحتوى والبيانات'),
+    'contact': ('تواصل معنا', 'قنوات التواصل وأوقات العمل'),
     'index': ('زامن', 'ما هي زامن، وما الذي تبيعه بها، وآراء العملاء'),
     'pricing': ('الأسعار والخطط', 'أسعار كل الخطط بالريال، وجدول مقارنة الميزات'),
     'educational-platforms': ('المنصات التعليمية', 'أكاديمية كاملة باسمك ونطاقك'),
@@ -55,25 +58,26 @@ ABOUT = {
 }
 
 RELATED = {
+    'move-to-zamn': 'launch-your-platform page-builder pricing', 'security': 'zamn-pay nelc cloud-storage', 'contact': 'about pricing blog',
     'virtual-classroom': 'online-training private-lessons vs-zoom', 'e-learning-management': 'nelc virtual-classroom use-training-centers',
     'online-training': 'digital-products ai communities', 'private-lessons': 'reservations-and-appointments virtual-classroom use-consultants',
     'reservations-and-appointments': 'private-lessons use-consultants zamn-pay', 'digital-products': 'online-training cloud-storage connecting-with-marketing-platforms',
-    'zamn-pay': 'digital-products reservations-and-appointments vs-teachable', 'communities': 'online-training use-trainers vs-separate-tools',
+    'zamn-pay': 'digital-products security vs-teachable', 'communities': 'online-training use-trainers vs-separate-tools',
     'nelc': 'e-learning-management use-training-centers story-permanent-solutions', 'ai': 'online-training blogs-and-articles vs-ai-coding',
     'page-builder': 'launch-your-platform blogs-and-articles vs-custom-development', 'blogs-and-articles': 'page-builder connecting-with-marketing-platforms blog',
     'connecting-with-marketing-platforms': 'digital-products integrations vs-kajabi', 'cloud-storage': 'digital-products online-training features',
     'integrations': 'connecting-with-marketing-platforms zamn-pay vs-separate-tools', 'features': 'integrations cloud-storage compare',
-    'launch-your-platform': 'page-builder zamn-pay vs-separate-tools', 'use-cases': 'educational-platforms customers use-associations',
+    'launch-your-platform': 'page-builder zamn-pay move-to-zamn', 'use-cases': 'educational-platforms customers use-associations',
     'compare': 'features customers launch-your-platform', 'vs-teachable': 'zamn-pay vs-kajabi use-trainers', 'vs-kajabi': 'connecting-with-marketing-platforms vs-teachable use-trainers',
     'vs-moodle': 'e-learning-management vs-custom-development use-companies', 'vs-zoom': 'virtual-classroom vs-separate-tools private-lessons',
     'vs-custom-development': 'vs-ai-coding vs-moodle launch-your-platform', 'vs-separate-tools': 'integrations vs-zoom launch-your-platform',
     'vs-ai-coding': 'vs-custom-development page-builder ai', 'customers': 'use-training-centers use-associations about',
-    'story-permanent-solutions': 'nelc e-learning-management use-training-centers', 'about': 'customers nelc blog',
-    'demo': 'use-cases about compare', 'blog': 'use-cases compare customers',
+    'story-permanent-solutions': 'nelc e-learning-management use-training-centers', 'about': 'customers contact security',
+    'demo': 'use-cases contact compare', 'blog': 'use-cases compare customers',
 }
 
 SECTIONS = [
-    ('الأساسيات', 'index pricing features about demo'),
+    ('الأساسيات', 'index pricing features move-to-zamn security about demo contact'),
     ('التعليم والتدريب', 'educational-platforms e-learning-management online-training virtual-classroom private-lessons nelc'),
     ('البيع والخدمات', 'reservations-and-appointments digital-products communities zamn-pay'),
     ('الأدوات', 'ai page-builder blogs-and-articles connecting-with-marketing-platforms cloud-storage integrations launch-your-platform'),

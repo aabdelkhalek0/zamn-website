@@ -19,6 +19,7 @@ import pages_company
 import pages_compare
 import pages_product
 import pages_solutions
+import pages_trust
 
 SITE = Path(__file__).resolve().parent.parent / 'site'
 BASE = 'https://zamn.app/'
@@ -29,7 +30,7 @@ EDU = [('educational-platforms', 'المنصات التعليمية'), ('e-learn
 SELL = [('reservations-and-appointments', 'الحجوزات والاستشارات'), ('digital-products', 'المنتجات الرقمية'), ('communities', 'المجتمعات'), ('zamn-pay', 'زامن باي')]
 TOOLS = [('ai', 'زامن AI'), ('page-builder', 'مصمّم المواقع'), ('blogs-and-articles', 'المدونة والمقالات'), ('connecting-with-marketing-platforms', 'أدوات التسويق'),
          ('cloud-storage', 'التخزين السحابي'), ('integrations', 'التكاملات')]
-WHY = [('features', 'كل الميزات'), ('use-cases', 'حالات الاستخدام'), ('customers', 'قصص العملاء'), ('compare', 'المقارنات'), ('launch-your-platform', 'أطلق منصتك'), ('demo', 'احجز عرضًا توضيحيًا')]
+WHY = [('features', 'كل الميزات'), ('use-cases', 'حالات الاستخدام'), ('customers', 'قصص العملاء'), ('compare', 'المقارنات'), ('launch-your-platform', 'أطلق منصتك'), ('move-to-zamn', 'الانتقال إلى زامن'), ('security', 'الأمان وحماية البيانات'), ('demo', 'احجز عرضًا توضيحيًا')]
 
 
 PARENT = {}          # page: its parent, filled in main()
@@ -56,7 +57,7 @@ def header(cur, old):
     cols = [('التعليم والتدريب', EDU), ('البيع والخدمات', SELL), ('الأدوات', TOOLS), ('لماذا زامن', WHY)]
     mega = '<div class="mega" id="solutions-panel" hidden>\n      <div class="wrap mega-grid">\n' + '\n'.join(
         f'        <div class="mega-col">\n          <p class="mega-title">{t}</p>\n          {group(i, cur)}\n        </div>' for t, i in cols) + '\n      </div>\n    </div>'
-    company = [('pricing', 'الأسعار'), ('about', 'عن زامن'), ('demo', 'احجز عرضًا توضيحيًا')]
+    company = [('pricing', 'الأسعار'), ('move-to-zamn', 'الانتقال إلى زامن'), ('security', 'الأمان وحماية البيانات'), ('about', 'عن زامن'), ('contact', 'تواصل معنا'), ('demo', 'احجز عرضًا توضيحيًا')]
     mob = '<div class="mobile-menu" id="mobile-menu" hidden>\n      <div class="wrap">\n' + '\n'.join(
         f'        <p class="mega-title">{t}</p>\n          {group(i, cur)}' for t, i in [('لماذا زامن', WHY[:4])] + cols[:3] + [('زامن', company)]) + f'\n          {a("blog", "المدونة", cur)}\n          <a href="https://web.zamn.app/signin">تسجيل الدخول</a>\n      </div>\n    </div>'
     start = old.index('<!-- Solutions panel')
@@ -87,7 +88,7 @@ def footer(cur, old):
     brand = brand[:end].rstrip() + f'\n          {social}\n        ' + brand[end:]
     bottom = old[old.index('<div class="foot-bottom">'):]
     bottom = re.sub(r'<div class="foot-legal">.*?</div>', lambda m: '<div class="foot-legal">' + a('policy', 'سياسة الاستخدام', cur) + a('cookie-policy', 'سياسة الكوكيز', cur) + '</div>', bottom, flags=re.S)
-    about = [('pricing', 'الأسعار'), ('launch-your-platform', 'أطلق منصتك'), ('demo', 'احجز عرضًا توضيحيًا'), ('about', 'عن زامن'), ('blog', 'المدونة')]
+    about = [('pricing', 'الأسعار'), ('launch-your-platform', 'أطلق منصتك'), ('move-to-zamn', 'الانتقال إلى زامن'), ('security', 'الأمان وحماية البيانات'), ('demo', 'احجز عرضًا توضيحيًا'), ('about', 'عن زامن'), ('contact', 'تواصل معنا'), ('blog', 'المدونة')]
     extra = '\n          <a href="https://help.zamn.app/">مركز المساعدة</a>\n          <a href="https://changelog.zamn.app/">مركز التحديثات</a>'
     cols = [('الحلول', EDU + SELL, ''), ('الأدوات', TOOLS + WHY[:1], ''), ('حسب نشاطك', USES, ''), ('قارن زامن', VERSUS, ''), ('زامن', about, extra)]
     navs = '\n        '.join(f'<nav aria-label="{t}">\n          <p class="foot-title">{t}</p>\n          {group(i, cur)}{x}\n        </nav>' for t, i, x in cols)
@@ -198,7 +199,7 @@ def page(p, tpl):
 
 
 def main():
-    pages = pages_solutions.PAGES + pages_product.PAGES + pages_compare.PAGES + pages_company.PAGES
+    pages = pages_solutions.PAGES + pages_product.PAGES + pages_compare.PAGES + pages_company.PAGES + pages_trust.PAGES
     slugs = {p['slug'] for p in pages} | set(HAND)
     PARENT.update({p['slug']: p['parent'][0] for p in pages if p.get('parent')})
     assert len(slugs) == len(pages) + len(HAND), 'duplicate slug'

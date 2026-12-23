@@ -351,6 +351,25 @@
       run();
     },
 
+    /* What moves to Zamn: switch off what you do not have */
+    move(el) {
+      const btns = $$('.opts button', el);
+      const run = () => btns.forEach((b) => { $(`li[data-k="${b.value}"]`, el).hidden = b.getAttribute('aria-pressed') !== 'true'; });
+      toggles(btns, (n) => { run(); text($('.count', el), n ? `عدد بنود خطتك: ${n}` : 'اختر بندًا واحدًا على الأقل.'); });
+    },
+
+    /* Contact hours, read on Riyadh time */
+    hours(el) {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Riyadh', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+      const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+      const open = day < 5 && +p.hour >= 10 && +p.hour < 18;
+      const li = $(`li[data-d="${day}"]`, el);
+      li.classList.add('is-today');
+      li.setAttribute('aria-current', 'date');
+      el.classList.toggle('is-open', open);
+      text($('.now-line', el), open ? 'نحن ضمن أوقات العمل الآن، بتوقيت الرياض' : 'خارج أوقات العمل الآن. اترك رسالتك على واتساب');
+    },
+
     toc(el) {
       const links = $$('.toc a', el);
       const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));

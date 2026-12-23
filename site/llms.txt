@@ -26,8 +26,11 @@ Zamn is a Saudi no-code platform for selling courses, consultations and digital 
 - [زامن](https://zamn.app/index.md): ما هي زامن، وما الذي تبيعه بها، وآراء العملاء
 - [الأسعار والخطط](https://zamn.app/pricing.md): أسعار كل الخطط بالريال، وجدول مقارنة الميزات
 - [كل الميزات](https://zamn.app/features.md): ابحث عن أي ميزة واعرف خطتها
+- [الانتقال إلى زامن](https://zamn.app/move-to-zamn.md): ما ينتقل من منصتك الحالية وكيف
+- [الأمان وحماية البيانات](https://zamn.app/security.md): الدفع والدخول وحماية المحتوى والبيانات
 - [عن زامن](https://zamn.app/about.md): القصة والفريق ومحطات الشركة
 - [احجز عرضًا توضيحيًا](https://zamn.app/demo.md): اجتماع من 15 دقيقة عن نشاطك
+- [تواصل معنا](https://zamn.app/contact.md): قنوات التواصل وأوقات العمل
 
 ## التعليم والتدريب
 

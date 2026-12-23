@@ -44,7 +44,7 @@
 ## صفحات مرتبطة
 
 - [المنتجات الرقمية: كتب وقوالب وفيديو تُسلَّم بعد الدفع](https://zamn.app/digital-products.md)
-- [الحجوزات والاستشارات: مواعيد مدفوعة وتذكير تلقائي](https://zamn.app/reservations-and-appointments.md)
+- [الأمان وحماية البيانات: الدفع والدخول وحماية المحتوى والبيانات](https://zamn.app/security.md)
 - [زامن وTeachable: الرسوم ودول الدفع والميزات](https://zamn.app/vs-teachable.md)
 
 ## استقبل أول دفعة.
