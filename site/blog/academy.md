@@ -33,4 +33,4 @@
 
 شاهد مثال على شكل الأكاديمية الأفتراضية: [https://zamntal3m.zamn.app/](https://zamntal3m.zamn.app)
 
-![](https://zamn.app/assets/blog/ixbK3AR3HySTMHV7C0YdYCxRMQ.webp)
+![إعلان زامن: قدّم لحضورك تجربة فريدة، وابدأ مجانًا من دون بطاقة ائتمانية](https://zamn.app/assets/blog/ixbK3AR3HySTMHV7C0YdYCxRMQ.webp)

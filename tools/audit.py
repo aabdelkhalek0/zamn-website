@@ -52,6 +52,9 @@ def posts():
                 add('S5', u)
             if u and not re.match(r'https?:|mailto:|tel:|#|data:', u) and not (SITE / 'blog' / unquote(u.split('#')[0].split('?')[0])).exists():
                 add('S8', 'broken link ' + unquote(u))
+        for x in main.all('img'):
+            if not x.attrs.get('alt'):
+                add('S11', 'picture without a description: ' + x.attrs.get('src', ''))
         if 'framerusercontent' in text:
             add('S8', 'picture still on Framer')
         if p.get('image', '').startswith(blog.MEDIA_URL) and not (blog.MEDIA / unquote(p['image'][len(blog.MEDIA_URL):])).exists():
