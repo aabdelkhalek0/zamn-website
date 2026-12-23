@@ -181,7 +181,7 @@ add('vs-ai-coding', 'زامن والبرمجة بالذكاء الاصطناعي
         ('ملكية الكود', 'المنصة باشتراك، والبيانات لك', 'الكود لك، كما في Lovable'),
         ('الذكاء الاصطناعي', 'زامن AI ينشئ الدورات ويصحّح داخل المنصة', 'يكتب الكود الذي تطلبه')]))
     + sec('أيّهما يناسبك؟', '', versus('ابنِ بالذكاء الاصطناعي إذا', ['تختبر فكرة أو تعرض نموذجًا على شريك', 'تحتاج إلى أداة داخلية صغيرة', 'لديك مطوّر يراجع الكود ويتابعه'], ['ستستقبل مدفوعات وبيانات متدربين', 'وقتك للمحتوى لا لمتابعة الأعطال', 'تحتاج إلى متطلبات ترخيص موثّقة'])
-          + '<p style="margin-block-start:28px;max-width:46em">وهناك طريق ثالث: صِل <a href="ai.html" style="color:var(--link)">ChatGPT أو Claude بمنصتك على زامن</a>، أو ابنِ أداتك الخاصة واربطها عبر API.</p>' + logos('openai', 'claude') + ''
+          + '<p style="margin-block-start:28px;max-width:46em">وهناك طريق ثالث: صِل <a href="ai.html" style="color:var(--link)">ChatGPT أو Claude أو Gemini بمنصتك على زامن</a>، أو ابنِ أداتك الخاصة واربطها عبر API.</p>' + logos('openai', 'claude', 'gemini') + ''
           + sources([('تقرير Veracode لعام 2025', 'https://www.veracode.com/blog/genai-code-security-report/'), ('أسعار Lovable وملكية الكود', 'https://lovable.dev/pricing'), OWN]), band=True),
     None, TRY, parent=HUB)
 

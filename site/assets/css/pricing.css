@@ -222,6 +222,8 @@ html:not(.js) .panel > h2.sr-only {
 .cmp-cta:hover { background: var(--action-hover); }
 .cmp td.is-note { font-size: .8125rem; color: var(--new); }
 .cmp td { font-weight: 500; }
+.th-lg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.th-lg .lgs { margin: 0; }
 
 .cmp-gh th { padding: 0; border-bottom: 1px solid var(--hairline); text-align: start; }
 .cmp-toggle {
