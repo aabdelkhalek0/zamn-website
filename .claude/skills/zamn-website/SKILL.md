@@ -40,21 +40,33 @@ Static HTML, CSS and vanilla JS in `site/`. Preview with the `zamn-site` configu
 | `index.html` | the HTML file | `home.css` | `main.js` (homepage only, fails elsewhere) |
 | `pricing.html` | the HTML file | `pricing.css` | `pricing.js` |
 | `educational-platforms.html` | the HTML file | `solution.css` | `solution.js` |
-| The other 40 pages | `tools/pages_*.py` | `solution.css`, `pages.css` | `pages.js` |
+| Blog posts | `content/blog/*.md` | same as below | same as below |
+| The other 42 pages | `tools/pages_*.py` | `solution.css`, `pages.css` | `pages.js` |
 
 - Run `python3 -B tools/build_pages.py` after any change in `tools/`. Never edit a generated page: the next build overwrites it.
 - The same command rewrites the header, footer and page links in the three hand-written pages. Change navigation in `tools/build_pages.py`. The template is `educational-platforms.html`.
 - `tools/kit.py` holds the shared blocks (hero, bento, picks, table, faq, final). `tools/pages_solutions.py`, `pages_product.py`, `pages_compare.py` and `pages_company.py` hold the content.
+- `tools/pages_trust.py` holds moving to Zamn, security and contact. A security or data claim needs a line in the policy, the help centre or the plan table. Never add one from general knowledge.
 - Interactive parts start from `data-w="name"` and live in the `W` object in `pages.js`.
 - `tools/legal/` keeps the original legal text. Do not reword it.
+- First section of a page: `hero()` in `kit.py` has three shapes (centred, `split`, `tool`). A tool goes there only when it answers the visitor's own question (calculator, search). Never open with tabs that hide content: the owner rejected that as repetitive and dull on phones. Neighbouring pages must not share a scene.
+- Links to a choice (comparisons, use cases) are whole-card links with `doors()`, not a chooser that needs a second click.
 - Each page has its own signature element, listed in `design/site-pages-plan.md`. Do not repeat one.
-- New article: copy the structure of `blog-webinar` in `pages_company.py`: summary, table of contents, one working tool, text ready to copy, checklist, one call to action, and add it to `POSTS`.
+
+## Blog
+
+- One Markdown file per post in `content/blog/`; the file name is the address. `tools/blog.py` builds them all with one plain template. No custom design, cover or widget per post.
+- Only `status: published` is built. `review` holds imported posts that name local platforms; do not publish one before those names are removed, unless Zamn decides to (seven were published as they are on 2026-12-23, listed in `AS_IS` in `tools/audit.py`).
+- `.pages.yml` sets up the Pages CMS editor. Its category values must match `CATS` in `tools/blog.py`. Writer guide: `content/README.md`.
+- Post pictures live in `site/assets/blog/` and are written in the post as `https://zamn.app/assets/blog/<file>`; the build turns that into a local address and adds the size. Text pictures are WebP, share covers (`image:`) are JPEG.
+- `tools/import_blog.py` was the one-time import from Framer (2026-12-22). It never overwrites a file.
 
 ## Quality checks
 
 - The standard is `design/quality-checklist.md` (SEO, GEO, UI, UX, writing, accessibility). Past findings and open decisions: `design/quality-audit.md`.
-- Before delivery run `python3 -B tools/build_pages.py`, then `python3 -B tools/audit.py` until it prints `TOTAL 0`, then `tools/audit.js` in the browser (how to run it is at the top of the file).
+- Before delivery run `python3 -B tools/build_pages.py`, then `python3 -B tools/audit.py` until it prints `TOTAL 0`, then `python3 -B tools/scan.py` until `TOTAL 0` (security, old addresses, speed; add `--links` for outside links), then `tools/audit.js` in the browser and `tools/safari.swift` for the Safari engine (how to run them is at the top of each file).
 - The build also writes `site/*.md`, `llms.txt`, `llms-full.txt`, `sitemap.xml` and `robots.txt`. Never edit them by hand. Run the build after changing a hand-written page too, or its Markdown copy goes out of date.
+- The header is `MENUS` in `tools/build_pages.py`: product, use cases and resources open as menus, pricing is a direct link. Comparisons stay inside resources and in the footer, never in the bar itself.
 - A new page needs an entry in `ABOUT`, `RELATED` and `SECTIONS` in `tools/ai_files.py`. After a price review, update `PRICES` there.
 - Key figures and widget results must be in the HTML before JavaScript runs.
 - If a drawn example should not reach AI tools as fact, add its class to `DRAWN` in `tools/markdown.py`.

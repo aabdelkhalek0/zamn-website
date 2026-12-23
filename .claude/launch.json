@@ -28,6 +28,16 @@
         "tools"
       ],
       "port": 4174
+    },
+    {
+      "name": "zamn-strict",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-B",
+        "tools/serve_strict.py",
+        "4175"
+      ],
+      "port": 4175
     }
   ]
 }

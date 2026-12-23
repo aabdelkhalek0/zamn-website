@@ -15,7 +15,7 @@ INLINE = {'a', 'b', 'strong', 'i', 'em', 'span', 'br', 'small', 'bdi', 'time', '
 
 
 # Pages whose hero or chooser is real information, not a drawn example
-REAL = {'compare', 'demo', 'use-cases', 'features', 'integrations', 'customers', 'story-permanent-solutions', 'vs-kajabi', 'vs-moodle',
+REAL = {'contact', 'compare', 'demo', 'use-cases', 'features', 'integrations', 'customers', 'story-permanent-solutions', 'vs-kajabi', 'vs-moodle',
         'vs-separate-tools', 'vs-ai-coding', 'vs-zoom', 'nelc'}
 PLAY = {'rooms', 'seats', 'recurring', 'deposit', 'decide', 'fee', 'storage', 'merge', 'fade', 'price', 'lessons', 'thread', 'board', 'builder', 'host', 'serp', 'booking'}
 

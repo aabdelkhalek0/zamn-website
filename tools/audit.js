@@ -5,7 +5,7 @@
       zamnAudit.group(await zamnAudit.run({ width: 375, height: 812, theme: 'light' }))
    Returns { page: [problems] }. An empty object means no problem was found. */
 (() => {
-const PAGES = '404 about ai blog-webinar blog blogs-and-articles cloud-storage communities compare connecting-with-marketing-platforms cookie-policy customers demo digital-products e-learning-management educational-platforms features index integrations launch-your-platform nelc online-training page-builder policy pricing private-lessons reservations-and-appointments story-permanent-solutions use-associations use-cases use-companies use-consultants use-trainers use-training-centers virtual-classroom vs-ai-coding vs-custom-development vs-kajabi vs-moodle vs-separate-tools vs-teachable vs-zoom zamn-pay'.split(' ');
+const PAGES = '404 about ai blog blog/هرم-بلوم blog/الويبنار-الرقمي blog/build-vs-ready-lms-platform blogs-and-articles cloud-storage communities compare connecting-with-marketing-platforms cookie-policy contact customers demo move-to-zamn security digital-products e-learning-management educational-platforms features index integrations launch-your-platform nelc online-training page-builder policy pricing private-lessons reservations-and-appointments story-permanent-solutions use-associations use-cases use-companies use-consultants use-trainers use-training-centers virtual-classroom vs-ai-coding vs-custom-development vs-kajabi vs-moodle vs-separate-tools vs-teachable vs-zoom zamn-pay'.split(' ');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
 cv.canvas.width = cv.canvas.height = 1;
@@ -105,7 +105,7 @@ async function check(f, page, o) {
   if (hero && o.fold) {
     const c = d.querySelector('main .btn');
     if (!shown(hero)) out.add('U2 h1 hidden on load');
-    if (c && c.getBoundingClientRect().bottom > o.height && !/^(blog|policy|cookie-policy|blog-webinar|pricing)$/.test(page)) out.add('X2 first button below the fold');
+    if (c && c.getBoundingClientRect().bottom > o.height && !/^(blog|policy|cookie-policy|pricing)/.test(page) && !d.querySelector('.ph.is-tool')) out.add('X2 first button below the fold');
   }
   return [...out];
 }
@@ -126,5 +126,18 @@ async function run({ width = 1280, height = 800, theme = 'light', pages = PAGES,
 
 /* Same problems grouped by text, so a shared cause shows once */
 const group = (res) => { const g = {}; for (const [p, l] of Object.entries(res)) for (const m of l) (g[m] ??= []).push(p); return Object.entries(g).sort((a, b) => b[1].length - a[1].length).map(([m, p]) => `${p.length > 3 ? p.length + ' pages' : p.join(',')} | ${m}`); };
-window.zamnAudit = { run, group };
+
+/* Speed of the page that is open now: load it fresh, then call this once.
+   Limits: main content within 2500 ms, layout shift 0.1 or less. */
+async function speed() {
+  let lcp = 0; let shift = 0; const moved = [];
+  new PerformanceObserver((l) => { for (const e of l.getEntries()) lcp = Math.round(e.startTime); }).observe({ type: 'largest-contentful-paint', buffered: true });
+  new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) { shift += e.value; if (e.value > 0.01) moved.push(e.sources.map((s) => s.node?.className || s.node?.nodeName).join(', ')); } }).observe({ type: 'layout-shift', buffered: true });
+  await wait(700);
+  for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) { scrollTo({ top: y, behavior: 'instant' }); await wait(50); }
+  await wait(200);
+  const kb = Math.round(performance.getEntriesByType('resource').reduce((s, e) => s + e.encodedBodySize, 0) / 1024);
+  return { page: location.pathname, lcp, shift: +shift.toFixed(3), moved, kb, bad: [lcp > 2500 && 'P5', shift > 0.1 && 'P6'].filter(Boolean) };
+}
+window.zamnAudit = { run, group, speed };
 })();

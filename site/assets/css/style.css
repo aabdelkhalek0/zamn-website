@@ -192,6 +192,7 @@ ol, ul { padding: 0; list-style: none; }
 .nav-links { display: flex; align-items: center; gap: 4px; margin-inline-start: 12px; }
 .nav-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: var(--t-small); color: var(--ink); opacity: .86; transition: opacity .2s var(--ease), background-color .2s var(--ease); }
 .nav-link:hover { opacity: 1; background: var(--fill); }
+.nav-link[aria-current] { opacity: 1; font-weight: 700; }
 .nav-menu-btn[aria-expanded="true"] { opacity: 1; background: var(--fill); }
 .nav-menu-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .chev { transition: transform .25s var(--ease); }
@@ -220,16 +221,29 @@ ol, ul { padding: 0; list-style: none; }
   animation: drop .35s var(--ease-out);
 }
 .mega[hidden], .mobile-menu[hidden] { display: none; }
-@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
-.mega-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding-block: 36px 44px; }
+@keyframes drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }  /* stays solid, so the page never shows through the links */
+.mega-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-block: 36px 44px; }
+.mega-grid.is-cards { gap: 8px; }
+.mega .is-cards a { display: flex; flex-direction: column; gap: 2px; margin-inline-start: -16px; padding: 14px 16px; border-radius: 16px; }
+.mega .is-cards a:hover { background: var(--mist); }
+.mega small { font-size: var(--t-small); font-weight: 400; color: var(--ink-2); }
+.mega a[aria-current], .mobile-menu a[aria-current] { color: var(--link); }
 .mega-col { display: flex; flex-direction: column; gap: 4px; }
 .mega-title { font-size: .8125rem; color: var(--ink-2); margin-block-end: 8px; }
 .mega a, .mobile-menu a { font-size: var(--t-body); font-weight: 500; padding-block: 4px; color: var(--ink); }
 .mega a:hover, .mobile-menu a:hover { color: var(--link); }
 .mobile-menu { background: var(--canvas); -webkit-backdrop-filter: none; backdrop-filter: none; height: calc(100svh - var(--nav-h)); overflow-y: auto; overscroll-behavior: contain; }
 .mobile-menu .wrap { display: flex; flex-direction: column; padding-block: 16px 40px; }
-.mobile-menu a { font-size: 1.375rem; font-weight: 700; padding-block: 8px; }
-.mobile-menu .mega-title { margin-block: 20px 4px; }
+.mobile-menu details, .mobile-menu .m-top { border-block-end: 1px solid var(--hairline); }
+.mobile-menu summary, .mobile-menu .m-top { display: flex; align-items: center; justify-content: space-between; min-height: 60px; font-size: 1.375rem; font-weight: 700; cursor: pointer; list-style: none; }
+.mobile-menu summary::-webkit-details-marker { display: none; }
+.mobile-menu summary .chev { width: 16px; height: 16px; }
+.mobile-menu details[open] summary .chev { transform: rotate(180deg); }
+.mobile-menu details[open] { padding-block-end: 16px; }
+.mobile-menu details a { display: flex; flex-direction: column; justify-content: center; min-height: 44px; font-size: 1.0625rem; }
+.mobile-menu details b { font-weight: 500; }
+.mobile-menu small { font-size: var(--t-small); font-weight: 400; color: var(--ink-2); }
+.mobile-menu .mega-title { margin-block: 12px 2px; }
 
 /* ---------- 1. Hero ---------- */
 .hero { padding-block: clamp(48px, 7vw, 88px) 0; text-align: center; overflow: clip; }
@@ -478,6 +492,9 @@ ol, ul { padding: 0; list-style: none; }
 .stores a:hover { opacity: .85; }
 .stores a span { display: flex; flex-direction: column; direction: ltr; text-align: left; }
 .stores small { font-size: .75rem; font-weight: 400; opacity: .8; }
+.social { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 6px; }
+.social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--fill); color: var(--ink); transition: background-color .2s var(--ease), color .2s var(--ease); }
+.social a:hover { background: var(--action); color: #fff; }
 .footer nav { display: flex; flex-direction: column; gap: 8px; }
 .foot-title { font-weight: 700; margin-block-end: 4px; color: var(--ink); }
 .footer nav a { color: var(--ink-2); }
@@ -501,6 +518,7 @@ ol, ul { padding: 0; list-style: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1067px) {
+  .social a { width: 44px; height: 44px; }
   .nav-links { display: none; }
   .nav-burger { display: grid; }
   .foot-grid { grid-template-columns: repeat(3, 1fr); }

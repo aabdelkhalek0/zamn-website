@@ -30,13 +30,17 @@ def cta(*items, center=True):
     return f'<div class="cta-row{" center" if center else ""}">{"".join(items)}</div>'
 
 
-def hero(h1, lede, art='', split=False, second=None, first=None, note='14 يومًا مجانًا. بدون عمولة على المبيعات.'):
+def hero(h1, lede, art='', split=False, tool=False, second=None, first=None, note=''):
+    """split: words beside one still scene. tool: a calculator or a search the visitor came for, straight after one line.
+    Never put tabs that hide content here; see the hero rule in the project skill."""
     second = second if second is not None else link('احجز عرضًا توضيحيًا', 'demo.html')
     actions = cta(first or START, second, center=not split)
     fine = f'<p class="fineprint">{note}</p>' if note else ''
-    copy = f'<div class="ph-copy"><h1 class="display">{h1}</h1><p class="lede">{lede}</p>{actions}{fine}</div>'
+    words = f'<h1 class="display">{h1}</h1><p class="lede">{lede}</p>'
     pic = f'<div class="ph-art">{art}</div>' if art else ''
-    return f'<section class="ph{" is-split" if split else ""}{"" if art else " is-bare"}"><div class="wrap">{copy}{pic}</div></section>'
+    if tool:
+        return f'<section class="ph is-tool"><div class="wrap"><div class="ph-copy">{words}{fine}</div>{pic}</div></section>'
+    return f'<section class="ph{" is-split" if split else ""}{"" if art else " is-bare"}"><div class="wrap"><div class="ph-copy">{words}{actions}{fine}</div>{pic}</div></section>'
 
 
 def head(title, sub='', center=True):
@@ -115,6 +119,15 @@ def nums(items):
 def lks(items, cols=3):
     return f'<div class="links{cols}">' + ''.join(
         f'<a class="lk" href="{h}"{ext(h)}><b>{t}</b><p>{p}</p><span class="btn btn-sm btn-tonal">{c} {ARR}</span></a>' for h, t, p, c in items) + '</div>'
+
+
+def doors(items):
+    """Direct links as large, whole-card buttons. items: (href, title, small, text)"""
+    return '<ul class="doors">' + ''.join(f'<li><a href="{h}"><span class="door-t"><b>{t}</b><small>{s}</small></span><p>{x}</p><span class="door-go" aria-hidden="true">{ARR}</span></a></li>' for h, t, s, x in items) + '</ul>'
+
+
+def trio(items):
+    return '<div class="trio">' + ''.join(f'<article class="panel mini"><h3>{h}</h3>{x}</article>' for h, x in items) + '</div>'
 
 
 def table(other, data, caption=None):

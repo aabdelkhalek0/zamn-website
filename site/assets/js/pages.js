@@ -1,5 +1,5 @@
 /* Zamn product pages: one small function per interactive piece, started by [data-w]. No dependencies.
-   Nothing typed here leaves the page. */
+   Nothing typed here leaves the page, except in the Calendly frame on demo.html, which belongs to Calendly. */
 (() => {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
@@ -20,6 +20,42 @@
   };
 
   const W = {
+    /* Calendly's own calendar in an iframe, in the colours of the current theme */
+    calendly(el) {
+      const box = $('.cal-box', el);
+      const wait = $('.cal-wait', el);
+      const dark = matchMedia('(prefers-color-scheme: dark)');
+      const theme = () => document.documentElement.dataset.theme || (dark.matches ? 'dark' : 'light');
+      const LOOK = { light: ['ffffff', '1d1d1f', '245fd3'], dark: ['1d1d1f', 'f5f5f7', '4c8dff'] };
+      let frame, shown, busy = false;
+      // Calendly's page is white until it has drawn itself, so it stays hidden until it speaks
+      const ready = (f) => { if (f === frame) { f.classList.add('is-ready'); wait.hidden = true; } };
+      const load = () => {
+        const now = theme();
+        if (busy || shown === now) return;            // never reload once a time has been picked
+        shown = now;
+        const [bg, ink, main] = LOOK[now];
+        const q = new URLSearchParams({ embed_domain: location.hostname, embed_type: 'Inline', hide_event_type_details: 1, hide_gdpr_banner: 1, background_color: bg, text_color: ink, primary_color: main });
+        frame?.remove();
+        wait.hidden = false;
+        frame = document.createElement('iframe');
+        frame.title = 'جدول مواعيد زامن في Calendly';
+        const mine = frame;
+        frame.addEventListener('load', () => setTimeout(() => ready(mine), 5000));   // in case Calendly stays silent
+        frame.src = `${el.dataset.url}?${q}`;
+        box.append(frame);
+      };
+      addEventListener('message', (e) => {
+        if (e.origin !== 'https://calendly.com' || e.source !== frame?.contentWindow) return;
+        const { event, payload } = e.data || {};
+        if (event === 'calendly.event_type_viewed') { const f = frame; setTimeout(() => ready(f), 400); }
+        if (event === 'calendly.page_height') box.style.height = Math.min(3200, Math.max(560, (parseInt(payload?.height, 10) || 0) - 3)) + 'px';
+        if (event === 'calendly.date_and_time_selected') { busy = true; if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); }
+      });
+      new MutationObserver(load).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      dark.addEventListener('change', load);
+      load();
+    },
     /* Choice buttons that swap panels sharing one cell */
     tabs(el) {
       const btns = $$('[data-t]', el);
@@ -43,6 +79,8 @@
       const out = $('.count', el);
       const sets = $$('[data-set]', el);
       const state = {};
+      const more = $('[data-more]', el);
+      let limit = +el.dataset.limit || Infinity;
       const norm = (s) => s.replace(/[\u064B-\u0652]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
       const run = () => {
         const q = norm(search ? search.value.trim() : '');
@@ -51,27 +89,25 @@
           const kind = q || !state.f || state.f === '*' || i.dataset.f.split(' ').includes(state.f);
           const plan = !state.plan || +i.dataset.plan <= +state.plan;
           i.hidden = !(kind && plan && (!q || norm(i.textContent).includes(q)));
-          if (!i.hidden) n++;
+          if (!i.hidden && ++n > limit) i.hidden = true;
         });
+        if (more) more.hidden = n <= limit;
         $$('.fgroup', el).forEach((g) => { g.hidden = !$('[data-f]:not([hidden])', g); });
         if (out) out.textContent = n ? out.dataset.tpl.replace('#', fmt(n)) : out.dataset.none;
       };
       sets.forEach((s) => {
         const btns = $$('button', s);
         state[s.dataset.set] = btns.find((b) => b.getAttribute('aria-pressed') === 'true')?.value;
-        btns.forEach((b) => b.addEventListener('click', () => { press(btns, b); state[s.dataset.set] = b.value; run(); }));
+        btns.forEach((b) => b.addEventListener('click', () => { press(btns, b); state[s.dataset.set] = b.value; limit = +el.dataset.limit || Infinity; run(); }));
+      });
+      more?.addEventListener('click', () => {
+        const next = items.filter((i) => !i.hidden).length;
+        limit += +el.dataset.limit;
+        run();
+        $('a', items.filter((i) => !i.hidden)[next])?.focus();
       });
       search?.addEventListener('input', run);
       run();
-    },
-
-    /* Calendar keeps its shape and fades what was not chosen */
-    fade(el) {
-      const btns = $$('.opts button', el);
-      btns.forEach((b) => b.addEventListener('click', () => {
-        press(btns, b);
-        $$('.ev', el).forEach((e) => e.classList.toggle('off', b.value !== '*' && e.dataset.k !== b.value));
-      }));
     },
 
     host(el) {
@@ -165,29 +201,6 @@
       };
       [price, add].forEach((i) => i.addEventListener('input', run));
       run();
-    },
-
-    thread(el) {
-      const form = $('form', el);
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = $('input', form);
-        const v = input.value.trim();
-        if (!v) { input.focus(); return; }
-        const on = $('[data-p].is-on .thread', el) || $('.thread', el);
-        const add = (name, letter, h, msg) => {
-          const li = document.createElement('li');
-          li.className = 'post reply is-new';
-          li.innerHTML = '<i class="face"></i><b></b><p></p>';
-          li.children[0].textContent = letter; li.children[0].style.setProperty('--h', h);
-          li.children[1].textContent = name; li.children[2].textContent = msg;
-          on.append(li);
-          while (on.children.length > 5) on.children[2].remove();
-        };
-        add('أنت', 'أ', 210, v);
-        input.value = '';
-        setTimeout(() => add('المدرّب خالد', 'خ', 150, 'مشاركة ممتازة، ثبّتها في أعلى النقاش.'), calm.matches ? 0 : 1100);
-      });
     },
 
     storage(el) {
@@ -354,41 +367,11 @@
       run();
     },
 
-    merge(el) {
-      const box = $('.merge', el); const btns = $$('.opts button', el);
-      let touched = false;
-      const set = (b) => { press(btns, b); box.classList.toggle('is-one', b.value === 'one'); };
-      btns.forEach((b) => b.addEventListener('click', () => { touched = true; set(b); }));
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); setTimeout(() => { if (!touched) set(btns[1]); }, 1500); } }, { threshold: 0.6 });
-        io.observe(box);
-      }
-    },
-
     /* Four yes/no answers and an honest verdict */
     decide(el) {
       const btns = $$('.lessons button', el);
       const said = [['ابدأ بمنصة جاهزة', 'لا شيء في وضعك يستدعي بناء كاملًا. جرّب أولًا.'], ['الأقرب منصة جاهزة', 'سبب واحد لا يكفي غالبًا لتحمّل بناء وصيانة كاملين.'], ['ادرس الخيارين', 'اطلب عرضًا للبناء يشمل صيانة ثلاث سنوات، وقارنه بالاشتراك.'], ['البناء خيار جاد', 'ظروفك تسمح به. ابدأ بنطاق صغير واختبره.'], ['ابنِ منصتك', 'لديك الفريق والميزانية والوقت والسبب. البناء الخاص يناسبك أكثر منا.']];
       toggles(btns, (n) => { text($('[data-say]', el), said[n][0]); text($('[data-why]', el), said[n][1]); });
-    },
-
-    agenda(el) {
-      const r = $('input', el); const rows = $$('[data-w8]', el);
-      const run = () => {
-        fill(r); text($('output', el), r.value);
-        let left = +r.value;
-        rows.forEach((li, i) => {
-          const m = i === rows.length - 1 ? left : Math.max(2, Math.round(r.value * li.dataset.w8 / 100));
-          left -= m; li.style.setProperty('--v', m / r.value); text($('b', li), m + ' د');
-        });
-      };
-      r.addEventListener('input', run);
-      run();
-    },
-
-    prep(el) {
-      const btns = $$('.lessons button', el);
-      toggles(btns, (n) => text($('[data-say]', el), n === btns.length ? 'أنت جاهز للبث.' : `أنجزت ${n} من ${btns.length}`));
     },
 
     /* Percentage fee on sales; the fee comes from the page, not from here */
@@ -402,6 +385,25 @@
       };
       r.addEventListener('input', run);
       run();
+    },
+
+    /* What moves to Zamn: switch off what you do not have */
+    move(el) {
+      const btns = $$('.opts button', el);
+      const run = () => btns.forEach((b) => { $(`li[data-k="${b.value}"]`, el).hidden = b.getAttribute('aria-pressed') !== 'true'; });
+      toggles(btns, (n) => { run(); text($('.count', el), n ? `عدد بنود خطتك: ${n}` : 'اختر بندًا واحدًا على الأقل.'); });
+    },
+
+    /* Contact hours, read on Riyadh time */
+    hours(el) {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Riyadh', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+      const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+      const open = day < 5 && +p.hour >= 10 && +p.hour < 18;
+      const li = $(`li[data-d="${day}"]`, el);
+      li.classList.add('is-today');
+      li.setAttribute('aria-current', 'date');
+      el.classList.toggle('is-open', open);
+      text($('.now-line', el), open ? 'نحن ضمن أوقات العمل الآن، بتوقيت الرياض' : 'خارج أوقات العمل الآن. اترك رسالتك على واتساب');
     },
 
     toc(el) {
