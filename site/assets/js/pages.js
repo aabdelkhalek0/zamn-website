@@ -1,5 +1,5 @@
 /* Zamn product pages: one small function per interactive piece, started by [data-w]. No dependencies.
-   Nothing typed here leaves the page. */
+   Nothing typed here leaves the page, except in the Calendly frame on demo.html, which belongs to Calendly. */
 (() => {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
@@ -20,6 +20,42 @@
   };
 
   const W = {
+    /* Calendly's own calendar in an iframe, in the colours of the current theme */
+    calendly(el) {
+      const box = $('.cal-box', el);
+      const wait = $('.cal-wait', el);
+      const dark = matchMedia('(prefers-color-scheme: dark)');
+      const theme = () => document.documentElement.dataset.theme || (dark.matches ? 'dark' : 'light');
+      const LOOK = { light: ['ffffff', '1d1d1f', '245fd3'], dark: ['1d1d1f', 'f5f5f7', '4c8dff'] };
+      let frame, shown, busy = false;
+      // Calendly's page is white until it has drawn itself, so it stays hidden until it speaks
+      const ready = (f) => { if (f === frame) { f.classList.add('is-ready'); wait.hidden = true; } };
+      const load = () => {
+        const now = theme();
+        if (busy || shown === now) return;            // never reload once a time has been picked
+        shown = now;
+        const [bg, ink, main] = LOOK[now];
+        const q = new URLSearchParams({ embed_domain: location.hostname, embed_type: 'Inline', hide_event_type_details: 1, hide_gdpr_banner: 1, background_color: bg, text_color: ink, primary_color: main });
+        frame?.remove();
+        wait.hidden = false;
+        frame = document.createElement('iframe');
+        frame.title = 'جدول مواعيد زامن في Calendly';
+        const mine = frame;
+        frame.addEventListener('load', () => setTimeout(() => ready(mine), 5000));   // in case Calendly stays silent
+        frame.src = `${el.dataset.url}?${q}`;
+        box.append(frame);
+      };
+      addEventListener('message', (e) => {
+        if (e.origin !== 'https://calendly.com' || e.source !== frame?.contentWindow) return;
+        const { event, payload } = e.data || {};
+        if (event === 'calendly.event_type_viewed') { const f = frame; setTimeout(() => ready(f), 400); }
+        if (event === 'calendly.page_height') box.style.height = Math.min(3200, Math.max(560, (parseInt(payload?.height, 10) || 0) - 3)) + 'px';
+        if (event === 'calendly.date_and_time_selected') { busy = true; if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); }
+      });
+      new MutationObserver(load).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      dark.addEventListener('change', load);
+      load();
+    },
     /* Choice buttons that swap panels sharing one cell */
     tabs(el) {
       const btns = $$('[data-t]', el);

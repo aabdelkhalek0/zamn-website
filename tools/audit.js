@@ -126,5 +126,18 @@ async function run({ width = 1280, height = 800, theme = 'light', pages = PAGES,
 
 /* Same problems grouped by text, so a shared cause shows once */
 const group = (res) => { const g = {}; for (const [p, l] of Object.entries(res)) for (const m of l) (g[m] ??= []).push(p); return Object.entries(g).sort((a, b) => b[1].length - a[1].length).map(([m, p]) => `${p.length > 3 ? p.length + ' pages' : p.join(',')} | ${m}`); };
-window.zamnAudit = { run, group };
+
+/* Speed of the page that is open now: load it fresh, then call this once.
+   Limits: main content within 2500 ms, layout shift 0.1 or less. */
+async function speed() {
+  let lcp = 0; let shift = 0; const moved = [];
+  new PerformanceObserver((l) => { for (const e of l.getEntries()) lcp = Math.round(e.startTime); }).observe({ type: 'largest-contentful-paint', buffered: true });
+  new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) { shift += e.value; if (e.value > 0.01) moved.push(e.sources.map((s) => s.node?.className || s.node?.nodeName).join(', ')); } }).observe({ type: 'layout-shift', buffered: true });
+  await wait(700);
+  for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) { scrollTo({ top: y, behavior: 'instant' }); await wait(50); }
+  await wait(200);
+  const kb = Math.round(performance.getEntriesByType('resource').reduce((s, e) => s + e.encodedBodySize, 0) / 1024);
+  return { page: location.pathname, lcp, shift: +shift.toFixed(3), moved, kb, bad: [lcp > 2500 && 'P5', shift > 0.1 && 'P6'].filter(Boolean) };
+}
+window.zamnAudit = { run, group, speed };
 })();

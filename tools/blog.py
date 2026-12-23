@@ -4,10 +4,11 @@ A post is a Markdown file. The lines between the two --- hold its settings:
 
     title        shown as the headline and in search results
     description  one or two sentences for search results
-    date         2026-12-22
+    date         2026-12-22, the day it was first published; the blog lists the newest first
+    updated      optional, the day an old post was rewritten; it does not move the post up
     category     one of CATS below
     author       optional
-    image        optional cover, used when the post is shared
+    image        the post's picture: shown on the blog page and when the post is shared
     status       published, draft or review (only published posts are built)
 
 Supported in the text: ## and ### headings, **bold**, links, images, lists, numbered lists, tables, > quotes, `code`, ---.
@@ -56,6 +57,8 @@ def load():
             assert p.get(k), f'{f.name}: "{k}" is empty'
         p['date'] = p['date'][:10]
         assert re.fullmatch(r'\d{4}-\d\d-\d\d', p['date']), f'{f.name}: write the date like 2026-12-22'
+        p['updated'] = p.get('updated', '')[:10] or p['date']
+        assert re.fullmatch(r'\d{4}-\d\d-\d\d', p['updated']) and p['updated'] >= p['date'], f'{f.name}: "updated" must be a date like 2026-12-22, not before "date"'
         assert p['category'] in CATS, f'{f.name}: unknown category {p["category"]}'
         p['body'], p['href'] = m[2].strip(), f'blog/{quote(p["slug"])}.html'
         posts.append(p)
@@ -197,6 +200,77 @@ def row(p):
             f'<time datetime="{p["date"]}">{date_ar(p["date"])}</time></a></li>')
 
 
+# Drawn covers for the blog page. Each topic has a few drawings, so the writer never has to choose one.
+ART = {
+    'webinar': '<rect x="46" y="34" width="108" height="66" rx="12"/><path d="M84 116h32M100 100v16"/><circle cx="100" cy="60" r="10"/><path d="M80 88a20 20 0 0 1 40 0"/>',
+    'path': '<circle cx="46" cy="104" r="9"/><path d="M55 104c44 0 18-52 58-52h34"/><path d="m136 40 14 12-14 12"/>',
+    'team': '<circle cx="100" cy="50" r="14"/><circle cx="58" cy="66" r="10"/><circle cx="142" cy="66" r="10"/><path d="M72 110a28 28 0 0 1 56 0M38 106a20 20 0 0 1 28-18M162 106a20 20 0 0 0-28-18"/>',
+    'spark': '<path d="M100 30c4 28 14 40 42 45-28 5-38 17-42 45-4-28-14-40-42-45 28-5 38-17 42-45z"/>',
+    'blocks': '<rect x="50" y="80" width="40" height="36" rx="8"/><rect x="104" y="80" width="40" height="36" rx="8"/><rect x="77" y="34" width="40" height="36" rx="8"/>',
+    'split': '<rect x="44" y="40" width="48" height="72" rx="12"/><rect x="108" y="40" width="48" height="72" rx="12"/><path d="M56 60h24M56 76h14M120 60h24M120 76h24M120 92h14"/>',
+    'cap': '<path d="m100 38 58 26-58 26-58-26z"/><path d="M66 76v24c18 16 50 16 68 0V76M158 64v34"/>',
+    'book': '<path d="M100 50c-14-10-32-12-50-8v66c18-4 36-2 50 8 14-10 32-12 50-8V42c-18-4-36-2-50 8zM100 50v66"/>',
+    'bag': '<path d="M62 58h76l8 58H54z"/><path d="M82 70V54a18 18 0 0 1 36 0v16"/>',
+    'chart': '<path d="M50 34v80h100"/><path d="m66 94 24-26 20 14 32-38"/><path d="M126 44h16v16"/>',
+    'voice': '<path d="M58 62v28h18l40 24V38L76 62z"/><path d="M132 60a22 22 0 0 1 0 32M146 48a40 40 0 0 1 0 56"/>',
+    'chat': '<path d="M46 38h72a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H78L60 102V88H46"/><path d="M140 62h8a10 10 0 0 1 10 10v28a10 10 0 0 1-10 10v12l-16-12h-26"/>'}
+SETS = {'learn': ['cap', 'book', 'path', 'blocks'], 'live': ['webinar', 'chat', 'team'], 'sell': ['bag', 'split', 'chart'], 'market': ['voice', 'chart', 'spark'],
+        'work': ['team', 'chart', 'blocks'], 'news': ['spark', 'voice'], 'story': ['path']}
+
+
+THUMBS = MEDIA / 'thumbs'
+
+
+def thumb(p, width):
+    """The post's own picture in a 2:1 frame, made once and kept in assets/blog/thumbs/.
+    The covers carry text, so nothing is cropped: the frame is filled with the colour at the picture's edge."""
+    src = MEDIA / unquote(p.get('image', '').split('/')[-1])
+    if not p.get('image') or not src.is_file():
+        return None
+    out = THUMBS / f'{src.stem}-{width}.webp'
+    if not out.exists():
+        try:
+            from PIL import Image, ImageStat
+        except ImportError:                     # no Pillow on this machine: use the full picture
+            return src.relative_to(MEDIA).as_posix()
+        THUMBS.mkdir(exist_ok=True)
+        im = Image.open(src).convert('RGBA')
+        pic = Image.new('RGBA', im.size, '#fff')
+        pic.alpha_composite(im)
+        pic, h = pic.convert('RGB'), width // 2
+        k = min(width / pic.width, h / pic.height)
+        pic = pic.resize((max(1, round(pic.width * k)), max(1, round(pic.height * k))), Image.LANCZOS)
+        w0, h0 = pic.size
+        edge = lambda box: tuple(ImageStat.Stat(pic.crop(box)).median)
+        canvas = Image.new('RGB', (width, h), edge((0, 0, w0, 3)))
+        x, y = (width - w0) // 2, (h - h0) // 2
+        if y:
+            canvas.paste(edge((0, h0 - 3, w0, h0)), (0, y, width, h))
+        if x:
+            canvas.paste(edge((0, 0, 3, h0)), (0, 0, x + 1, h))
+            canvas.paste(edge((w0 - 3, 0, w0, h0)), (x, 0, width, h))
+        canvas.paste(pic, (x, y))
+        canvas.save(out, quality=82, method=6)
+    return f'thumbs/{out.name}'
+
+
+def card(p, i, lead=False):
+    """i: place in the list. It spreads the colours so neighbours never match."""
+    label, pics = CATS[p['category']][0], SETS[p['category']]
+    words = p['description'].split()
+    flt = '' if lead else ' data-f="' + p['category'] + '"'
+    short = ' '.join(words[:14]).rstrip('،.:؛') + ('…' if len(words) > 14 else '')
+    pic = thumb(p, 1200 if lead else 800)
+    if pic:
+        cover = (f'<span class="cov is-pic"><img src="assets/blog/{quote(pic)}" width="{1200 if lead else 800}" height="{600 if lead else 400}" alt="" '
+                 + ('fetchpriority="high">' if lead else 'loading="lazy" decoding="async">') + '</span>')
+    else:                                       # a post without a picture gets a drawing
+        cover = f'<span class="cov" style="--h:{(210 + i * 137) % 360}" aria-hidden="true"><svg viewBox="0 0 200 150"><use href="#c-{pics[i % len(pics)]}"/></svg></span>'
+    return (f'<a class="post-card{" lead" if lead else ""}" href="{p["href"]}"{flt}>'
+            f'{cover}'
+            f'<span class="pt"><span class="meta">{label}<time datetime="{p["date"]}">{date_ar(p["date"])}</time></span><b>{html.escape(p["title"])}</b><span class="pd">{html.escape(short)}</span></span></a>')
+
+
 def near(p, posts, n=3):
     same = [x for x in posts if x is not p and x['category'] == p['category']]
     i = next((k for k, x in enumerate(same) if x['date'] <= p['date']), 0)
@@ -214,12 +288,13 @@ def post_page(p, posts, known):
     by = f'<p class="by">{html.escape(p["author"])}</p>' if p.get('author') else ''
     more = near(p, posts)
     title = html.escape(p['title'])
-    article = (f'<header class="art-head wrap"><span class="meta">{label}<time datetime="{p["date"]}">{date_ar(p["date"])}</time><span>{"قراءة دقيقة" if mins == 1 else "قراءة دقيقتين" if mins == 2 else f"قراءة {mins} دقائق" if mins < 11 else f"قراءة {mins} دقيقة"}</span></span>'
+    upd = f'<span>حُدّث في <time datetime="{p["updated"]}">{date_ar(p["updated"])}</time></span>' if p['updated'] != p['date'] else ''
+    article = (f'<header class="art-head wrap"><span class="meta">{label}<time datetime="{p["date"]}">{date_ar(p["date"])}</time>{upd}<span>{"قراءة دقيقة" if mins == 1 else "قراءة دقيقتين" if mins == 2 else f"قراءة {mins} دقائق" if mins < 11 else f"قراءة {mins} دقيقة"}</span></span>'
                f'<h1 class="display">{title}</h1>{by}</header>'
                f'<div class="wrap legal" data-w="toc">{toc}<article class="legal-body prose">{body}'
                f'<aside class="inline-cta"><div><b>{action}</b><p>جرّب زامن 14 يومًا مجانًا بكل الميزات.</p></div>{kit.btn("اعرف كيف", target + ".html")}</aside></article></div>'
                + (kit.sec('اقرأ بعده.', '', f'<ul class="plist">{"".join(row(x) for x in more)}</ul>', center=False) if more else ''))
-    data = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': p['title'], 'description': p['description'], 'datePublished': p['date'],
+    data = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': p['title'], 'description': p['description'], 'datePublished': p['date'], 'dateModified': p['updated'],
             'author': {'@type': 'Organization' if p.get('author', '').startswith('فريق') or not p.get('author') else 'Person', 'name': p.get('author') or 'فريق زامن'},
             'publisher': {'@type': 'Organization', 'name': 'زامن', 'url': BASE}, 'mainEntityOfPage': BASE + 'blog/' + quote(p['slug'])}
     if p.get('image'):
@@ -240,9 +315,9 @@ def markdown_copy(p):
 def index_body(posts):
     first, cats = posts[0], [c for c in CATS if any(p['category'] == c for p in posts)]
     others = posts[1:]
-    return ('<section class="ph is-bare"><div class="wrap blog-top"><h1 class="display">مدونة زامن</h1>'
-            f'<a class="blog-lead" href="{first["href"]}"><span class="meta">الأحدث<time datetime="{first["date"]}">{date_ar(first["date"])}</time></span><b>{html.escape(first["title"])}</b><span>{html.escape(first["description"])}</span></a></div></section>'
-            + kit.sec('', '', '<h2 class="sr-only">كل المقالات</h2><div data-w="filter" data-limit="20"><div class="finder"><label class="fld"><span class="sr-only">ابحث في المقالات</span><input type="search" placeholder="ابحث في المقالات" style="background:var(--mist)"></label>'
+    sprite = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + ''.join(f'<symbol id="c-{k}" viewBox="0 0 200 150"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">{v}</g></symbol>' for k, v in ART.items()) + '</svg>'
+    return (f'<section class="ph is-bare">{sprite}<div class="wrap blog-top"><h1 class="display">مدونة زامن</h1>{card(first, 0, True)}</div></section>'
+            + kit.sec('', '', '<h2 class="sr-only">كل المقالات</h2><div data-w="filter" data-limit="12"><div class="finder"><label class="fld"><span class="sr-only">ابحث في المقالات</span><input type="search" placeholder="ابحث في المقالات" style="background:var(--mist)"></label>'
               '<div class="opts" role="group" aria-label="تصنيف المقالات" data-set="f">' + ''.join(f'<button type="button" value="{v}" {kit.pressed(v == "*")}>{t}</button>' for v, t in [('*', 'الكل')] + [(c, CATS[c][0]) for c in cats]) + '</div>'
               '<p class="count" aria-live="polite" data-tpl="عدد المقالات: #" data-none="لا مقال بهذه الكلمات. جرّب كلمة أقصر."></p></div>'
-              f'<ul class="plist">{"".join(row(p) for p in others)}</ul><div class="cta-row center"><button type="button" class="btn btn-tonal" data-more hidden>اعرض مقالات أكثر</button></div></div>'))
+              f'<div class="posts">{"".join(card(p, i + 1) for i, p in enumerate(others))}</div><div class="cta-row center"><button type="button" class="btn btn-tonal" data-more hidden>اعرض مقالات أكثر</button></div></div>'))

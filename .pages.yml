@@ -19,6 +19,7 @@ content:
       - { name: title, label: العنوان, type: string, required: true, description: "من 30 إلى 65 حرفًا" }
       - { name: description, label: الوصف في نتائج البحث, type: text, required: true, description: "من 105 إلى 165 حرفًا" }
       - { name: date, label: التاريخ, type: date, required: true }
+      - { name: updated, label: تاريخ التحديث, type: date, description: "اختياري، عند إعادة كتابة مقال قديم. لا يغيّر ترتيبه" }
       - name: category
         label: التصنيف
         type: select
@@ -33,7 +34,7 @@ content:
             - { value: news, label: أخبار زامن }
             - { value: story, label: قصص العملاء }
       - { name: author, label: الكاتب, type: string }
-      - { name: image, label: صورة المشاركة, type: image }
+      - { name: image, label: صورة المقال, type: image }
       - name: status
         label: الحالة
         type: select

@@ -145,7 +145,7 @@ def write_all(site, posts=()):
     for s in slugs:
         html = (site / f'{s}.html').read_text(encoding='utf8')
         urls.append(re.search(r'<link rel="canonical" href="([^"]+)"', html)[1])
-    days = {u: UPDATED for u in urls} | {f'{BASE}blog/{quote(p["slug"])}': p['date'] for p in posts}
+    days = {u: UPDATED for u in urls} | {f'{BASE}blog/{quote(p["slug"])}': p['updated'] for p in posts}
     (site / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + '\n'.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>' for u, d in days.items()) + '\n</urlset>\n', encoding='utf8')
     (site / 'robots.txt').write_text(ROBOTS, encoding='utf8')

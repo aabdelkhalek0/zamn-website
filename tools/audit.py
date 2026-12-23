@@ -25,6 +25,9 @@ QUOTED = re.compile('«.*?»', re.S)         # customers keep their own words
 VAGUE = {'اضغط هنا', 'هنا', 'المزيد', 'اقرأ المزيد', 'اعرف المزيد', 'إرسال'}
 RIVALS = ['مساق', 'Msaaq', 'Salla', 'زد كابيتال', 'Zid', 'منصة سلة', 'متجر سلة', 'Nafezly', 'نافذلي', 'تيرا', 'Classera', 'كلاسيرا']
 
+# Zamn chose on 23 December 2026 to publish these seven old posts as they are, local platform names included
+AS_IS = {'أفضل-10-منصات-للتعليم-الالكتروني-في-الوط', 'أنظمة-التعليم-الإلكتروني', 'أنواع-المنتجات-الرقمية', 'الدورات-سوق-العمل', 'برامج-التعليم-عن-بعد', 'منصات-التعليم-الالكتروني', 'منصات-التعليم-عن-بعد'}
+
 
 def load():
     pages = {}
@@ -66,9 +69,9 @@ def posts():
         if '**' in shown or '](' in shown:
             add('W1', 'raw Markdown shows: ' + shown[max(0, shown.find('**') - 30):shown.find('**') + 30])
         for w in RIVALS:
-            if w in shown and w not in ('مساق', 'تيرا'):
+            if w in shown and w not in ('مساق', 'تيرا') and p['slug'] not in AS_IS:
                 add('W10', 'names a local competitor: ' + w)
-        if re.search(r'منصة (مساق|إدراك|رواق|المنتور|نفهم|سلة|زد)', shown):
+        if p['slug'] not in AS_IS and re.search(r'منصة (مساق|إدراك|رواق|المنتور|نفهم|سلة|زد)', shown):
             add('W10', 'names a local competitor: ' + re.search(r'منصة (مساق|إدراك|رواق|المنتور|نفهم|سلة|زد)', shown)[0])
     return bad
 
@@ -178,8 +181,8 @@ def audit(pages):
                 add('A7', 'input without a label')
             if x.attrs.get('target') == '_blank' and 'noopener' not in x.attrs.get('rel', ''):
                 add('S12', 'target blank without noopener')
-        for u in main.all('ul'):                # post titles are the writers' own words
-            if 'plist' in u.attrs.get('class', ''):
+        for u in main.all('ul', 'div', 'a'):    # post titles are the writers' own words
+            if set(u.attrs.get('class', '').split()) & {'plist', 'posts', 'post-card'}:
                 u.kids = []
         if n not in LEGAL:
             blocks = [x for x in main.all('p', 'li', 'h1', 'h2', 'h3', 'button', 'a', 'summary', 'td', 'figcaption', 'small', 'span', 'b')]

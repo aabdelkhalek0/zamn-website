@@ -14,16 +14,28 @@ def add(slug, name, title, desc, body, qs=None, end='', kind='WebPage', **kw):
 
 
 # ---------------------------------------------------------------- demo
-AGENDA = ('<div class="panel"><h2 class="statement" style="margin-block-end:20px">ماذا يحدث في 15 دقيقة؟</h2><ol class="clock">'
-          + ''.join(f'<li style="--w:{w}"><small>{m}</small><div><b>{b}</b><p>{p}</p></div></li>' for m, w, b, p in [('3 دقائق', 3, 'نسمعك', 'ماذا تقدّم، ولمن، وما الأدوات التي تستخدمها اليوم.'), ('8 دقائق', 8, 'نعرض أمامك', 'منصة من مجالك: مركز تدريب، أو مدرّب، أو مستشار، أو شركة.'), ('4 دقائق', 4, 'نتفق', 'الخطة وتكلفتها والخطوة التالية.')]) + '</ol></div>')
+# Zamn's own Calendly calendar, first thing on the page as on the live site. pages.js loads it in the page's theme.
+CALL = ('<div class="call"><div class="call-top"><span class="okline">مشاركة شاشة</span><b>عرض زامن</b><span>عن بُعد</span></div>'
+        '<figure class="call-screen"><img src="assets/showcase/s6.webp" width="640" height="444" alt="واجهة منصة ليرون للتدريب المهني" decoding="async"><figcaption>منصة ليرون، من عملاء زامن</figcaption></figure>'
+        '<div class="call-two"><div class="vc-tile" style="--h:210">ز<b>فريق زامن</b></div><div class="vc-tile" style="--h:150">أ<b>أنت</b></div></div>'
+        '<div class="call-say"><h2>نشاركك الشاشة، وتقود أنت الحديث.</h2><p>العرض مخصّص لنشاطك، فاسأل عن أي شيء أثناءه.</p></div></div>')
+BOOKING = ('<section class="ph is-book"><div class="wrap"><div class="ph-copy"><h1 class="display">شاهد نشاطك على زامن.</h1><p class="lede">اختر موعدًا، ونعرض لك في 15 دقيقة كيف تبيع خدماتك وتديرها من منصة باسمك.</p></div>'
+           f'<div class="meet"><div class="cal" id="book" data-w="calendly" data-url="{CALENDLY}"><div class="cal-top"><h2>اختر موعدك</h2><ul class="chips"><li>15 دقيقة</li><li>مجاني</li><li>عن بُعد</li></ul></div>'
+           f'<div class="cal-box"><p class="cal-wait" role="status">يُحمَّل جدول المواعيد من Calendly…</p></div><p class="fineprint">لا يظهر الجدول؟ <a href="{CALENDLY}" rel="noopener">افتحه في صفحة مستقلة</a> أو <a href="{WHATSAPP}" rel="noopener">راسلنا على واتساب</a>.</p></div>{CALL}</div></div></section>')
+LADDER = '<ul class="ladder">' + ''.join(f'<li style="--v:{v}"><b>{n}</b><span>{t}</span></li>' for v, n, t in [(.12, 100, 'البداية'), (.45, 249, 'النمو'), (1, 499, 'الاحترافية')]) + '</ul>'
+GOES = '<ul class="goes">' + ''.join(f'<li>{t}<span class="tag {c}">{s}</span></li>' for t, s, c in [('الفيديو والملفات', 'ينتقل', 'go'), ('قائمة الطلاب', 'ينتقل', 'go'), ('صفحات البيع', 'يُعاد بناؤه', 're')]) + '</ul>'
+PAYS = '<ul class="payways">' + ''.join(f'<li>{t}</li>' for t in ['مدى', 'Visa', 'Apple Pay', 'تابي', 'تمارا']) + '</ul>'
 add('demo', 'احجز عرضًا توضيحيًا', 'احجز عرضًا توضيحيًا مع زامن | 15 دقيقة عن نشاطك',
     'احجز اجتماعًا تعريفيًا مجانيًا عن بُعد مدته 15 دقيقة: عرض مخصّص لنشاطك، وخطة إطلاق، والخطة والتكلفة، وإجابات عن الترخيص والدفع.',
-    hero('15 دقيقة تكفي لتعرف.', 'اجتماع مجاني عن بُعد، نعرض فيه نشاطك أنت على زامن.', AGENDA, split=True, first=btn('اختر موعدك', CALENDLY), second=link('راسلنا على واتساب', WHATSAPP), note='يفتح جدول المواعيد في Calendly.')
-    + sec('تخرج من الاجتماع ومعك.', '', bento(bn('عرض من مجالك', 'أمثلة بحجم نشاطك ونوعه.', 'bn-big'), bn('خطة إطلاق', 'من أين تبدأ، وما الذي يُنقل من أدواتك الحالية.', 'bn-big is-inverted'),
-          bn('الخطة وتكلفتها', 'رقم واضح، والقرار لك بعدها.', 'bn-big tinted'), bn('إجابات عن شروطك', 'الترخيص والتكاملات والدفع والصلاحيات.', 'bn-big')), band=True),
+    BOOKING
+    + sec('أربعة أسئلة نجيبك عنها.', 'اخرج من الاجتماع وأنت تعرف التكلفة والخطوة التالية.', bento(
+          bn('كم ستدفع؟', 'نحدّد الخطة التي تكفيك اليوم. الأسعار بالريال شهريًا.', 'bn-big', LADDER),
+          bn('ماذا تنقل من منصتك الحالية؟', 'نراجع ما لديك، ونخبرك بما ينتقل كما هو.', 'bn-big tinted', GOES),
+          bn('هل تحتاج إلى ترخيص؟', 'زامن مزوّد مرخّص من المركز الوطني للتعليم الإلكتروني، ونشرح لك ما يخص نشاطك.', 'bn-big is-inverted', '<p><img src="assets/img/nelc.png" width="138" height="50" alt="المركز الوطني للتعليم الإلكتروني" loading="lazy"></p>'),
+          bn('كيف يدفع عملاؤك؟', 'بالبطاقات والمحافظ والتقسيط، دون عمولة من زامن على المبيعات.', 'bn-big', PAYS)), band=True),
     ('قبل أن تحجز.', [('هل الاجتماع ملزم؟', 'لا. هو تعريفي ومجاني، وتقرر بعده بهدوء.'), ('هل أحضّر شيئًا؟', 'فكّر في ثلاثة أمور: ماذا تقدّم، وكم عميلًا لديك، وما الأدوات التي تستخدمها الآن.'),
                       ('هل أستطيع التجربة بنفسي أولًا؟', f'ممتاز. <a href="{SIGNUP}">ابدأ تجربتك المجانية</a> 14 يومًا، واحجز لاحقًا إذا احتجت.')]),
-    final('اختر الوقت الذي يناسبك.', 'فريقنا متاح من الأحد إلى الخميس، 10 صباحًا إلى 6 مساءً بتوقيت الرياض.', first=btn('اختر موعدك', CALENDLY), second=link('راسلنا على واتساب', WHATSAPP)))
+    final('اختر الوقت الذي يناسبك.', 'فريقنا متاح من الأحد إلى الخميس، 10 صباحًا إلى 6 مساءً بتوقيت الرياض.', first=btn('اختر موعدك', '#book'), second=link('راسلنا على واتساب', WHATSAPP)))
 
 # ---------------------------------------------------------------- about
 YEARS = [('2020', 'البداية', 'ضمن أفضل 10 شركات ناشئة في برنامج LaunchPad من مسك'), ('2021', 'الابتكار', 'ضمن أفضل 20 مشروعًا في جائزة الابتكار من منشآت'), ('2022', 'الترخيص', 'ترخيص المركز الوطني للتعليم الإلكتروني'),

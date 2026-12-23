@@ -56,7 +56,7 @@ Static HTML, CSS and vanilla JS in `site/`. Preview with the `zamn-site` configu
 ## Blog
 
 - One Markdown file per post in `content/blog/`; the file name is the address. `tools/blog.py` builds them all with one plain template. No custom design, cover or widget per post.
-- Only `status: published` is built. `review` holds imported posts that name local platforms; do not publish one before those names are removed.
+- Only `status: published` is built. `review` holds imported posts that name local platforms; do not publish one before those names are removed, unless Zamn decides to (seven were published as they are on 2026-12-23, listed in `AS_IS` in `tools/audit.py`).
 - `.pages.yml` sets up the Pages CMS editor. Its category values must match `CATS` in `tools/blog.py`. Writer guide: `content/README.md`.
 - Post pictures live in `site/assets/blog/` and are written in the post as `https://zamn.app/assets/blog/<file>`; the build turns that into a local address and adds the size. Text pictures are WebP, share covers (`image:`) are JPEG.
 - `tools/import_blog.py` was the one-time import from Framer (2026-12-22). It never overwrites a file.
@@ -64,8 +64,9 @@ Static HTML, CSS and vanilla JS in `site/`. Preview with the `zamn-site` configu
 ## Quality checks
 
 - The standard is `design/quality-checklist.md` (SEO, GEO, UI, UX, writing, accessibility). Past findings and open decisions: `design/quality-audit.md`.
-- Before delivery run `python3 -B tools/build_pages.py`, then `python3 -B tools/audit.py` until it prints `TOTAL 0`, then `tools/audit.js` in the browser (how to run it is at the top of the file).
+- Before delivery run `python3 -B tools/build_pages.py`, then `python3 -B tools/audit.py` until it prints `TOTAL 0`, then `python3 -B tools/scan.py` until `TOTAL 0` (security, old addresses, speed; add `--links` for outside links), then `tools/audit.js` in the browser and `tools/safari.swift` for the Safari engine (how to run them is at the top of each file).
 - The build also writes `site/*.md`, `llms.txt`, `llms-full.txt`, `sitemap.xml` and `robots.txt`. Never edit them by hand. Run the build after changing a hand-written page too, or its Markdown copy goes out of date.
+- The header is `MENUS` in `tools/build_pages.py`: product, use cases and resources open as menus, pricing is a direct link. Comparisons stay inside resources and in the footer, never in the bar itself.
 - A new page needs an entry in `ABOUT`, `RELATED` and `SECTIONS` in `tools/ai_files.py`. After a price review, update `PRICES` there.
 - Key figures and widget results must be in the HTML before JavaScript runs.
 - If a drawn example should not reach AI tools as fact, add its class to `DRAWN` in `tools/markdown.py`.

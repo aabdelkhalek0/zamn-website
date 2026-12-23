@@ -30,7 +30,17 @@ EDU = [('educational-platforms', 'المنصات التعليمية'), ('e-learn
 SELL = [('reservations-and-appointments', 'الحجوزات والاستشارات'), ('digital-products', 'المنتجات الرقمية'), ('communities', 'المجتمعات'), ('zamn-pay', 'زامن باي')]
 TOOLS = [('ai', 'زامن AI'), ('page-builder', 'مصمّم المواقع'), ('blogs-and-articles', 'المدونة والمقالات'), ('connecting-with-marketing-platforms', 'أدوات التسويق'),
          ('cloud-storage', 'التخزين السحابي'), ('integrations', 'التكاملات')]
-WHY = [('features', 'كل الميزات'), ('use-cases', 'حالات الاستخدام'), ('customers', 'قصص العملاء'), ('compare', 'المقارنات'), ('launch-your-platform', 'أطلق منصتك'), ('move-to-zamn', 'الانتقال إلى زامن'), ('security', 'الأمان وحماية البيانات'), ('demo', 'احجز عرضًا توضيحيًا')]
+ALL = [('features', 'كل الميزات')]
+FOR = [('use-training-centers', 'مراكز ومعاهد التدريب', 'سجّل المتدربين وأصدر الشهادات'), ('use-trainers', 'المدرّبون وصنّاع المحتوى', 'بِع دوراتك من موقع باسمك'),
+       ('use-consultants', 'المستشارون والكوتشز', 'جلسات محجوزة ومدفوعة مسبقًا'), ('use-companies', 'الشركات', 'درّب موظفيك وتابع إنجازهم'),
+       ('use-associations', 'الجهات غير الربحية', 'منصة تدريب باسم جهتك'), ('use-cases', 'كل حالات الاستخدام', 'اعثر على الأقرب لنشاطك')]
+LEARN = [('blog', 'المدونة'), ('https://help.zamn.app/', 'مركز المساعدة'), ('https://changelog.zamn.app/', 'مركز التحديثات')]
+DECIDE = [('customers', 'قصص العملاء'), ('compare', 'المقارنات'), ('move-to-zamn', 'الانتقال إلى زامن'), ('launch-your-platform', 'أطلق منصتك'), ('security', 'الأمان وحماية البيانات')]
+US = [('about', 'عن زامن'), ('contact', 'تواصل معنا'), ('demo', 'احجز عرضًا توضيحيًا')]
+# Header: three menus and one direct link. Comparisons live inside "resources" and in the footer.
+MENUS = [('product', 'المنتج', [('التعليم والتدريب', EDU), ('البيع والخدمات', SELL), ('الأدوات', TOOLS + ALL)]),
+         ('uses', 'حالات الاستخدام', [('', FOR)]),
+         ('resources', 'الموارد', [('تعلّم', LEARN), ('قبل أن تبدأ', DECIDE), ('زامن', US)])]
 
 
 PARENT = {}          # page: its parent, filled in main()
@@ -38,30 +48,49 @@ PARENT = {}          # page: its parent, filled in main()
 
 def a(slug, text, cur, cls=''):
     c = f' class="{cls}"' if cls else ''
-    if slug == PARENT.get(cur):              # a page below this one is open
+    if slug.startswith('https:'):
+        return f'<a{c} href="{slug}">{text}</a>'
+    if slug == PARENT.get(cur) and cur not in {i[0] for i in FOR}:   # a page below this one is open, and has no link of its own
         return f'<a{c} href="{slug}.html" aria-current="true">{text}</a>'
     return f'<a{c} href="{slug}.html"{" aria-current=page" if slug == cur else ""}>{text}</a>'.replace('aria-current=page', 'aria-current="page"')
 
 
 def group(items, cur):
-    return '\n          '.join(a(s, t, cur) for s, t in items)
+    return '\n          '.join(a(s, f'<b>{t}</b><small>{x[0]}</small>' if x else t, cur) for s, t, *x in items)
 
 
 def header(cur, old):
     """Keep the logo, icons and buttons from the original header; replace only the link lists."""
     chev = re.search(r'<svg class="chev".*?</svg>', old, re.S).group(0)
-    links = (f'<nav class="nav-links" aria-label="الرئيسية">\n        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="solutions-panel">\n          المنتج\n          {chev}\n        </button>\n        '
-             + '\n        '.join([a('use-cases', 'حالات الاستخدام', cur, 'nav-link'), a('customers', 'قصص العملاء', cur, 'nav-link'), a('compare', 'المقارنات', cur, 'nav-link'), a('pricing', 'الأسعار', cur, 'nav-link'), a('blog', 'المدونة', cur, 'nav-link')])
-             + '\n      </nav>')
+
+    def here(cols):
+        slugs = {i[0] for _, items in cols for i in items}
+        return cur in slugs or PARENT.get(cur) in slugs
+
+    def col(title, items):
+        return (f'<p class="mega-title">{title}</p>\n          ' if title else '') + group(items, cur)
+
+    bar = []
+    for k, t, cols in MENUS:
+        mark = ' aria-current="true"' if here(cols) else ''
+        bar.append(f'<button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-{k}"{mark}>{t} {chev}</button>')
+    bar.insert(2, a('pricing', 'الأسعار', cur, 'nav-link'))
+    links = '<nav class="nav-links" aria-label="الرئيسية">\n        ' + '\n        '.join(bar) + '\n      </nav>'
     old = re.sub(r'<nav class="nav-links".*?</nav>', lambda m: links, old, count=1, flags=re.S)
-    cols = [('التعليم والتدريب', EDU), ('البيع والخدمات', SELL), ('الأدوات', TOOLS), ('لماذا زامن', WHY)]
-    mega = '<div class="mega" id="solutions-panel" hidden>\n      <div class="wrap mega-grid">\n' + '\n'.join(
-        f'        <div class="mega-col">\n          <p class="mega-title">{t}</p>\n          {group(i, cur)}\n        </div>' for t, i in cols) + '\n      </div>\n    </div>'
-    company = [('pricing', 'الأسعار'), ('move-to-zamn', 'الانتقال إلى زامن'), ('security', 'الأمان وحماية البيانات'), ('about', 'عن زامن'), ('contact', 'تواصل معنا'), ('demo', 'احجز عرضًا توضيحيًا')]
-    mob = '<div class="mobile-menu" id="mobile-menu" hidden>\n      <div class="wrap">\n' + '\n'.join(
-        f'        <p class="mega-title">{t}</p>\n          {group(i, cur)}' for t, i in [('لماذا زامن', WHY[:4])] + cols[:3] + [('زامن', company)]) + f'\n          {a("blog", "المدونة", cur)}\n          <a href="https://web.zamn.app/signin">تسجيل الدخول</a>\n      </div>\n    </div>'
+
+    panels, folds = [], []
+    for k, name, cols in MENUS:
+        cards = '' if cols[0][0] else ' is-cards'
+        inner = '\n'.join('          ' + col(t, i) if cards else f'        <div class="mega-col">\n          {col(t, i)}\n        </div>' for t, i in cols)
+        panels.append(f'<div class="mega" id="menu-{k}" hidden>\n      <div class="wrap mega-grid{cards}">\n{inner}\n      </div>\n    </div>')
+        opened = ' open' if here(cols) else ''
+        folds.append(f'        <details name="mobile-menu"{opened}>\n          <summary>{name} {chev}</summary>\n          ' + '\n          '.join(col(t, i) for t, i in cols) + '\n        </details>')
+    folds.insert(2, '        ' + a('pricing', 'الأسعار', cur, 'm-top'))
+    mob = ('<div class="mobile-menu" id="mobile-menu" hidden>\n      <div class="wrap">\n' + '\n'.join(folds)
+           + '\n        <a class="m-top" href="https://web.zamn.app/signin">تسجيل الدخول</a>\n      </div>\n    </div>')
     start = old.index('<!-- Solutions panel')
-    return old[:start] + f'<!-- Solutions panel (desktop) -->\n    {mega}\n\n    <!-- Mobile menu -->\n    {mob}\n  </header>'
+    menus = '\n    '.join(panels)
+    return old[:start] + f'<!-- Solutions panel (desktop) -->\n    {menus}\n\n    <!-- Mobile menu -->\n    {mob}\n  </header>'
 
 
 def icon(name):
@@ -90,7 +119,7 @@ def footer(cur, old):
     bottom = re.sub(r'<div class="foot-legal">.*?</div>', lambda m: '<div class="foot-legal">' + a('policy', 'سياسة الاستخدام', cur) + a('cookie-policy', 'سياسة الكوكيز', cur) + '</div>', bottom, flags=re.S)
     about = [('pricing', 'الأسعار'), ('launch-your-platform', 'أطلق منصتك'), ('move-to-zamn', 'الانتقال إلى زامن'), ('security', 'الأمان وحماية البيانات'), ('demo', 'احجز عرضًا توضيحيًا'), ('about', 'عن زامن'), ('contact', 'تواصل معنا'), ('blog', 'المدونة')]
     extra = '\n          <a href="https://help.zamn.app/">مركز المساعدة</a>\n          <a href="https://changelog.zamn.app/">مركز التحديثات</a>'
-    cols = [('الحلول', EDU + SELL, ''), ('الأدوات', TOOLS + WHY[:1], ''), ('حسب نشاطك', USES, ''), ('قارن زامن', VERSUS, ''), ('زامن', about, extra)]
+    cols = [('الحلول', EDU + SELL, ''), ('الأدوات', TOOLS + ALL, ''), ('حسب نشاطك', USES, ''), ('قارن زامن', VERSUS, ''), ('زامن', about, extra)]
     navs = '\n        '.join(f'<nav aria-label="{t}">\n          <p class="foot-title">{t}</p>\n          {group(i, cur)}{x}\n        </nav>' for t, i, x in cols)
     return brand + navs + '\n      </div>\n      ' + bottom
 

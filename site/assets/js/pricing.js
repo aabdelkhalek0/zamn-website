@@ -26,19 +26,32 @@
 
   /* ---------- Nav menus ---------- */
   const nav = $('#nav');
-  const menuBtn = $('.nav-menu-btn');
-  const mega = $('#solutions-panel');
+  const menus = $$('.nav-menu-btn').map((btn) => ({ btn, panel: document.getElementById(btn.getAttribute('aria-controls')) }));
   const burger = $('.nav-burger');
   const mobileMenu = $('#mobile-menu');
   const setOpen = (btn, panel, open) => {
     if (!btn || !panel) return;
     btn.setAttribute('aria-expanded', String(open));
     panel.hidden = !open;
-    nav.classList.toggle('is-open', !mega.hidden || !mobileMenu.hidden);
+    nav.classList.toggle('is-open', !mobileMenu.hidden || menus.some((m) => !m.panel.hidden));
     // The phone menu covers the page, so the keyboard and screen readers stay out of what is behind it
     document.querySelectorAll('main, .footer').forEach((el) => { el.inert = !mobileMenu.hidden; });
   };
-  menuBtn?.addEventListener('click', () => setOpen(menuBtn, mega, mega.hidden));
+  menus.forEach(({ btn, panel }) => {
+    btn.addEventListener('click', () => {
+      const open = panel.hidden;
+      menus.forEach((m) => setOpen(m.btn, m.panel, m.panel === panel && open));
+    });
+    // The panels sit after the bar in the page, so Tab is led from a button into its own panel and back out
+    const links = $$('a', panel);
+    btn.addEventListener('keydown', (e) => { if (e.key === 'Tab' && !e.shiftKey && !panel.hidden) { e.preventDefault(); links[0].focus(); } });
+    panel.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const at = document.activeElement;
+      const out = e.shiftKey ? at === links[0] && btn : at === links.at(-1) && (btn.nextElementSibling || $('.theme-toggle'));
+      if (out) { e.preventDefault(); setOpen(btn, panel, false); out.focus(); }
+    });
+  });
   burger?.addEventListener('click', () => {
     const open = mobileMenu.hidden;
     setOpen(burger, mobileMenu, open);
@@ -47,11 +60,11 @@
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (!mega.hidden) { setOpen(menuBtn, mega, false); menuBtn.focus(); }
+    menus.forEach(({ btn, panel }) => { if (!panel.hidden) { setOpen(btn, panel, false); btn.focus(); } });
     if (!mobileMenu.hidden) { setOpen(burger, mobileMenu, false); document.body.style.overflow = ''; burger.setAttribute('aria-label', 'فتح القائمة'); burger.focus(); }
   });
   document.addEventListener('click', (e) => {
-    if (!mega.hidden && !mega.contains(e.target) && !menuBtn.contains(e.target)) setOpen(menuBtn, mega, false);
+    menus.forEach(({ btn, panel }) => { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) setOpen(btn, panel, false); });
   });
 
   /* ---------- Product tabs (deep-linkable: #websites, #classrooms, #nelc) ---------- */
