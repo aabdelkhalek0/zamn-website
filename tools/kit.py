@@ -1,6 +1,7 @@
 """Building blocks shared by every generated page. Each helper returns an HTML string."""
 import json
 import re
+from pathlib import Path
 
 SIGNUP = 'https://web.zamn.app/signup'
 WHATSAPP = 'https://wa.me/966506040820'
@@ -109,7 +110,8 @@ def face(letter, h):
 
 
 def seq(items):
-    return '<ol class="seq">' + ''.join(f'<li><b>{t}</b><p>{p}</p></li>' for t, p in items) + '</ol>'
+    """Numbered steps. The line above each step is coloured up to that step: a third, two thirds, then all of it."""
+    return '<ol class="seq">' + ''.join(f'<li style="--v:{k / len(items):.3f}"><b>{t}</b><p>{p}</p></li>' for k, (t, p) in enumerate(items, 1)) + '</ol>'
 
 
 def nums(items):
@@ -145,7 +147,7 @@ def versus(other_title, other_points, zamn_points):
 
 def sources(items, date='22 ديسمبر 2026'):
     links = '، '.join(f'<a href="{h}" rel="noopener nofollow">{t}</a>' for t, h in items)
-    return f'<p class="srcs">راجعنا المعلومات يوم {date} من: {links}. قد تتغيّر الأسعار والميزات، فتأكد من الموقع الرسمي قبل قرارك.</p>'
+    return f'<details class="srcs"><summary>المصادر وتاريخ المراجعة</summary><p>راجعنا المعلومات يوم {date} من: {links}. قد تتغيّر الأسعار والميزات، فتأكد من الموقع الرسمي قبل قرارك.</p></details>'
 
 
 def quote(text, name, role, avatar='m'):
@@ -164,7 +166,29 @@ def final(title, lede='14 يومًا مجانًا بكل الميزات، وفر
 
 
 def logo(name):
-    return f'<span class="ic"><i style="--src:url(../logos/{name}.svg)"></i></span>'
+    return f'<span class="ic">{mark(name)}</span>'
+
+
+# Official colour logos, from Zamn's own integrations page. bank, wallet and api are plain drawings.
+LOGOS = {'mada': 'مدى', 'applepay': 'Apple Pay', 'visa': 'Visa', 'mastercard': 'Mastercard', 'tabby': 'تابي', 'tamara': 'تمارا', 'jeel': 'جيل باي', 'instapay': 'InstaPay', 'bank': 'تحويل بنكي', 'wallet': 'المحافظ الإلكترونية',
+         'zoom': 'Zoom', 'googlemeet': 'Google Meet', 'microsoftteams': 'Microsoft Teams', 'youtube': 'YouTube', 'googledrive': 'Google Drive', 'googleanalytics': 'Google Analytics', 'googletagmanager': 'Google Tag Manager',
+         'meta': 'Meta Pixel', 'tiktok': 'TikTok Pixel', 'snapchat': 'Snapchat Pixel', 'mailerlite': 'MailerLite', 'hubspot': 'HubSpot', 'zapier': 'Zapier', 'make': 'Make', 'n8n': 'n8n', 'openai': 'ChatGPT', 'claude': 'Claude'}
+
+
+def mark(name, alt=''):
+    d, site = 'assets/logos/color/', Path(__file__).resolve().parent.parent / 'site'
+    file = next(d + name + x for x in ('.svg', '.webp') if (site / (d + name + x)).exists())
+    return f'<img src="{file}" width="40" height="40" alt="{alt}" loading="lazy" decoding="async">'
+
+
+def logos(*names, cls=''):
+    """A row of logo tiles. The names are read out, so the row can stand without text."""
+    return f'<ul class="lgs {cls}">' + ''.join(f'<li>{mark(n, LOGOS[n])}</li>' for n in names) + '</ul>'
+
+
+def cell(text, *names):
+    """Table text with the logos of the tools it names. The text already names them, so the logos stay silent."""
+    return f'{text}<span class="lgs is-mini" aria-hidden="true">' + ''.join(f'<span>{mark(n)}</span>' for n in names) + '</span>'
 
 
 def strip(html):

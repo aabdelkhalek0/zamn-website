@@ -47,6 +47,11 @@ Static HTML, CSS and vanilla JS in `site/`. Preview with the `zamn-site` configu
 - The same command rewrites the header, footer and page links in the three hand-written pages. Change navigation in `tools/build_pages.py`. The template is `educational-platforms.html`.
 - `tools/kit.py` holds the shared blocks (hero, bento, picks, table, faq, final). `tools/pages_solutions.py`, `pages_product.py`, `pages_compare.py` and `pages_company.py` hold the content.
 - `tools/pages_trust.py` holds moving to Zamn, security and contact. A security or data claim needs a line in the policy, the help centre or the plan table. Never add one from general knowledge.
+- Plan availability ("من خطة النمو", "في كل الخطط") appears on `pricing.html` only. No other page, answer or feature list says which plan holds a feature. Prices and the suggested starting plan on use-case and comparison pages stay.
+- `demo.html` names no plan or plan price: licence packages have their own unpublished prices. `contact.html` does not advertise reply times.
+- Sources: folded in comparisons through `sources()`, on no other page. Links removed from pages are in `design/sources.md`. Blog posts keep theirs.
+- A tool or payment method named in a table, card or step gets its logo: `logos()`, `cell()` or `mark()` in `kit.py`, files in `site/assets/logos/color/`. Not inside FAQ answers or running text.
+- `stamp()` in `build_pages.py` adds a fingerprint to CSS and JS addresses. Run the build after every CSS or JS edit, or returning visitors get old files.
 - Interactive parts start from `data-w="name"` and live in the `W` object in `pages.js`.
 - `tools/legal/` keeps the original legal text. Do not reword it.
 - First section of a page: `hero()` in `kit.py` has three shapes (centred, `split`, `tool`). A tool goes there only when it answers the visitor's own question (calculator, search). Never open with tabs that hide content: the owner rejected that as repetitive and dull on phones. Neighbouring pages must not share a scene.
