@@ -119,7 +119,7 @@ def footer(cur, old):
     bottom = old[old.index('<div class="foot-bottom">'):]
     bottom = re.sub(r'<div class="foot-legal">.*?</div>', lambda m: '<div class="foot-legal">' + a('policy', 'سياسة الاستخدام', cur) + a('cookie-policy', 'سياسة الكوكيز', cur) + '</div>', bottom, flags=re.S)
     about = [('pricing', 'الأسعار'), ('launch-your-platform', 'أطلق منصتك'), ('move-to-zamn', 'الانتقال إلى زامن'), ('security', 'الأمان وحماية البيانات'), ('demo', 'احجز عرضًا توضيحيًا'), ('about', 'عن زامن'), ('contact', 'تواصل معنا'), ('blog', 'المدونة')]
-    extra = '\n          <a href="https://help.zamn.app/">مركز المساعدة</a>\n          <a href="https://changelog.zamn.app/">مركز التحديثات</a>'
+    extra = '\n          <a href="https://help.zamn.app/">مركز المساعدة</a>\n          <a href="https://changelog.zamn.app/">مركز التحديثات</a>\n          <a href="https://docs.google.com/forms/d/e/1FAIpQLSeZEPzmxeuyCMt6-_2VTYCWxnxLAAWM52AlEqRYMsMSIFHeig/viewform" target="_blank" rel="noopener">انضم لفريقنا</a>'
     cols = [('الحلول', EDU + SELL, ''), ('الأدوات', TOOLS + ALL, ''), ('حسب نشاطك', USES, ''), ('قارن زامن', VERSUS, ''), ('زامن', about, extra)]
     navs = '\n        '.join(f'<nav aria-label="{t}">\n          <p class="foot-title">{t}</p>\n          {group(i, cur)}{x}\n        </nav>' for t, i, x in cols)
     return brand + navs + '\n      </div>\n      ' + bottom

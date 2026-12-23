@@ -87,7 +87,7 @@
         let n = 0;
         items.forEach((i) => {
           const kind = q || !state.f || state.f === '*' || i.dataset.f.split(' ').includes(state.f);
-          i.hidden = !(kind && (!q || norm(i.textContent).includes(q)));
+          i.hidden = !(kind && (!q || norm(`${i.textContent} ${i.dataset.k || ''}`).includes(q)));
           if (!i.hidden && ++n > limit) i.hidden = true;
         });
         if (more) more.hidden = n <= limit;
@@ -106,6 +106,9 @@
         $('a', items.filter((i) => !i.hidden)[next])?.focus();
       });
       search?.addEventListener('input', run);
+      $$('[data-q]', el).forEach((b) => b.addEventListener('click', () => { search.value = b.dataset.q; run(); }));
+      // Links elsewhere on the page that open one group of the list
+      if (el.closest('#find')) $$('[data-go]').forEach((a) => a.addEventListener('click', () => { search.value = ''; $(`button[value="${a.dataset.go}"]`, el).click(); }));
       run();
     },
 

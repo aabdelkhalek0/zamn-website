@@ -509,12 +509,12 @@ ol, ul { padding: 0; list-style: none; }
 .wa-float {
   position: fixed; bottom: max(20px, env(safe-area-inset-bottom)); left: 20px; z-index: 40;
   width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
-  background: #1a7f37; color: #fff;
+  background: #25d366; color: #fff; /* WhatsApp brand green */
   opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
   transition: opacity .35s var(--ease), transform .45s var(--ease-out), background-color .2s var(--ease);
 }
 .wa-float.show { opacity: 1; transform: none; pointer-events: auto; }
-.wa-float:hover { background: #156b2e; }
+.wa-float:hover { background: #1fbd5a; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1067px) {

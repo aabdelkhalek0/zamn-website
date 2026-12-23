@@ -172,7 +172,7 @@ def logo(name):
 # Official colour logos, from Zamn's own integrations page. bank, wallet and api are plain drawings.
 LOGOS = {'mada': 'مدى', 'applepay': 'Apple Pay', 'visa': 'Visa', 'mastercard': 'Mastercard', 'tabby': 'تابي', 'tamara': 'تمارا', 'jeel': 'جيل باي', 'instapay': 'InstaPay', 'bank': 'تحويل بنكي', 'wallet': 'المحافظ الإلكترونية',
          'zoom': 'Zoom', 'googlemeet': 'Google Meet', 'microsoftteams': 'Microsoft Teams', 'youtube': 'YouTube', 'googledrive': 'Google Drive', 'googleanalytics': 'Google Analytics', 'googletagmanager': 'Google Tag Manager',
-         'meta': 'Meta Pixel', 'tiktok': 'TikTok Pixel', 'snapchat': 'Snapchat Pixel', 'mailerlite': 'MailerLite', 'hubspot': 'HubSpot', 'zapier': 'Zapier', 'make': 'Make', 'n8n': 'n8n', 'openai': 'ChatGPT', 'claude': 'Claude'}
+         'meta': 'Meta Pixel', 'tiktok': 'TikTok Pixel', 'snapchat': 'Snapchat Pixel', 'mailerlite': 'MailerLite', 'hubspot': 'HubSpot', 'zapier': 'Zapier', 'make': 'Make', 'n8n': 'n8n', 'openai': 'ChatGPT', 'claude': 'Claude', 'gemini': 'Gemini'}
 
 
 def mark(name, alt=''):

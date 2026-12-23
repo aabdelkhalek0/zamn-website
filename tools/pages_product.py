@@ -1,7 +1,7 @@
 """Tool pages: AI, page builder, blog tool, marketing, storage, integrations, all features, launch."""
-import re
 from pathlib import Path
 
+from features import GROUPS, NEWS
 from kit import *  # noqa: F401,F403
 
 PAGES = []
@@ -26,16 +26,16 @@ CMD = [
 ASK = f'<div class="console one">{out(CMD[0][3], CMD[0][4])}</div>'
 CMDS = '<ul class="cmds">' + ''.join(f'<li><p class="cmd-t"><b>{t}</b><span>{s}</span></p><p class="ask">{q}</p><div class="cmd-a">{o}</div></li>' for _, t, s, q, o in CMD[1:]) + '</ul>'
 add('ai', 'زامن AI', 'زامن AI | مساعد ينشئ الدورات ويصحّح ويرد على التذاكر',
-    'اطلب من زامن AI إنشاء دورة أو تصحيح واجب أو الرد على تذكرة أو قراءة أرقامك، بالكتابة أو الصوت، واربط منصتك مع ChatGPT وClaude. جرّبه 14 يومًا مجانًا.',
+    'اطلب من زامن AI إنشاء دورة أو تصحيح واجب أو الرد على تذكرة أو قراءة أرقامك، بالكتابة أو الصوت، واربط منصتك مع ChatGPT وClaude وGemini. جرّبه 14 يومًا مجانًا.',
     hero('اطلب بالعربية، وراجع قبل النشر.', 'مساعد يعرف منصتك ودوراتك ومتدربيك. تكتب الطلب، فتعود إليك مسودة تعدّلها.', ASK, split=True)
     + sec('أربعة طلبات أخرى، بالطريقة نفسها.', '', CMDS)
-    + rows(row2('منصتك داخل ChatGPT وClaude.', 'اربط حسابك وأدر منصتك من المحادثة التي تستخدمها كل يوم. أنت تحدد ما يُسمح للمساعد بقراءته أو تعديله.', '<div class="panel"><div style="display:flex;flex-wrap:wrap;gap:14px;margin-block-end:18px"><div class="app" style="flex:1 1 180px;background:var(--card)">' + logo('openai') + '<b>ChatGPT</b><p>متصل</p></div><div class="app" style="flex:1 1 180px;background:var(--card)">' + logo('claude') + '<b>Claude</b><p>متصل</p></div></div><div class="groups"><ul><li style="background:var(--card)"><span>قراءة التقارير</span><i>مسموح</i></li><li style="background:var(--card)"><span>إنشاء مسودة دورة</span><i>مسموح</i></li><li style="background:var(--card)"><span>حذف المستخدمين</span><i>ممنوع</i></li></ul></div></div>', ['جدولة مهام متكررة من ChatGPT', 'إعداد حملة بريدية مع MailerLite']),
+    + rows(row2('منصتك داخل ChatGPT وClaude وGemini.', 'اربط حسابك وأدر منصتك من المحادثة التي تستخدمها كل يوم. أنت تحدد ما يُسمح للمساعد بقراءته أو تعديله.', '<div class="panel"><div style="display:flex;flex-wrap:wrap;gap:14px;margin-block-end:18px"><div class="app" style="flex:1 1 180px;background:var(--card)">' + logo('openai') + '<b>ChatGPT</b><p>متصل</p></div><div class="app" style="flex:1 1 180px;background:var(--card)">' + logo('claude') + '<b>Claude</b><p>متصل</p></div><div class="app" style="flex:1 1 180px;background:var(--card)">' + logo('gemini') + '<b>Gemini</b><p>متصل</p></div></div><div class="groups"><ul><li style="background:var(--card)"><span>قراءة التقارير</span><i>مسموح</i></li><li style="background:var(--card)"><span>إنشاء مسودة دورة</span><i>مسموح</i></li><li style="background:var(--card)"><span>حذف المستخدمين</span><i>ممنوع</i></li></ul></div></div>', ['جدولة مهام متكررة من ChatGPT', 'إعداد حملة بريدية مع MailerLite']),
            row2('تكلّم بدل أن تكتب.', 'سجّل طلبك صوتيًا، وراجع النص المكتوب وعدّله قبل التنفيذ.', '<div class="panel" style="display:grid;gap:18px"><div class="bars" style="height:72px;gap:5px">' + ''.join(f'<i style="--v:{v};background:var(--zamn)"></i>' for v in [.2, .45, .8, .55, .95, .6, .35, .7, 1, .5, .3, .65, .85, .4, .2, .55, .75, .3]) + '</div><p class="plate">جهّز اختبارًا من عشرة أسئلة عن الوحدة الأولى</p></div>', flip=True), band=True)
     + sec('القرار يبقى لك.', '', bento(
         bn('مسودة أولًا', 'المقترح لا يصل إلى متدربيك قبل أن تعتمده.', 'bn-big is-inverted'), bn('اقبل أو ارفض', 'درجة الواجب اقتراح، وتضيف ملاحظاتك عليه.', 'bn-big'),
         bn('صلاحيات تحددها', 'امنح كل اتصال ما يحتاجه فقط.', 'bn-big'), bn('يعمل مع بياناتك', 'الإجابات عن الأرقام من منصتك مباشرة.', 'bn-big tinted'))),
     ('أسئلة عن زامن AI.', [('هل ينشر المساعد شيئًا دون إذني؟', 'أنت تختار. يقترح المساعد الرد أو الدرجة لتعتمدها، أو تسمح له بالإرسال في مهام تحددها.'),
-                           ('هل أحتاج إلى اشتراك في ChatGPT أو Claude؟', 'فقط إذا أردت إدارة منصتك من داخل التطبيقين. المساعد داخل زامن لا يحتاج إلى ذلك.')]),
+                           ('هل أحتاج إلى اشتراك في ChatGPT أو Claude أو Gemini؟', 'فقط إذا أردت إدارة منصتك من داخل هذه التطبيقات. المساعد داخل زامن لا يحتاج إلى ذلك.')]),
     final('اطلب أول دورة.'))
 
 # ---------------------------------------------------------------- page-builder
@@ -110,55 +110,71 @@ add('cloud-storage', 'التخزين السحابي', 'التخزين السحا
 
 # ---------------------------------------------------------------- integrations
 APPS = [('pay', 'الدفع والتقسيط', [('Apple Pay', 'دفع بلمسة على أجهزة Apple', 'applepay'), ('مدى', 'بطاقات الشبكة السعودية', 'mada'), ('Visa', 'بطاقات الائتمان والخصم', 'visa'), ('Mastercard', 'بطاقات محلية ودولية', 'mastercard'), ('تابي', 'تقسيم المبلغ على دفعات', 'tabby'), ('تمارا', 'اشترِ الآن وادفع لاحقًا', 'tamara'), ('جيل باي', 'خيار تقسيط إضافي', 'jeel'), ('InstaPay', 'مدفوعات فورية في مصر', 'instapay'), ('المحافظ الإلكترونية', 'فودافون كاش وأورنج واتصالات', 'wallet'), ('التحويل البنكي', 'إيصال تراجعه ثم توافق', 'bank')]),
-        ('ai', 'الذكاء الاصطناعي', [('ChatGPT', 'أدر منصتك من المحادثة', 'openai'), ('Claude', 'أنشئ واسأل عن أرقامك', 'claude'), ('Cursor', 'للمطوّرين في فريقك', 'cursor'), ('VS Code', 'اربط بيئة البرمجة', 'vscode')]),
+        ('ai', 'الذكاء الاصطناعي', [('ChatGPT', 'أدر منصتك من المحادثة', 'openai'), ('Claude', 'أنشئ واسأل عن أرقامك', 'claude'), ('Gemini', 'أدر منصتك بمساعد Google', 'gemini'), ('Cursor', 'للمطوّرين في فريقك', 'cursor'), ('VS Code', 'اربط بيئة البرمجة', 'vscode')]),
         ('content', 'المحتوى', [('H5P', 'أنشطة تفاعلية داخل الدرس', 'h5p'), ('YouTube', 'ضمّن الفيديو في الدرس', 'youtube'), ('Google Drive', 'ملفات وعروض من حسابك', 'googledrive'), ('Google Sheets', 'تصدير بيانات الطلاب والطلبات', 'googlesheets'), ('Microsoft 365', 'مستندات أوفيس السحابية', 'microsoft365'), ('Genially', 'عروض تفاعلية', 'genially'), ('Slideshare', 'عروض منشورة', 'slideshare'), ('Scribe', 'أدلة خطوة بخطوة', 'scribe'), ('Safe Exam Browser', 'اختبارات في بيئة مقفلة', 'safeexam')]),
         ('mkt', 'التسويق والتحليل', [('Google Analytics', 'مصادر الزيارات والتحويل', 'googleanalytics'), ('Google Tag Manager', 'كل الأكواد في مكان', 'googletagmanager'), ('Meta Pixel', 'قياس إعلانات فيسبوك وإنستغرام', 'meta'), ('TikTok Pixel', 'أداء إعلانات الفيديو', 'tiktok'), ('Snapchat Pixel', 'عائد إعلانات القصص', 'snapchat'), ('X Pixel', 'تحويلات إعلانات X', 'x'), ('LinkedIn Insight Tag', 'حملات موجّهة للشركات', 'linkedin'), ('Hotjar', 'خرائط حرارية للصفحات', 'hotjar'), ('Microsoft Clarity', 'تسجيل سلوك الزوار', 'clarity'), ('HubSpot', 'إدارة علاقات العملاء', 'hubspot'), ('MailerLite', 'رسائل ونشرات بريدية', 'mailerlite')]),
         ('live', 'اللقاءات والتواصل', [('Zoom', 'افتح لقاءات Zoom من الأكاديمية', 'zoom'), ('Google Meet', 'دروس مباشرة برابط', 'googlemeet'), ('Microsoft Teams', 'اجتماعات فريقك وطلابك', 'microsoftteams'), ('Calendly', 'جدولة المواعيد', 'calendly'), ('واتساب', 'زر تواصل مباشر', 'whatsapp')]),
         ('auto', 'الأتمتة والمطوّرين', [('Zapier', 'اربط آلاف التطبيقات', 'zapier'), ('Make', 'سيناريوهات تعمل وحدها', 'make'), ('n8n', 'مسارات عمل متقدمة', 'n8n'), ('API', 'صل بياناتك بأنظمتك', 'api'), ('Webhooks', 'إشعار فوري عند كل حدث', 'webhooks')]),
         ('gov', 'الجهات الرسمية', [('المركز الوطني للتعليم الإلكتروني', 'متطلبات الجودة والترخيص', 'nelc'), ('المركز السعودي للأعمال', 'توثيق متجرك ونشاطك', 'sbc')])]
 total = sum(len(x[2]) for x in APPS)
+VIA = [('Slack', 'رسالة لفريقك عند كل عملية بيع', 'slack'), ('Gmail', 'بريد مخصص بعد الشراء', 'gmail'), ('Google Calendar', 'موعد متابعة في تقويمك', 'googlecalendar'), ('Notion', 'صفحة لكل عميل جديد', 'notion'), ('Airtable', 'سجل لكل طلب', 'airtable'), ('Trello', 'بطاقة متابعة لكل عملية', 'trello'), ('Telegram', 'تنبيه بيع على جوالك', 'telegram'), ('Discord', 'إشعار في قناة فريقك', 'discord')]  # not Zamn integrations: apps listed on zapier.com, checked 2026-12-23
 GRID = ('<div data-w="filter"><div class="finder"><label class="fld"><span class="sr-only">ابحث عن تطبيق</span><input type="search" placeholder="ابحث: زووم، مدى، Zapier" style="background:var(--mist)"></label>'
         '<div class="opts" role="group" aria-label="نوع التكامل" data-set="f"><button type="button" value="*" aria-pressed="true">الكل</button>' + ''.join(f'<button type="button" value="{k}" aria-pressed="false">{t}</button>' for k, t, _ in APPS)
         + '</div><p class="count" aria-live="polite" data-tpl="النتائج: # من التكاملات" data-none="لا نتيجة بهذا الاسم. اسألنا عبر واتساب، فقد يصل إليه Zapier أو Make."></p></div><div class="grid-apps">'
         + ''.join(f'<article class="app" data-f="{k}">{logo(i)}<b>{n}</b><p>{d}</p>{"<span class=sr-only>زووم</span>" if n == "Zoom" else ""}</article>' for k, _, xs in APPS for n, d, i in xs) + '</div></div>')
 add('integrations', 'التكاملات', f'تكاملات زامن | {total} تطبيقًا للدفع والتسويق والذكاء الاصطناعي',
-    'اربط منصتك مع مدى وApple Pay وتابي وZoom وChatGPT وGoogle Analytics وZapier وغيرها. ابحث عن التطبيق الذي تستخدمه في قائمة تكاملات زامن.',
+    'اربط منصتك مع مدى وApple Pay وتابي وZoom وChatGPT وGemini وZapier وغيرها. ابحث عن التطبيق الذي تستخدمه في قائمة تكاملات زامن.',
     hero('أدواتك التي تعرفها، موصولة.', 'ابحث عن التطبيق الذي تستخدمه، أو تصفّح حسب المهمة.', GRID, tool=True)
-    + rows(row2('لم تجد تطبيقك؟ صِله بنفسك.', 'عندما يشتري متدرب، يصل الإشعار إلى الأداة التي تريدها: جدول أو CRM أو رسالة لفريقك.', '<div class="panel"><ol class="flow" style="--n:3"><li><b>شراء جديد</b><p>في منصتك</p></li><li><b>Zapier أو Make</b><p>يستلم الحدث</p>' + logos('zapier', 'make', 'n8n', cls='is-small') + '</li><li><b>أداتك</b><p>تنفّذ الخطوة</p></li></ol></div>', ['Zapier وMake وn8n دون برمجة', 'API وWebhooks لفريقك التقني']), band=True),
-    ('أسئلة عن التكاملات.', [('هل التكاملات ضمن الاشتراك؟', 'يختلف ذلك حسب التكامل، وبعضها باقة منفصلة. اسأل فريقنا عن التطبيق الذي تحتاجه قبل الاشتراك.'),
+    + rows(row2('لم تجد تطبيقك؟ صِله بنفسك.', 'عندما يشتري متدرب، يصل الإشعار إلى الأداة التي تريدها: جدول أو CRM أو رسالة لفريقك.', '<div class="panel"><ol class="flow" style="--n:3"><li><b>شراء جديد</b><p>في منصتك</p></li><li><b>Zapier أو Make</b><p>يستلم الحدث</p>' + logos('zapier', 'make', 'n8n', cls='is-small') + '</li><li><b>أداتك</b><p>تنفّذ الخطوة</p></li></ol></div>', ['Zapier وMake وn8n دون برمجة', 'API وWebhooks لفريقك التقني']), band=True)
+    + sec('وتصل إلى هذه عبر Zapier.', 'أمثلة تعمل وحدها بعد كل عملية شراء.', '<div class="grid-apps">' + ''.join(f'<article class="app">{logo(i)}<b>{n}</b><p>{d}</p></article>' for n, d, i in VIA) + '</div>'),
+    ('أسئلة عن التكاملات.', [('هل التكاملات ضمن الاشتراك؟', 'معظمها ضمن الاشتراك، والربط مع المركز الوطني باقة منفصلة. تجد القائمة الكاملة في <a href="pricing.html">صفحة الأسعار</a>.'),
                              ('هل أدفع اشتراك التطبيق نفسه؟', 'نعم إذا كان تطبيقًا مدفوعًا مثل Zoom أو Zapier. زامن تصل بينهما ولا تبيع اشتراكه.')]),
     final('اربط أول أداة.'))
 
 
-# ---------------------------------------------------------------- features (read straight from the pricing data)
-def features():
-    text = (ROOT / 'design' / 'pricing-data.md').read_text(encoding='utf8')
-    text = text[text.index('### جدول المقارنة الكامل'):text.index('## 2) الفصول الافتراضية')]
-    skip = {'أكواد الخصم', 'تقرير بالسلة المتروكة'}
-    groups = []
-    for block in re.split(r'\n\*\*', text)[1:]:
-        name = block[:block.index('**')]
-        items = []
-        for row in re.findall(r'^\| (.+?) \| (.+?) \| (.+?) \| (.+?) \|$', block, re.M):
-            f = row[0].replace('⚠️', '').strip()
-            if f == 'الميزة' or f.startswith('(صف') or f in skip:
-                continue
-            items.append(f)
-        groups.append((name, items))
-    return groups
+# ---------------------------------------------------------------- features (the list lives in features.py)
+n_features = sum(len(x) for _, _, x in GROUPS)
+COUNT = {k: len(x) for k, _, x in GROUPS}
 
 
-FG = features()
-n_features = sum(len(i) for _, i in FG)
-FEAT = ('<div data-w="filter"><div class="finder"><label class="fld"><span class="sr-only">ابحث في الميزات</span><input type="search" placeholder="ابحث: شهادة، كوبون، SEO" style="background:var(--mist)"></label>'
-        '<div class="opts" role="group" aria-label="قسم الميزات" data-set="f">' + ''.join(f'<button type="button" value="g{k}" {pressed(k == 1)}>{n}</button>' for k, (n, _) in enumerate(FG)) + '<button type="button" value="*" aria-pressed="false">كل الأقسام</button></div>'
-        '<p class="count" aria-live="polite" data-tpl="الميزات المطابقة: #" data-none="لا ميزة بهذا الاسم. جرّب كلمة أخرى أو اسألنا عبر واتساب."></p></div><div style="margin-block-start:20px">'
-        + '<h2 class="sr-only">الميزات حسب القسم</h2>' + ''.join(f'<section class="fgroup"><h3>{n}</h3><ul>' + ''.join(f'<li data-f="g{k}"><span>{f}</span></li>' for f in xs) + '</ul></section>' for k, (n, xs) in enumerate(FG)) + '</div></div>')
-add('features', 'كل الميزات', 'كل ميزات زامن | ابحث عن الميزة التي تحتاج إليها',
-    'ابحث في كل ميزات زامن: الدورات والاختبارات والشهادات والدفع والتقارير والحماية والتسويق، في قائمة واحدة مرتبة حسب القسم.',
-    hero('هل زامن فيه…؟', f'اكتب ما تبحث عنه. {n_features} ميزة مرتبة حسب القسم.', FEAT, tool=True)
-    + sec('اختر من المهمة، لا من القائمة.', '', lks([('online-training.html', 'أبيع دورة قصيرة', 'فيديو واختبار وشهادة وصفحة بيع.', 'الدورات القصيرة'), ('e-learning-management.html', 'أدير دبلومًا', 'فصول ومجموعات ومدرّبون وتقويم.', 'البرامج الطويلة'), ('reservations-and-appointments.html', 'أقدّم استشارات', 'مواعيد ودفع مسبق وتذكير.', 'الحجوزات')]), band=True),
-    None, final('جرّب كل الميزات 14 يومًا.', 'التجربة تفتح لك كل شيء قبل أن تشترك.', second=link('قارن الخطط', 'pricing.html')), kind='WebPage')
+def job(verb, text, go, art, cls=''):
+    """One job card: what you do, a scene from the platform, and a way into the full list."""
+    name = next(n for k, n, _ in GROUPS if k == go)
+    return (f'<article class="bn {cls}"><div class="bn-copy"><h2>{verb}</h2><p>{text}</p></div><div class="bn-art" aria-hidden="true">{art}</div>'
+            f'<a class="link-arrow" href="#find" data-go="{go}">{name}: {COUNT[go]} {"ميزات" if COUNT[go] < 11 else "ميزة"} {CHEV}</a></article>')
+
+
+WAVE = ''.join(f'<i style="--v:{v}"></i>' for v in (.3, .55, .9, .6, .35, .75, 1, .5, .7, .4, .85, .6, .3, .5, .8, .45, .65, .35))
+EYES = ((0, 0), (12, 0), (0, 12))   # the three corner squares of a QR code; the rest is a drawing, not a working code
+QR = ('<svg viewBox="0 0 19 19"><path fill="#1d1d1f" d="' + ''.join(f'M{x} {y}h1v1h-1z' for y in range(19) for x in range(19)
+      if (x * 5 + y * 3 + x * y) % 7 % 2 and not any(a - 1 <= x <= a + 7 and b - 1 <= y <= b + 7 for a, b in EYES))
+      + ''.join(f'M{a} {b}h7v7h-7zM{a + 1} {b + 1}v5h5v-5zM{a + 2} {b + 2}h3v3h-3z' for a, b in EYES) + '"/></svg>')
+JOBS = ('<div class="bento on-canvas jobs">'
+        + job('علّم', 'رتّب الدروس في أقسام، وافتح كل قسم في يومه.', 'teach', '<ol class="fx-path"><li class="ok"><b>المقدمة</b><span>فيديو وملف</span></li><li class="on"><b>أساسيات البيع</b><span>يتابع الآن</span></li><li><b>المشروع النهائي</b><span>يفتح 12 يناير</span></li></ol>', 'bn-big')
+        + job('اختبر', 'أسئلة نص وصوت، بوقت محدد وبيئة مقفلة.', 'test', f'<div class="fx-exam"><p><span>استمع ثم أجب</span><b>18:42</b></p><div class="fx-wave">{WAVE}</div><ul><li>في المطار</li><li class="on">في الفندق</li></ul></div>', 'bn-big is-inverted')
+        + job('بِع', 'يمسح الرمز بالآيفون ويدفع.', 'sell', '<div class="fx-pay"><span class="fx-qr">' + QR + '</span><b>299 ر.س</b></div>')
+        + job('تواصل', 'محادثة خاصة وملفات بين الطالب ومعلمه.', 'talk', '<div class="fx-chat"><p>أستاذة، هل الملخص مرفق مع الدرس الثالث؟</p><p class="me">نعم، وهذه نسخة محدّثة منه.<span dir="ltr">lesson-3.pdf</span></p><small>قُرئت</small></div>', 'bn-big tinted')
+        + job('قِس', 'مصدر كل زيارة وكل عملية بيع.', 'data', '<ul class="fx-src"><li style="--v:.92"><span>بحث Google</span></li><li style="--v:.64"><span>إنستغرام</span></li><li style="--v:.38"><span>رابط مباشر</span></li></ul>')
+        + job('احمِ', 'علامة مائية على الفيديو، وجلسة واحدة لكل حساب، ودخول بالبصمة.', 'safe', '<div class="fx-vid"><span>أكاديمية المهارات</span><span>أكاديمية المهارات</span><i></i></div>', 'full fx-safe')
+        + '</div>')
+FIND = ('<div class="fx-find" data-w="filter"><div class="finder"><label class="fld"><span class="sr-only">ابحث في الميزات</span><input type="search" placeholder="ابحث: شهادة، كوبون، حضور"></label>'
+        '<p class="fx-try"><span>جرّب:</span>' + ''.join(f'<button type="button" data-q="{q}">{q}</button>' for q in ('منع الغش', 'ولي الأمر', 'كوبون', 'QR', 'بصمة')) + '</p></div>'
+        '<div class="fx-cols"><div class="fx-side"><div class="opts" role="group" aria-label="قسم الميزات" data-set="f">'
+        + ''.join(f'<button type="button" value="{k}" {pressed(i == 0)}>{n} <small>{len(x)}</small></button>' for i, (k, n, x) in enumerate(GROUPS))
+        + f'<button type="button" value="*" aria-pressed="false">كل الأقسام <small>{n_features}</small></button></div></div><div class="fx-list">'
+        '<p class="count" aria-live="polite" data-tpl="الميزات المطابقة: #" data-none="لا ميزة بهذا الاسم. جرّب كلمة أخرى أو اسألنا عبر واتساب."></p>'
+        + ''.join(f'<section class="fgroup"><h3>{n}</h3><ul>' + ''.join(f'<li data-f="{k}" data-k="{w}"><b>{f}</b><p>{d}</p></li>' for f, d, w in x) + '</ul></section>' for k, n, x in GROUPS) + '</div></div></div>')
+FRESH = ('<ol class="fx-news">' + ''.join(f'<li><h3>{m}</h3><ul>' + ''.join(f'<li><b>{a}</b><p>{b}</p></li>' for a, b in x) + '</ul></li>' for m, x in NEWS) + '</ol>'
+         + cta(link('كل التحديثات', 'https://changelog.zamn.app')))
+add('features', 'كل الميزات', 'كل ميزات زامن | التعليم والبيع والاختبارات والتقارير',
+    f'تعرّف على {n_features} ميزة في زامن مع شرح كل واحدة: الدورات والاختبارات والشهادات والدفع والمحادثات والتقارير والحماية، وابحث عمّا تحتاجه.',
+    hero('ستة أعمال تنجزها من لوحة واحدة.', 'من شرح الدرس إلى تحصيل ثمنه ومتابعة أثره. وتحت كل عمل ميزاته كاملة.', JOBS, second=link('ابحث عن ميزة', '#find'))
+    + sec('هل زامن فيه…؟', f'اكتب ما تبحث عنه، أو تصفّح {n_features} ميزة حسب القسم.', FIND, band=True, anchor='find')
+    + sec('وصل حديثًا.', 'ميزات أضفناها في الأشهر الأخيرة.', FRESH),
+    ('أسئلة عن الميزات.', [('هل لدى زامن تطبيق جوال؟', 'نعم. يدير صاحب المنصة منصته من تطبيق زامن على آيفون وأندرويد. ويفتح المتدربون المنصة من متصفح الجوال أو الكمبيوتر.'),
+                           ('هل أحتاج إلى مبرمج لاستخدام هذه الميزات؟', 'لا. تصمّم الصفحات بالسحب والإفلات من <a href="page-builder.html">مصمّم المواقع</a>. وتخصيص CSS والويب هوكس متاحان لمن لديه فريق تقني.'),
+                           ('كيف أعرف الميزات المتاحة في كل خطة؟', 'تجد كل ميزة وخططها في جدول المقارنة في <a href="pricing.html">صفحة الأسعار</a>.')]),
+    final('جرّب كل الميزات 14 يومًا.', 'التجربة تفتح لك كل شيء قبل أن تشترك.', second=link('قارن الخطط', 'pricing.html')), kind='WebPage')
 
 # ---------------------------------------------------------------- launch-your-platform
 TL = [('موقع منفصل', 4, 10, -5, 4, 6), ('رابط اجتماعات', 38, 6, 3, 52, 13), ('نموذج تسجيل', 70, 14, -3, 6, 21), ('جدول إكسل', 12, 38, 4, 50, 31), ('تحويل بنكي', 45, 32, -4, 6, 42), ('ملفات على درايف', 72, 46, 5, 44, 51), ('مجموعة واتساب', 6, 68, -3, 5, 63), ('شهادات يدوية', 40, 62, 3, 52, 72), ('تذكير بالبريد', 71, 76, -4, 7, 83)]
