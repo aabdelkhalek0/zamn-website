@@ -235,7 +235,7 @@ Zamn is a Saudi no-code platform for selling courses, consultations and digital 
 - الاستبيانات والتعلم التكيفي
 - التعلم التفاعلي H5P
 - الويب هوكس
-- مدير حساب ودعم عبر واتساب الأعمال
+- مدير حساب لمنصتك
 
 في كل الخطط
 
@@ -369,7 +369,7 @@ Zamn is a Saudi no-code platform for selling courses, consultations and digital 
 | مصادر تعلم ذاتية | متاح | متاح | متاح |
 | دليل الاستخدام | متاح | متاح | متاح |
 | دورة تشرح طريقة الاستخدام | متاح | متاح | متاح |
-| قناة الدعم | البريد الإلكتروني | البريد الإلكتروني | واتساب الأعمال |
+| قناة الدعم | واتساب | واتساب | واتساب |
 | واتساب كوتشينغ | غير متاح | متاح | متاح |
 | الدعم عبر رمز PIN | غير متاح | متاح | متاح |
 | مدير حساب | غير متاح | غير متاح | متاح |
@@ -808,7 +808,7 @@ Zamn is a Saudi no-code platform for selling courses, consultations and digital 
 - مدير حساب: الاحترافية
 - دليل استخدام: كل الخطط
 - دورة تشرح آلية الاستخدام: كل الخطط
-- قناة الدعم الفني: البريد الإلكتروني / البريد الإلكتروني / واتساب الأعمال
+- قناة الدعم الفني: واتساب
 - الدعم الفني من خلال code pin: من النمو
 
 ## اختر من المهمة، لا من القائمة.
@@ -982,7 +982,7 @@ Zamn is a Saudi no-code platform for selling courses, consultations and digital 
 
 ### بعد انتهاء الاشتراك
 
-نحتفظ بها لفترة محددة، ثم تُحذف نهائيًا. [راجع المدة في السياسة](https://zamn.app/policy.md)، وصدّر نسختك قبلها.
+نحتفظ بها أسبوعين في الاشتراك الشهري، و28 يومًا في السنوي، ثم تُحذف نهائيًا. جدّد أو صدّر نسختك قبلها.
 
 الشرح بالخطوات في مركز المساعدة: [سجل النشاطات](https://help.zamn.app/docs/lms/admin/activity-log/)، [التقارير والتصديرات](https://help.zamn.app/docs/lms/admin/reports-and-export/)، [مفاتيح المرور](https://help.zamn.app/docs/lms/attendee/enable-passkey-login/)، [حذف الحساب](https://help.zamn.app/docs/lms/attendee/delete-trainee-account/).
 
@@ -1213,9 +1213,9 @@ Zamn is a Saudi no-code platform for selling courses, consultations and digital 
 
 الزيارات الميدانية خارج الدعم المعتاد، ولها اتفاق وتكلفة خاصة.
 
-### ما قناة الدعم المضمّنة في خطتي؟
+### هل الدعم عبر واتساب متاح في كل الخطط؟
 
-البريد الإلكتروني في البداية والنمو، وواتساب الأعمال مع مدير حساب في الاحترافية. التفاصيل في [صفحة الأسعار](https://zamn.app/pricing.md).
+نعم، في كل الخطط. وتضيف الاحترافية مدير حساب لمنصتك. قارن الخطط في [صفحة الأسعار](https://zamn.app/pricing.md).
 
 ## صفحات مرتبطة
 

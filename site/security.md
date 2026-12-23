@@ -62,7 +62,7 @@
 
 ### بعد انتهاء الاشتراك
 
-نحتفظ بها لفترة محددة، ثم تُحذف نهائيًا. [راجع المدة في السياسة](https://zamn.app/policy.md)، وصدّر نسختك قبلها.
+نحتفظ بها أسبوعين في الاشتراك الشهري، و28 يومًا في السنوي، ثم تُحذف نهائيًا. جدّد أو صدّر نسختك قبلها.
 
 الشرح بالخطوات في مركز المساعدة: [سجل النشاطات](https://help.zamn.app/docs/lms/admin/activity-log/)، [التقارير والتصديرات](https://help.zamn.app/docs/lms/admin/reports-and-export/)، [مفاتيح المرور](https://help.zamn.app/docs/lms/attendee/enable-passkey-login/)، [حذف الحساب](https://help.zamn.app/docs/lms/attendee/delete-trainee-account/).
 
