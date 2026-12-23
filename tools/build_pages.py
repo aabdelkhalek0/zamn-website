@@ -7,6 +7,7 @@ and search engines (ai_files.py).
 
 Edit content in tools/pages_*.py, never in the generated HTML.
 """
+import hashlib
 import html
 import re
 import unicodedata
@@ -227,12 +228,26 @@ def page(p, tpl):
 {tail}'''
 
 
+ASSET = re.compile(r'(assets/(?:css|js)/[\w-]+\.(?:css|js))(?:\?v=\w+)?"')
+
+
+def stamp():
+    """Add ?v=<fingerprint> to every style and script address. A browser that kept yesterday's file then asks for the new one,
+    so a page never runs with an older script (that once left the header menus dead for returning visitors)."""
+    marks = {f'assets/{f.parent.name}/{f.name}': hashlib.sha256(f.read_bytes()).hexdigest()[:8] for d in ('css', 'js') for f in (SITE / 'assets' / d).iterdir()}
+    for f in [*SITE.glob('*.html'), *(SITE / 'blog').glob('*.html')]:
+        old = f.read_text(encoding='utf8')
+        new = ASSET.sub(lambda m: f'{m[1]}?v={marks[m[1]]}"', old)
+        if new != old:
+            f.write_text(new, encoding='utf8')
+
+
 def main():
     pages = pages_solutions.PAGES + pages_product.PAGES + pages_compare.PAGES + pages_company.PAGES + pages_trust.PAGES
     slugs = {p['slug'] for p in pages} | set(HAND)
     PARENT.update({p['slug']: p['parent'][0] for p in pages if p.get('parent')})
     assert len(slugs) == len(pages) + len(HAND), 'duplicate slug'
-    src = (SITE / 'educational-platforms.html').read_text(encoding='utf8')
+    src = ASSET.sub(r'\1"', (SITE / 'educational-platforms.html').read_text(encoding='utf8'))
     tpl = src[:src.index('<main')], src[src.index('</main>') + 7:]
     for p in pages:
         out = page(p, tpl)
@@ -264,6 +279,7 @@ def main():
             f.unlink()
     # some hosts answer /blog with the folder instead of blog.html
     (out / 'index.html').write_text(f'<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>مدونة زامن</title><link rel="canonical" href="{BASE}blog"><meta http-equiv="refresh" content="0;url=../blog.html"><a href="../blog.html">مدونة زامن</a></html>\n', encoding='utf8')
+    stamp()
     n = ai_files.write_all(SITE, posts)
     print(f'{len(posts)} blog posts')
     print(f'{len(pages)} pages written, {len(HAND)} refreshed, {n} Markdown copies')

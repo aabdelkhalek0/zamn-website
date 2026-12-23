@@ -214,7 +214,6 @@
 .bn h3 { font-size: 1.3125rem; line-height: 1.35; font-weight: 700; }
 .bn-big h3 { font-size: var(--t-statement); }
 .bn p { color: var(--ink-2); }
-.bn-plan { font-size: .8125rem; color: var(--ink-2); margin-block-start: 2px; }
 .bn-art { margin-block-start: auto; }
 
 .exam { background: var(--mist); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
@@ -317,7 +316,6 @@
 
 /* ---------- Creative touches (see pricing page) ---------- */
 /* AI card is the group's inverted highlight */
-.bn.is-inverted .bn-plan { color: #2997ff; }
 .is-inverted .ai-mini { background: #2c2c2e; }
 .is-inverted .aim-out li { background: #3a3a3c; color: #f5f5f7; }
 .is-inverted .aim-ask { background: #0071e3; }

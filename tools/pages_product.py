@@ -34,8 +34,7 @@ add('ai', 'زامن AI', 'زامن AI | مساعد ينشئ الدورات وي�
     + sec('القرار يبقى لك.', '', bento(
         bn('مسودة أولًا', 'المقترح لا يصل إلى متدربيك قبل أن تعتمده.', 'bn-big is-inverted'), bn('اقبل أو ارفض', 'درجة الواجب اقتراح، وتضيف ملاحظاتك عليه.', 'bn-big'),
         bn('صلاحيات تحددها', 'امنح كل اتصال ما يحتاجه فقط.', 'bn-big'), bn('يعمل مع بياناتك', 'الإجابات عن الأرقام من منصتك مباشرة.', 'bn-big tinted'))),
-    ('أسئلة عن زامن AI.', [('في أي خطة يتوفر زامن AI؟', 'في خطتي النمو والاحترافية. وفي البداية متاح لفترة محدودة.'),
-                           ('هل ينشر المساعد شيئًا دون إذني؟', 'أنت تختار. يقترح المساعد الرد أو الدرجة لتعتمدها، أو تسمح له بالإرسال في مهام تحددها.'),
+    ('أسئلة عن زامن AI.', [('هل ينشر المساعد شيئًا دون إذني؟', 'أنت تختار. يقترح المساعد الرد أو الدرجة لتعتمدها، أو تسمح له بالإرسال في مهام تحددها.'),
                            ('هل أحتاج إلى اشتراك في ChatGPT أو Claude؟', 'فقط إذا أردت إدارة منصتك من داخل التطبيقين. المساعد داخل زامن لا يحتاج إلى ذلك.')]),
     final('اطلب أول دورة.'))
 
@@ -49,13 +48,13 @@ add('page-builder', 'مصمّم المواقع', 'مصمّم المواقع با
     hero('رتّبها كما تتخيّلها.', 'هذا مصمّم مصغّر يعمل الآن. أضف قسمًا، وغيّر الترتيب واللون، وشاهد الجوال.', PB, tool=True)
     + sec('كل ما تحتاجه الصفحة الجيدة.', '', bento(
         bn('ابدأ من قالب', 'صفحة هبوط أو تعريف أو بيع، وعدّل عليها.', 'bn-big'), bn('حفظ تلقائي', 'أغلق المتصفح وارجع لتجد عملك.', 'bn-big tinted'),
-        bn('جاهز لمحركات البحث', 'عنوان ووصف ورابط لكل صفحة، وبيانات Schema. التخصيص من خطة النمو.', 'bn-big is-inverted', cta(btn('جرّب معاينة جوجل', 'blogs-and-articles.html#preview', 'tonal'), center=False)),
-        bn('سريع وآمن', 'تحميل تدريجي للصور، وشبكة توزيع محتوى، وشهادة SSL في كل الخطط.', 'bn-big')), band=False)
-    + rows(row2('لديك مبرمج؟ المساحة مفتوحة.', 'أضف HTML وCSS وJavaScript حيث تحتاج، ودون أن تبني الموقع من الصفر.', '<pre tabindex="0" role="region" aria-label="مثال على كود CSS" dir="ltr" style="margin:0;background:#1d1d1f;color:#f5f5f7;border-radius:var(--r-card);padding:28px;font-size:.9375rem;line-height:1.9;overflow-x:auto;text-align:left"><code>.course-card {\n  border-radius: 24px;\n  background: #eef6ff;\n}</code></pre>', ['تخصيص CSS وJS من خطة النمو', 'ربط نطاقك الخاص في كل الخطط']), band=True)
+        bn('جاهز لمحركات البحث', 'عنوان ووصف ورابط لكل صفحة، وبيانات Schema.', 'bn-big is-inverted', cta(btn('جرّب معاينة جوجل', 'blogs-and-articles.html#preview', 'tonal'), center=False)),
+        bn('سريع وآمن', 'تحميل تدريجي للصور، وشبكة توزيع محتوى، وشهادة SSL.', 'bn-big')), band=False)
+    + rows(row2('لديك مبرمج؟ المساحة مفتوحة.', 'أضف HTML وCSS وJavaScript حيث تحتاج، ودون أن تبني الموقع من الصفر.', '<pre tabindex="0" role="region" aria-label="مثال على كود CSS" dir="ltr" style="margin:0;background:#1d1d1f;color:#f5f5f7;border-radius:var(--r-card);padding:28px;font-size:.9375rem;line-height:1.9;overflow-x:auto;text-align:left"><code>.course-card {\n  border-radius: 24px;\n  background: #eef6ff;\n}</code></pre>', ['تخصيص كامل بـCSS وJS', 'ربط نطاقك الخاص']), band=True)
     + sec('مواقع بُنيت على زامن.', '', sites([5, 1, 10]) + cta(btn('شاهد كل المنصات', 'customers.html', 'tonal')) ),
     ('أسئلة عن المصمّم.', [('هل أحتاج إلى خبرة تصميم؟', 'لا. تبدأ من قالب متناسق وتغيّر النصوص والصور والألوان.'),
-                           ('هل يظهر شعار زامن في موقعي؟', 'لا. إزالة العلامة المائية متاحة في كل الخطط.'),
-                           ('هل أغيّر ألوان المنصة كاملة؟', 'نعم من خطة النمو، ومعها نوع الخط.')]),
+                           ('هل يظهر شعار زامن في موقعي؟', 'لا. تزيل العلامة المائية ويبقى شعارك وحده.'),
+                           ('هل أغيّر ألوان المنصة كاملة؟', 'نعم، ومعها نوع الخط.')]),
     final('ابنِ صفحتك الأولى.'))
 
 # ---------------------------------------------------------------- blogs-and-articles
@@ -71,7 +70,7 @@ add('blogs-and-articles', 'المدونة والمقالات', 'أنشئ مدو�
     + sec('جرّب عنوانك قبل النشر.', 'اكتب العنوان والوصف، وشاهد شكلهما في نتيجة البحث.', SERP, anchor='preview')
     + sec('اكتب أسرع، وانشر بثقة.', '', bento(
         bn('مسودة من زامن AI', 'اطلب مقالًا أو صفحة، ثم عدّلها بأسلوبك.', 'bn-big is-inverted', cta(btn('تعرّف على زامن AI', 'ai.html', 'tonal'), center=False)), bn('صور وفيديو وتنسيق', 'عناوين وقوائم وروابط ووسائط داخل المقال.', 'bn-big'),
-        bn('مشاركة سهلة', 'رابط واضح لكل مقال ينتشر في الشبكات.', 'bn-big'), bn('مدونة في كل خطة', 'والتحكم الكامل في SEO من خطة النمو.', 'bn-big tinted'))),
+        bn('مشاركة سهلة', 'رابط واضح لكل مقال ينتشر في الشبكات.', 'bn-big'), bn('تحكم كامل في SEO', 'عنوان ووصف ورابط تضبطها لكل مقال.', 'bn-big tinted'))),
     ('أسئلة عن المدونة.', [('هل المدونة على نطاقي؟', 'نعم، مقالاتك على نطاقك الخاص، فتستفيد منصتك من زياراتها.'),
                            ('هل يضمن ضبط العنوان والوصف ظهوري أولًا؟', 'لا أحد يضمن ذلك. الضبط الجيد يساعد محرك البحث والقارئ على فهم المقال، والمحتوى المفيد هو الأساس.')]),
     final('اكتب أول مقال.'))
@@ -82,51 +81,51 @@ SRC = [('ig', 'إنستغرام', 'إعلان قصة', ['يشاهد إعلان �
        ('sc', 'سناب شات', 'إعلان عام', ['يسحب للأعلى', 'يصل إلى عرض الموسم', 'يستخدم كود الخصم', 'يقيس Snapchat Pixel العائد']),
        ('gg', 'بحث جوجل', 'مقال من مدونتك', ['يبحث عن سؤال', 'يقرأ مقالك', 'يفتح الدورة من داخل المقال', 'يعرض Google Analytics المسار كاملًا'])]
 FLOW = ('<div class="receipt"><p class="rc-top"><span class="okline">اشتراك جديد</span><b>299 ر.س</b></p><p class="rc-name">دورة التسويق بالمحتوى</p><ol class="trace"><li><b>إعلان قصة في سناب شات</b><span>يراك</span></li><li><b>صفحة هبوط: عرض الموسم</b><span>يزورك</span></li><li><b>كود الخصم <bdi dir="ltr">SNAP15</bdi></b><span>يقرر</span></li><li><b>دفع بمدى، وسجّله Snapchat Pixel</b><span>تعرف النتيجة</span></li></ol><p class="fineprint">مثال توضيحي لطريق حملة واحدة.</p></div>')
-WAYS = '<div class="ways">' + ''.join(f'<article><h3>{t}<small>{s}</small></h3><p>{st[0]}، ثم {st[1]}.</p><p class="okline">{st[3]}</p></article>' for _, t, s, st in SRC) + '</div>'
+LG = {'ig': 'meta', 'tt': 'tiktok', 'sc': 'snapchat', 'gg': 'googleanalytics'}
+WAYS = '<div class="ways">' + ''.join(f'<article><h3>{t}<small>{s}</small></h3><p>{st[0]}، ثم {st[1]}.</p><div class="way-end">{logos(LG[k])}<p class="okline">{st[3]}</p></div></article>' for k, t, s, st in SRC) + '</div>'
 add('connecting-with-marketing-platforms', 'أدوات التسويق', 'أدوات التسويق للدورات | بكسل وبريد وكوبونات وعمولة | زامن',
     'اربط منصتك مع Meta وTikTok وSnapchat وGoogle Analytics وHubSpot وMailerLite، وتابع الحملة من الإعلان إلى الشراء. جرّب زامن 14 يومًا مجانًا.',
     hero('من أين جاء هذا المشترك؟', 'اربط قنواتك مرة، وتتبّع كل عملية بيع حتى الإعلان الذي بدأت منه.', FLOW, split=True)
     + sec('لكل قناة طريق، ولكل طريق قياس.', '', WAYS)
-    + rows(row2('بريد يصل في وقته.', 'اربط MailerLite وابنِ سلسلة رسائل تعمل وحدها، من قوالب جاهزة.', '<ol class="mails">' + ''.join(f'<li><small>{d}</small><span>{t}</span></li>' for d, t in [('فورًا', 'أهلًا بك، هذا درسك المجاني'), ('بعد يومين', 'كيف طبّقت سارة ما تعلّمته'), ('بعد 5 أيام', 'خصم ينتهي الخميس على الدورة كاملة')]) + '</ol>', ['جدولة الإرسال حسب وقت جمهورك', 'رسالة لمن ترك السلة قبل الدفع']), band=True)
+    + rows(row2('بريد يصل في وقته.', 'اربط MailerLite وابنِ سلسلة رسائل تعمل وحدها، من قوالب جاهزة.', '<ol class="mails">' + ''.join(f'<li><small>{d}</small><span>{t}</span></li>' for d, t in [('فورًا', 'أهلًا بك، هذا درسك المجاني'), ('بعد يومين', 'كيف طبّقت سارة ما تعلّمته'), ('بعد 5 أيام', 'خصم ينتهي الخميس على الدورة كاملة')]) + '</ol>', ['جدولة الإرسال حسب وقت جمهورك', 'رسالة لمن ترك السلة قبل الدفع'], more=logos('mailerlite')), band=True)
     + sec('أدوات البيع داخل منصتك.', '', bento(
         bn('أكواد خصم', 'لكل حملة كود، فتعرف أثرها.', 'bn-big', '<div class="opts"><span class="pill hot" dir="ltr">SNAP15</span><span class="pill hot" dir="ltr">EMAIL20</span></div>'), bn('التسويق بالعمولة', 'امنح شركاءك روابط خاصة ونسبة من كل بيع.', 'bn-big is-inverted'),
-        bn('إدارة علامات جوجل', 'كل أكواد التتبع في مكان واحد دون تعديل الموقع.', 'bn-big tinted'), bn('CRM مع HubSpot', 'بيانات المهتمين تصل إلى فريق المبيعات.', 'bn-big')))
+        bn('إدارة علامات جوجل', 'كل أكواد التتبع في مكان واحد دون تعديل الموقع.', 'bn-big tinted', logos('googletagmanager', 'googleanalytics')), bn('CRM مع HubSpot', 'بيانات المهتمين تصل إلى فريق المبيعات.', 'bn-big', logos('hubspot'))))
     + '<div class="wrap">' + cta(btn('شاهد كل التكاملات', 'integrations.html', 'tonal')) + '</div>',
     ('أسئلة عن التسويق.', [('هل أحتاج إلى مبرمج لإضافة البكسل؟', 'لا. تضع معرّف الحساب في الإعدادات، أو تضيف كل الأكواد عبر Google Tag Manager.'),
-                           ('في أي خطة أكواد الخصم والتسويق بالعمولة؟', 'من خطة النمو. أما تقرير السلة المتروكة وتخصيص صفحة الهبوط ففي كل الخطط.')]),
+                           ('هل أعرف من ترك السلة قبل الدفع؟', 'نعم. يعرض لك تقرير السلة المتروكة من توقّف قبل الدفع، فتعود إليه بعرض مناسب.')]),
     final('أطلق حملتك القادمة وأنت تعرف نتيجتها.'))
 
 # ---------------------------------------------------------------- cloud-storage
 TANK = ('<div class="duo panel" data-w="storage"><div style="display:flex;flex-direction:column;gap:28px;justify-content:center">'
         + ''.join(rng(t, 0, m, v, s, f'data-gb="{g}"') for t, m, v, s, g in [('ساعات فيديو', 60, 10, 1, .7), ('ملفات PDF', 500, 80, 10, .005), ('عروض تقديمية', 200, 20, 5, .02), ('ساعات صوت', 100, 8, 1, .06)])
-        + '<p class="fineprint">تقدير منّا: ساعة الفيديو 0.7 جيجا، والصوت 60 ميجا، والعرض 20 ميجا، وملف PDF خمسة ميجا. تختلف حسب الجودة.</p></div><div class="tank" aria-live="polite"><div><span class="big" data-gb>8.3</span> جيجا</div><p data-plan style="font-weight:700">تكفيك مساحة خطة النمو: 10 جيجا</p></div></div>')
+        + '<p class="fineprint">تقدير منّا: ساعة الفيديو 0.7 جيجا، والصوت 60 ميجا، والعرض 20 ميجا، وملف PDF خمسة ميجا. تختلف حسب الجودة.</p></div><div class="tank" aria-live="polite"><div><span class="big" data-gb>8.3</span> جيجا</div><p style="font-weight:700">المساحة التي تحتاج إليها</p></div></div>')
 add('cloud-storage', 'التخزين السحابي', 'التخزين السحابي لملفات الدورات | زامن',
     'احفظ ملفات دوراتك وفريقك في مكان واحد مشفّر، وشاركها برابط، ووسّع المساحة عند الحاجة. احسب المساحة التي تكفيك وجرّب زامن 14 يومًا مجانًا.',
-    hero('كم مساحة تكفي دوراتك؟', 'حرّك الأرقام لتعرف الخطة المناسبة قبل أن تشترك.', TANK, tool=True)
-    + rows(row2('الملف مع الدورة، لا في بريد قديم.', 'فيديو الدرس وعرضه وواجبه في مكان واحد، يصل إليها فريقك من أي جهاز.', '<div class="panel"><div class="groups"><ul>' + ''.join(f'<li style="background:var(--card)"><span>{a}</span><i>{b}</i></li>' for a, b in [('الوحدة الأولى، فيديو', '640 ميجا'), ('عرض اللقاء المباشر', '18 ميجا'), ('نموذج الواجب', '2 ميجا')]) + '</ul></div></div>', ['مشاركة برابط مع من تختار', 'تعديل مشترك على الملف نفسه', 'ملفات مشفّرة']), band=True)
-    + sec('المساحة في كل خطة.', '', nums([('2', 'جيجا في خطة البداية'), ('10', 'جيجا في خطة النمو'), ('50', 'جيجا في خطة الاحترافية')]) + cta(btn('قارن الخطط', 'pricing.html', 'tonal'), center=False)),
-    ('أسئلة عن التخزين.', [('ماذا لو امتلأت المساحة؟', 'تضيف مساحة باشتراك شهري أو سنوي دون تغيير خطتك، والسنوي أوفر.'),
+    hero('كم مساحة تكفي دوراتك؟', 'حرّك الأرقام لتعرف المساحة التي تحتاج إليها قبل أن تشترك.', TANK, tool=True)
+    + rows(row2('الملف مع الدورة، لا في بريد قديم.', 'فيديو الدرس وعرضه وواجبه في مكان واحد، يصل إليها فريقك من أي جهاز.', '<div class="panel"><div class="groups"><ul>' + ''.join(f'<li style="background:var(--card)"><span>{a}</span><i>{b}</i></li>' for a, b in [('الوحدة الأولى، فيديو', '640 ميجا'), ('عرض اللقاء المباشر', '18 ميجا'), ('نموذج الواجب', '2 ميجا')]) + '</ul></div></div>', ['مشاركة برابط مع من تختار', 'تعديل مشترك على الملف نفسه', 'ملفات مشفّرة']), band=True),
+    ('أسئلة عن التخزين.', [('ماذا لو امتلأت المساحة؟', 'تضيف مساحة باشتراك شهري أو سنوي، والسنوي أوفر.'),
                            ('هل أستطيع استضافة الفيديو خارج زامن؟', 'نعم. ضمّن مقاطع YouTube وملفات Google Drive داخل الدروس، فلا تُحسب من مساحتك.')]),
     final('ارفع أول ملف.'))
 
 # ---------------------------------------------------------------- integrations
-APPS = [('pay', 'الدفع والتقسيط', [('Apple Pay', 'دفع بلمسة على أجهزة Apple', 'applepay'), ('مدى', 'بطاقات الشبكة السعودية', ''), ('Visa', 'بطاقات الائتمان والخصم', 'visa'), ('Mastercard', 'بطاقات محلية ودولية', 'mastercard'), ('تابي', 'تقسيم المبلغ على دفعات', ''), ('تمارا', 'اشترِ الآن وادفع لاحقًا', ''), ('جيل باي', 'خيار تقسيط إضافي', ''), ('InstaPay', 'مدفوعات فورية في مصر', ''), ('المحافظ الإلكترونية', 'فودافون كاش وأورنج واتصالات', ''), ('التحويل البنكي', 'إيصال تراجعه ثم توافق', '')]),
-        ('ai', 'الذكاء الاصطناعي', [('ChatGPT', 'أدر منصتك من المحادثة', 'openai'), ('Claude', 'أنشئ واسأل عن أرقامك', 'claude'), ('Cursor', 'للمطوّرين في فريقك', ''), ('VS Code', 'اربط بيئة البرمجة', '')]),
-        ('content', 'المحتوى', [('H5P', 'أنشطة تفاعلية، في الاحترافية', ''), ('YouTube', 'ضمّن الفيديو في الدرس', 'youtube'), ('Google Drive', 'ملفات وعروض من حسابك', 'googledrive'), ('Google Docs', 'تصدير بيانات الطلاب والطلبات', ''), ('Microsoft 365', 'مستندات أوفيس السحابية', ''), ('Genially', 'عروض تفاعلية', ''), ('Slideshare', 'عروض منشورة', 'slideshare'), ('Scribe', 'أدلة خطوة بخطوة', ''), ('Safe Exam Browser', 'اختبارات في بيئة مقفلة', '')]),
-        ('mkt', 'التسويق والتحليل', [('Google Analytics', 'مصادر الزيارات والتحويل', 'googleanalytics'), ('Google Tag Manager', 'كل الأكواد في مكان', 'googletagmanager'), ('Meta Pixel', 'قياس إعلانات فيسبوك وإنستغرام', 'meta'), ('TikTok Pixel', 'أداء إعلانات الفيديو', 'tiktok'), ('Snapchat Pixel', 'عائد إعلانات القصص', 'snapchat'), ('X Pixel', 'تحويلات إعلانات X', 'x'), ('LinkedIn Insight Tag', 'حملات موجّهة للشركات', ''), ('Hotjar', 'خرائط حرارية للصفحات', 'hotjar'), ('Microsoft Clarity', 'تسجيل سلوك الزوار', ''), ('HubSpot', 'إدارة علاقات العملاء', 'hubspot'), ('MailerLite', 'رسائل ونشرات بريدية', '')]),
+APPS = [('pay', 'الدفع والتقسيط', [('Apple Pay', 'دفع بلمسة على أجهزة Apple', 'applepay'), ('مدى', 'بطاقات الشبكة السعودية', 'mada'), ('Visa', 'بطاقات الائتمان والخصم', 'visa'), ('Mastercard', 'بطاقات محلية ودولية', 'mastercard'), ('تابي', 'تقسيم المبلغ على دفعات', 'tabby'), ('تمارا', 'اشترِ الآن وادفع لاحقًا', 'tamara'), ('جيل باي', 'خيار تقسيط إضافي', 'jeel'), ('InstaPay', 'مدفوعات فورية في مصر', 'instapay'), ('المحافظ الإلكترونية', 'فودافون كاش وأورنج واتصالات', 'wallet'), ('التحويل البنكي', 'إيصال تراجعه ثم توافق', 'bank')]),
+        ('ai', 'الذكاء الاصطناعي', [('ChatGPT', 'أدر منصتك من المحادثة', 'openai'), ('Claude', 'أنشئ واسأل عن أرقامك', 'claude'), ('Cursor', 'للمطوّرين في فريقك', 'cursor'), ('VS Code', 'اربط بيئة البرمجة', 'vscode')]),
+        ('content', 'المحتوى', [('H5P', 'أنشطة تفاعلية داخل الدرس', 'h5p'), ('YouTube', 'ضمّن الفيديو في الدرس', 'youtube'), ('Google Drive', 'ملفات وعروض من حسابك', 'googledrive'), ('Google Sheets', 'تصدير بيانات الطلاب والطلبات', 'googlesheets'), ('Microsoft 365', 'مستندات أوفيس السحابية', 'microsoft365'), ('Genially', 'عروض تفاعلية', 'genially'), ('Slideshare', 'عروض منشورة', 'slideshare'), ('Scribe', 'أدلة خطوة بخطوة', 'scribe'), ('Safe Exam Browser', 'اختبارات في بيئة مقفلة', 'safeexam')]),
+        ('mkt', 'التسويق والتحليل', [('Google Analytics', 'مصادر الزيارات والتحويل', 'googleanalytics'), ('Google Tag Manager', 'كل الأكواد في مكان', 'googletagmanager'), ('Meta Pixel', 'قياس إعلانات فيسبوك وإنستغرام', 'meta'), ('TikTok Pixel', 'أداء إعلانات الفيديو', 'tiktok'), ('Snapchat Pixel', 'عائد إعلانات القصص', 'snapchat'), ('X Pixel', 'تحويلات إعلانات X', 'x'), ('LinkedIn Insight Tag', 'حملات موجّهة للشركات', 'linkedin'), ('Hotjar', 'خرائط حرارية للصفحات', 'hotjar'), ('Microsoft Clarity', 'تسجيل سلوك الزوار', 'clarity'), ('HubSpot', 'إدارة علاقات العملاء', 'hubspot'), ('MailerLite', 'رسائل ونشرات بريدية', 'mailerlite')]),
         ('live', 'اللقاءات والتواصل', [('Zoom', 'افتح لقاءات Zoom من الأكاديمية', 'zoom'), ('Google Meet', 'دروس مباشرة برابط', 'googlemeet'), ('Microsoft Teams', 'اجتماعات فريقك وطلابك', 'microsoftteams'), ('Calendly', 'جدولة المواعيد', 'calendly'), ('واتساب', 'زر تواصل مباشر', 'whatsapp')]),
-        ('auto', 'الأتمتة والمطوّرين', [('Zapier', 'اربط آلاف التطبيقات', 'zapier'), ('Make', 'سيناريوهات تعمل وحدها', 'make'), ('n8n', 'مسارات عمل متقدمة', 'n8n'), ('API', 'صل بياناتك بأنظمتك', ''), ('Webhooks', 'إشعار فوري عند كل حدث', '')]),
-        ('gov', 'الجهات الرسمية', [('المركز الوطني للتعليم الإلكتروني', 'متطلبات الجودة والترخيص', ''), ('المركز السعودي للأعمال', 'توثيق متجرك ونشاطك', '')])]
+        ('auto', 'الأتمتة والمطوّرين', [('Zapier', 'اربط آلاف التطبيقات', 'zapier'), ('Make', 'سيناريوهات تعمل وحدها', 'make'), ('n8n', 'مسارات عمل متقدمة', 'n8n'), ('API', 'صل بياناتك بأنظمتك', 'api'), ('Webhooks', 'إشعار فوري عند كل حدث', 'webhooks')]),
+        ('gov', 'الجهات الرسمية', [('المركز الوطني للتعليم الإلكتروني', 'متطلبات الجودة والترخيص', 'nelc'), ('المركز السعودي للأعمال', 'توثيق متجرك ونشاطك', 'sbc')])]
 total = sum(len(x[2]) for x in APPS)
 GRID = ('<div data-w="filter"><div class="finder"><label class="fld"><span class="sr-only">ابحث عن تطبيق</span><input type="search" placeholder="ابحث: زووم، مدى، Zapier" style="background:var(--mist)"></label>'
         '<div class="opts" role="group" aria-label="نوع التكامل" data-set="f"><button type="button" value="*" aria-pressed="true">الكل</button>' + ''.join(f'<button type="button" value="{k}" aria-pressed="false">{t}</button>' for k, t, _ in APPS)
         + '</div><p class="count" aria-live="polite" data-tpl="النتائج: # من التكاملات" data-none="لا نتيجة بهذا الاسم. اسألنا عبر واتساب، فقد يصل إليه Zapier أو Make."></p></div><div class="grid-apps">'
-        + ''.join(f'<article class="app" data-f="{k}">{logo(i) if i else "<span class=ic aria-hidden=true>" + n[0] + "</span>"}<b>{n}</b><p>{d}</p>{"<span class=sr-only>زووم</span>" if n == "Zoom" else ""}</article>' for k, _, xs in APPS for n, d, i in xs) + '</div></div>')
+        + ''.join(f'<article class="app" data-f="{k}">{logo(i)}<b>{n}</b><p>{d}</p>{"<span class=sr-only>زووم</span>" if n == "Zoom" else ""}</article>' for k, _, xs in APPS for n, d, i in xs) + '</div></div>')
 add('integrations', 'التكاملات', f'تكاملات زامن | {total} تطبيقًا للدفع والتسويق والذكاء الاصطناعي',
     'اربط منصتك مع مدى وApple Pay وتابي وZoom وChatGPT وGoogle Analytics وZapier وغيرها. ابحث عن التطبيق الذي تستخدمه في قائمة تكاملات زامن.',
     hero('أدواتك التي تعرفها، موصولة.', 'ابحث عن التطبيق الذي تستخدمه، أو تصفّح حسب المهمة.', GRID, tool=True)
-    + rows(row2('لم تجد تطبيقك؟ صِله بنفسك.', 'عندما يشتري متدرب، يصل الإشعار إلى الأداة التي تريدها: جدول أو CRM أو رسالة لفريقك.', '<div class="panel"><ol class="flow" style="--n:3"><li><b>شراء جديد</b><p>في منصتك</p></li><li><b>Zapier أو Make</b><p>يستلم الحدث</p></li><li><b>أداتك</b><p>تنفّذ الخطوة</p></li></ol></div>', ['Zapier وMake وn8n دون برمجة', 'API وWebhooks لفريقك التقني، والويب هوكس في الاحترافية']), band=True),
-    ('أسئلة عن التكاملات.', [('هل التكاملات ضمن سعر الخطة؟', 'يختلف ذلك حسب التكامل والخطة، وبعضها باقة منفصلة. اسأل فريقنا عن التطبيق الذي تحتاجه قبل الاشتراك.'),
+    + rows(row2('لم تجد تطبيقك؟ صِله بنفسك.', 'عندما يشتري متدرب، يصل الإشعار إلى الأداة التي تريدها: جدول أو CRM أو رسالة لفريقك.', '<div class="panel"><ol class="flow" style="--n:3"><li><b>شراء جديد</b><p>في منصتك</p></li><li><b>Zapier أو Make</b><p>يستلم الحدث</p>' + logos('zapier', 'make', 'n8n', cls='is-small') + '</li><li><b>أداتك</b><p>تنفّذ الخطوة</p></li></ol></div>', ['Zapier وMake وn8n دون برمجة', 'API وWebhooks لفريقك التقني']), band=True),
+    ('أسئلة عن التكاملات.', [('هل التكاملات ضمن الاشتراك؟', 'يختلف ذلك حسب التكامل، وبعضها باقة منفصلة. اسأل فريقنا عن التطبيق الذي تحتاجه قبل الاشتراك.'),
                              ('هل أدفع اشتراك التطبيق نفسه؟', 'نعم إذا كان تطبيقًا مدفوعًا مثل Zoom أو Zapier. زامن تصل بينهما ولا تبيع اشتراكه.')]),
     final('اربط أول أداة.'))
 
@@ -141,19 +140,10 @@ def features():
         name = block[:block.index('**')]
         items = []
         for row in re.findall(r'^\| (.+?) \| (.+?) \| (.+?) \| (.+?) \|$', block, re.M):
-            f, *v = [x.replace('⚠️', '').strip() for x in row]
+            f = row[0].replace('⚠️', '').strip()
             if f == 'الميزة' or f.startswith('(صف') or f in skip:
                 continue
-            special = [x for x in v if x not in ('✓', '✗')]
-            if 'متاح لفترة محدودة' in v[0]:
-                lvl, tag = 2, 'من النمو'
-            elif v[0] == '✗':
-                lvl = 2 if v[1] != '✗' else 3
-                tag = 'من النمو' if lvl == 2 else 'الاحترافية'
-            else:
-                lvl = 1
-                tag = v[0] if special and len(set(v)) == 1 else ' / '.join(v) if special else 'كل الخطط'
-            items.append((f, lvl, tag))
+            items.append(f)
         groups.append((name, items))
     return groups
 
@@ -161,15 +151,14 @@ def features():
 FG = features()
 n_features = sum(len(i) for _, i in FG)
 FEAT = ('<div data-w="filter"><div class="finder"><label class="fld"><span class="sr-only">ابحث في الميزات</span><input type="search" placeholder="ابحث: شهادة، كوبون، SEO" style="background:var(--mist)"></label>'
-        '<div class="opts" role="group" aria-label="الخطة" data-set="plan"><button type="button" value="3" aria-pressed="true">الاحترافية</button><button type="button" value="2" aria-pressed="false">النمو</button><button type="button" value="1" aria-pressed="false">البداية</button></div>'
         '<div class="opts" role="group" aria-label="قسم الميزات" data-set="f">' + ''.join(f'<button type="button" value="g{k}" {pressed(k == 1)}>{n}</button>' for k, (n, _) in enumerate(FG)) + '<button type="button" value="*" aria-pressed="false">كل الأقسام</button></div>'
-        '<p class="count" aria-live="polite" data-tpl="الميزات المطابقة: #" data-none="لا ميزة بهذا الاسم في الخطة المختارة. جرّب خطة أعلى أو كلمة أخرى."></p></div><div style="margin-block-start:20px">'
-        + '<h2 class="sr-only">الميزات حسب القسم</h2>' + ''.join(f'<section class="fgroup"><h3>{n}</h3><ul>' + ''.join(f'<li data-f="g{k}" data-plan="{l}"><span>{f}</span><small>{t}</small></li>' for f, l, t in xs) + '</ul></section>' for k, (n, xs) in enumerate(FG)) + '</div></div>')
-add('features', 'كل الميزات', 'كل ميزات زامن | ابحث في الميزات حسب خطتك',
-    'ابحث في كل ميزات زامن: الدورات والاختبارات والشهادات والدفع والتقارير والحماية، واعرف الخطة التي تتوفر فيها كل ميزة.',
-    hero('هل زامن فيه…؟', f'اكتب ما تبحث عنه. {n_features} ميزة مرتبة حسب الخطة، من جدول الأسعار نفسه.', FEAT, tool=True)
+        '<p class="count" aria-live="polite" data-tpl="الميزات المطابقة: #" data-none="لا ميزة بهذا الاسم. جرّب كلمة أخرى أو اسألنا عبر واتساب."></p></div><div style="margin-block-start:20px">'
+        + '<h2 class="sr-only">الميزات حسب القسم</h2>' + ''.join(f'<section class="fgroup"><h3>{n}</h3><ul>' + ''.join(f'<li data-f="g{k}"><span>{f}</span></li>' for f in xs) + '</ul></section>' for k, (n, xs) in enumerate(FG)) + '</div></div>')
+add('features', 'كل الميزات', 'كل ميزات زامن | ابحث عن الميزة التي تحتاج إليها',
+    'ابحث في كل ميزات زامن: الدورات والاختبارات والشهادات والدفع والتقارير والحماية والتسويق، في قائمة واحدة مرتبة حسب القسم.',
+    hero('هل زامن فيه…؟', f'اكتب ما تبحث عنه. {n_features} ميزة مرتبة حسب القسم.', FEAT, tool=True)
     + sec('اختر من المهمة، لا من القائمة.', '', lks([('online-training.html', 'أبيع دورة قصيرة', 'فيديو واختبار وشهادة وصفحة بيع.', 'الدورات القصيرة'), ('e-learning-management.html', 'أدير دبلومًا', 'فصول ومجموعات ومدرّبون وتقويم.', 'البرامج الطويلة'), ('reservations-and-appointments.html', 'أقدّم استشارات', 'مواعيد ودفع مسبق وتذكير.', 'الحجوزات')]), band=True),
-    None, final('جرّب كل الميزات 14 يومًا.', 'التجربة تفتح لك كل شيء، ثم تختار الخطة المناسبة.', second=link('قارن الخطط', 'pricing.html')), kind='WebPage')
+    None, final('جرّب كل الميزات 14 يومًا.', 'التجربة تفتح لك كل شيء قبل أن تشترك.', second=link('قارن الخطط', 'pricing.html')), kind='WebPage')
 
 # ---------------------------------------------------------------- launch-your-platform
 TL = [('موقع منفصل', 4, 10, -5, 4, 6), ('رابط اجتماعات', 38, 6, 3, 52, 13), ('نموذج تسجيل', 70, 14, -3, 6, 21), ('جدول إكسل', 12, 38, 4, 50, 31), ('تحويل بنكي', 45, 32, -4, 6, 42), ('ملفات على درايف', 72, 46, 5, 44, 51), ('مجموعة واتساب', 6, 68, -3, 5, 63), ('شهادات يدوية', 40, 62, 3, 52, 72), ('تذكير بالبريد', 71, 76, -4, 7, 83)]

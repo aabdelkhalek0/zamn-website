@@ -225,6 +225,8 @@ def audit(pages):
                 if any(k.startswith('data-') for k in x.attrs) and not x.text() and x.tag != 'span' and 'count' not in x.attrs.get('class', ''):
                     add('G6', f'empty until JavaScript runs: <{x.tag} {list(x.attrs)[0]}>')
             for q in main.all('details'):
+                if 'srcs' in q.attrs.get('class', ''):   # the folded source list is not a question
+                    continue
                 s = next(q.all('summary')).text()
                 if not s.endswith('؟') or len(q.text().split()) - len(s.split()) < 4:
                     add('G10', 'question or answer is not clear on its own: ' + s[:40])

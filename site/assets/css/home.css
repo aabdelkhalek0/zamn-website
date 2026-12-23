@@ -95,6 +95,8 @@
 .pay-total b { color: var(--ink); font-size: 1.25rem; }
 .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pay-methods li { min-height: 44px; display: grid; place-items: center; border-radius: 12px; font-size: .875rem; font-weight: 500; background: var(--mist); box-shadow: 0 0 0 0 var(--zamn); transition: box-shadow .2s var(--ease), transform .3s var(--ease-out); }
+.pay-methods li { height: 44px; overflow: hidden; background: #fff; }
+.pay-methods img { padding: 9px 12px; }
 .pay-methods li.on { box-shadow: 0 0 0 2px var(--zamn); transform: scale(1.03); }
 .pay-btn { display: grid; place-items: center; min-height: 44px; border-radius: 999px; background: var(--action); color: #fff; font-weight: 500; font-size: .875rem; transition: background-color .25s var(--ease), transform .3s var(--ease-out); }
 .pay-btn > span { grid-area: 1 / 1; transition: opacity .2s var(--ease), transform .35s var(--ease-out); }
@@ -270,8 +272,8 @@
 .logo-marquee { direction: ltr; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .logo-row { display: flex; width: max-content; animation: logos-right 48s linear infinite; }
 .logo-marquee:hover .logo-row { animation-play-state: paused; }
-.logo-row li { flex: none; margin-inline: 7px; width: 84px; height: 84px; border-radius: 22px; background: var(--mist); display: grid; place-items: center; }
-.logo { display: block; width: 36px; height: 36px; background: var(--ink); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+.logo-row li { flex: none; margin-inline: 7px; width: 84px; height: 84px; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .09); display: grid; place-items: center; }
+.logo-row img { width: 46px; height: 46px; object-fit: contain; }
 @keyframes logos-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .is-off .marquee-row, .is-off .logo-row { animation-play-state: paused; } /* nothing moves off screen */
 .also-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin-block-start: 28px; }
@@ -412,7 +414,7 @@
   .badges { gap: 22px; }
   .badges img { height: 34px; }
   .logo-row li { width: 68px; height: 68px; border-radius: 18px; margin-inline: 5px; }
-  .logo { width: 30px; height: 30px; }
+  .logo-row img { width: 38px; height: 38px; }
   .faces button { width: 48px; height: 48px; }
   .launch .ui-preview { aspect-ratio: auto; }
 }

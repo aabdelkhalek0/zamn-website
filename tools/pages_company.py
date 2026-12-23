@@ -22,14 +22,14 @@ CALL = ('<div class="call"><div class="call-top"><span class="okline">مشارك
 BOOKING = ('<section class="ph is-book"><div class="wrap"><div class="ph-copy"><h1 class="display">شاهد نشاطك على زامن.</h1><p class="lede">اختر موعدًا، ونعرض لك في 15 دقيقة كيف تبيع خدماتك وتديرها من منصة باسمك.</p></div>'
            f'<div class="meet"><div class="cal" id="book" data-w="calendly" data-url="{CALENDLY}"><div class="cal-top"><h2>اختر موعدك</h2><ul class="chips"><li>15 دقيقة</li><li>مجاني</li><li>عن بُعد</li></ul></div>'
            f'<div class="cal-box"><p class="cal-wait" role="status">يُحمَّل جدول المواعيد من Calendly…</p></div><p class="fineprint">لا يظهر الجدول؟ <a href="{CALENDLY}" rel="noopener">افتحه في صفحة مستقلة</a> أو <a href="{WHATSAPP}" rel="noopener">راسلنا على واتساب</a>.</p></div>{CALL}</div></div></section>')
-LADDER = '<ul class="ladder">' + ''.join(f'<li style="--v:{v}"><b>{n}</b><span>{t}</span></li>' for v, n, t in [(.12, 100, 'البداية'), (.45, 249, 'النمو'), (1, 499, 'الاحترافية')]) + '</ul>'
+ASKS = '<ul class="goes">' + ''.join(f'<li>{t}</li>' for t in ['ماذا تقدّم، وكم متدربًا لديك؟', 'هل تحتاج إلى لقاءات مباشرة؟', 'هل يلزم نشاطك ترخيص؟']) + '</ul>'
 GOES = '<ul class="goes">' + ''.join(f'<li>{t}<span class="tag {c}">{s}</span></li>' for t, s, c in [('الفيديو والملفات', 'ينتقل', 'go'), ('قائمة الطلاب', 'ينتقل', 'go'), ('صفحات البيع', 'يُعاد بناؤه', 're')]) + '</ul>'
-PAYS = '<ul class="payways">' + ''.join(f'<li>{t}</li>' for t in ['مدى', 'Visa', 'Apple Pay', 'تابي', 'تمارا']) + '</ul>'
+PAYS = logos('mada', 'visa', 'mastercard', 'applepay', 'tabby', 'tamara')
 add('demo', 'احجز عرضًا توضيحيًا', 'احجز عرضًا توضيحيًا مع زامن | 15 دقيقة عن نشاطك',
-    'احجز اجتماعًا تعريفيًا مجانيًا عن بُعد مدته 15 دقيقة: عرض مخصّص لنشاطك، وخطة إطلاق، والخطة والتكلفة، وإجابات عن الترخيص والدفع.',
+    'احجز اجتماعًا تعريفيًا مجانيًا عن بُعد مدته 15 دقيقة: عرض مخصّص لنشاطك، وتكلفة واضحة، وخطوات الإطلاق، وإجابات عن الترخيص والدفع.',
     BOOKING
     + sec('أربعة أسئلة نجيبك عنها.', 'اخرج من الاجتماع وأنت تعرف التكلفة والخطوة التالية.', bento(
-          bn('كم ستدفع؟', 'نحدّد الخطة التي تكفيك اليوم. الأسعار بالريال شهريًا.', 'bn-big', LADDER),
+          bn('كم ستدفع؟', 'التكلفة تتبع احتياجك. نسألك عن ثلاثة أمور، ثم نوضّح لك الرقم.', 'bn-big', ASKS),
           bn('ماذا تنقل من منصتك الحالية؟', 'نراجع ما لديك، ونخبرك بما ينتقل كما هو.', 'bn-big tinted', GOES),
           bn('هل تحتاج إلى ترخيص؟', 'زامن مزوّد مرخّص من المركز الوطني للتعليم الإلكتروني، ونشرح لك ما يخص نشاطك.', 'bn-big is-inverted', '<p><img src="assets/img/nelc.png" width="138" height="50" alt="المركز الوطني للتعليم الإلكتروني" loading="lazy"></p>'),
           bn('كيف يدفع عملاؤك؟', 'بالبطاقات والمحافظ والتقسيط، دون عمولة من زامن على المبيعات.', 'bn-big', PAYS)), band=True),
@@ -44,7 +44,7 @@ TEAMP = [('محمد ختعن', 'م', 210, 'الرئيس التنفيذي وال�
 add('about', 'عن زامن', 'عن زامن | شركة سعودية لمنصات التعليم والخدمات الرقمية',
     'زامن علامة تابعة لشركة عتاد الرقمية في الرياض، تأسست عام 2020 لتساعد الأفراد والجهات على إطلاق منصاتهم الرقمية. تعرّف على قصتنا وفريقنا وأرقامنا.',
     hero('بنينا ما تمنّينا أن نجده.', 'حاول مؤسسو زامن بناء منصاتهم من الصفر، ودفعوا ثمن التعقيد والأعطال. ثم صنعوا منصة تختصر الطريق على غيرهم.', note='', first=btn('ابدأ تجربتك المجانية', SIGNUP), second=link('تواصل معنا', '#contact'))
-    + '<section class="pg-sec"><div class="wrap">' + head('من الرياض، منذ 2020.', center=False) + '</div><ol class="years" tabindex="0" aria-label="محطات زامن">' + ''.join(f'<li style="background:var(--mist)"><b>{y}</b><div><h3>{t}</h3><p style="color:var(--ink-2)">{p}</p></div></li>' for y, t, p in YEARS) + '</ol></section>'
+    + sec('من الرياض، منذ 2020.', '', '<ol class="years" data-w="years">' + ''.join(f'<li style="--i:{i}"><b>{y}</b><h3>{t}</h3><p>{p}</p></li>' for i, (y, t, p) in enumerate(YEARS, 1)) + '</ol>', center=False)
     + sec('حتى مايو 2026.', '', nums([('+40,000', 'مستخدم في المنطقة'), ('+120,000', 'دقيقة مسجّلة من المحتوى واللقاءات'), ('+3M', 'ريال عالجتها زامن باي'), ('4.7', 'من 5 رضا العملاء')]), band=True, center=False)
     + sec('ما نؤمن به.', '', bento(bn('علاقة لا تنتهي بالاشتراك', 'نجاحنا أن تجدّد لأنك تريد ذلك.', 'bn-big is-inverted'), bn('نتعلّم ممّا خسرناه', 'كل عقبة مررنا بها حاولنا إزالتها من طريقك.', 'bn-big'),
           bn('تطوير تراه', 'ننشر تحديثاتنا كل شهر في <a href="https://changelog.zamn.app/" rel="noopener" style="color:var(--link)">سجل التحديثات</a>.', 'bn-big'), bn('جودة موثّقة', 'مزوّد مرخّص من المركز الوطني للتعليم الإلكتروني.', 'bn-big tinted')))

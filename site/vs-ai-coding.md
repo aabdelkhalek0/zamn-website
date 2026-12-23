@@ -66,6 +66,8 @@
 
 وهناك طريق ثالث: صِل [ChatGPT أو Claude بمنصتك على زامن](https://zamn.app/ai.md)، أو ابنِ أداتك الخاصة واربطها عبر API.
 
+### المصادر وتاريخ المراجعة
+
 راجعنا المعلومات يوم 22 ديسمبر 2026 من: [تقرير Veracode لعام 2025](https://www.veracode.com/blog/genai-code-security-report/)، [أسعار Lovable وملكية الكود](https://lovable.dev/pricing)، [أسعار زامن](https://zamn.app/pricing.md). قد تتغيّر الأسعار والميزات، فتأكد من الموقع الرسمي قبل قرارك.
 
 ## صفحات مرتبطة

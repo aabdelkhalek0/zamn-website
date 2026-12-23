@@ -72,7 +72,7 @@
       show((btns.find((b) => b.getAttribute('aria-pressed') === 'true') || btns[0]).dataset.t);
     },
 
-    /* Show only items of one group; optional free-text search and plan level */
+    /* Show only items of one group; optional free-text search */
     filter(el) {
       const items = $$('[data-f]', el);
       const search = $('input[type=search]', el);
@@ -87,8 +87,7 @@
         let n = 0;
         items.forEach((i) => {
           const kind = q || !state.f || state.f === '*' || i.dataset.f.split(' ').includes(state.f);
-          const plan = !state.plan || +i.dataset.plan <= +state.plan;
-          i.hidden = !(kind && plan && (!q || norm(i.textContent).includes(q)));
+          i.hidden = !(kind && (!q || norm(i.textContent).includes(q)));
           if (!i.hidden && ++n > limit) i.hidden = true;
         });
         if (more) more.hidden = n <= limit;
@@ -208,10 +207,8 @@
       const run = () => {
         let gb = 0;
         inputs.forEach((i) => { fill(i); gb += i.value * i.dataset.gb; text($('output', i.parentElement), fmt(i.value)); });
-        const plan = [[2, 'البداية'], [10, 'النمو'], [50, 'الاحترافية']].find((p) => gb <= p[0]);
         text($('.tank .big', el), gb < 10 ? gb.toFixed(1) : fmt(gb));
-        text($('[data-plan]', el), plan ? `تكفيك مساحة خطة ${plan[1]}: ${plan[0]} جيجا` : 'أكبر من 50 جيجا: أضف مساحة إلى خطتك');
-        $('.tank', el).style.setProperty('--v', Math.min(1, gb / (plan ? plan[0] : 50)));
+        $('.tank', el).style.setProperty('--v', Math.min(1, gb / 50));
       };
       inputs.forEach((i) => i.addEventListener('input', run));
       run();
@@ -394,16 +391,23 @@
       toggles(btns, (n) => { run(); text($('.count', el), n ? `عدد بنود خطتك: ${n}` : 'اختر بندًا واحدًا على الأقل.'); });
     },
 
-    /* Contact hours, read on Riyadh time */
-    hours(el) {
-      const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Riyadh', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
-      const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
-      const open = day < 5 && +p.hour >= 10 && +p.hour < 18;
-      const li = $(`li[data-d="${day}"]`, el);
-      li.classList.add('is-today');
-      li.setAttribute('aria-current', 'date');
-      el.classList.toggle('is-open', open);
-      text($('.now-line', el), open ? 'نحن ضمن أوقات العمل الآن، بتوقيت الرياض' : 'خارج أوقات العمل الآن. اترك رسالتك على واتساب');
+    /* The company timeline: the line fills as the page scrolls, and each year lights up when the line reaches it */
+    years(el) {
+      if (calm.matches) return;
+      const items = $$('li', el);
+      const wide = matchMedia('(min-width: 1068px)');
+      const run = () => {
+        const r = el.getBoundingClientRect();
+        // wide: done when the block is centred. narrow: the line follows a point two thirds down the screen
+        const p = wide.matches ? (innerHeight * .92 - r.top) / (innerHeight * .42 + r.height / 2) : (innerHeight * .68 - r.top) / r.height;
+        const k = Math.min(1, Math.max(0, p));
+        el.style.setProperty('--p', k.toFixed(4));
+        items.forEach((li, i) => li.classList.toggle('is-on', k > 0 && (wide.matches ? k >= i / 7 : k * r.height >= li.offsetTop)));
+      };
+      el.classList.add('is-live');
+      addEventListener('scroll', () => requestAnimationFrame(run), { passive: true });
+      addEventListener('resize', run);
+      run();
     },
 
     toc(el) {
