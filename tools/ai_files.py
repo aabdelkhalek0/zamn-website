@@ -7,6 +7,8 @@ import markdown
 BASE = 'https://zamn.app/'
 UPDATED = '2026-12-22'          # day the page content was last changed; update it with the content
 
+NEW = dict.fromkeys(('free-tools', 'course-certificate', 'course-evaluation-form', 'attendance-sheet', 'course-pricing-calculator', 'course-plan', 'training-needs-assessment'), '2026-12-29')      # pages written after UPDATED
+
 PRICES = '17 ديسمبر 2026'       # day the prices were read from the live pricing page (design/pricing-data.md)
 
 # One line per page. Used by llms.txt and by the "related pages" lists on the site.
@@ -51,6 +53,13 @@ ABOUT = {
     'customers': ('قصص العملاء', 'منصات حقيقية وآراء أصحابها'),
     'story-permanent-solutions': ('قصة مركز الحلول الدائمة', 'منصة مرخّصة خلال 14 يوم عمل'),
     'blog': ('المدونة', 'أدلة عملية وقصص ومقارنات'),
+    'free-tools': ('أدوات مجانية', 'ست أدوات لدورتك، من الخطة إلى الشهادة'),
+    'course-certificate': ('أداة شهادات الدورات', 'شهادة لكل متدرب من قائمة أسماء'),
+    'course-evaluation-form': ('نموذج تقييم الدورة', 'أسئلة جاهزة للطباعة وWord'),
+    'attendance-sheet': ('كشف حضور المتدربين', 'بعدد أيام دورتك، وبصيغة Word وExcel'),
+    'course-pricing-calculator': ('حاسبة تسعير الدورات', 'السعر ونقطة التعادل من تكاليفك'),
+    'course-plan': ('مخطط الدورة', 'أهداف وجدول محسوب بالدقيقة'),
+    'training-needs-assessment': ('نموذج الاحتياجات التدريبية', 'فجوة كل مهارة وأولويات التدريب'),
     'demo': ('احجز عرضًا توضيحيًا', 'اجتماع من 15 دقيقة عن نشاطك'),
     'about': ('عن زامن', 'القصة والفريق ومحطات الشركة'),
     'policy': ('سياسة الاستخدام والخصوصية', 'النص القانوني الكامل'),
@@ -59,8 +68,8 @@ ABOUT = {
 
 RELATED = {
     'move-to-zamn': 'launch-your-platform page-builder pricing', 'security': 'zamn-pay nelc cloud-storage', 'contact': 'about pricing blog',
-    'virtual-classroom': 'online-training private-lessons vs-zoom', 'e-learning-management': 'nelc virtual-classroom use-training-centers',
-    'online-training': 'digital-products ai communities', 'private-lessons': 'reservations-and-appointments virtual-classroom use-consultants',
+    'virtual-classroom': 'online-training vs-zoom attendance-sheet', 'e-learning-management': 'nelc virtual-classroom use-training-centers',
+    'online-training': 'digital-products communities course-certificate', 'private-lessons': 'reservations-and-appointments virtual-classroom use-consultants',
     'reservations-and-appointments': 'private-lessons use-consultants zamn-pay', 'digital-products': 'online-training cloud-storage connecting-with-marketing-platforms',
     'zamn-pay': 'digital-products security vs-teachable', 'communities': 'online-training use-trainers vs-separate-tools',
     'nelc': 'e-learning-management use-training-centers story-permanent-solutions', 'ai': 'online-training blogs-and-articles vs-ai-coding',
@@ -73,6 +82,10 @@ RELATED = {
     'vs-custom-development': 'vs-ai-coding vs-moodle launch-your-platform', 'vs-separate-tools': 'integrations vs-zoom launch-your-platform',
     'vs-ai-coding': 'vs-custom-development page-builder ai', 'customers': 'use-training-centers use-associations about',
     'story-permanent-solutions': 'nelc e-learning-management use-training-centers', 'about': 'customers contact security',
+    'free-tools': 'online-training virtual-classroom use-training-centers', 'course-certificate': 'attendance-sheet course-evaluation-form online-training',
+    'course-evaluation-form': 'course-certificate attendance-sheet use-training-centers', 'attendance-sheet': 'course-certificate course-evaluation-form use-training-centers',
+    'course-pricing-calculator': 'course-plan zamn-pay use-trainers', 'course-plan': 'course-pricing-calculator attendance-sheet online-training',
+    'training-needs-assessment': 'course-plan course-evaluation-form use-companies',
     'demo': 'use-cases contact compare', 'blog': 'use-cases compare customers',
 }
 
@@ -83,6 +96,7 @@ SECTIONS = [
     ('الأدوات', 'ai page-builder blogs-and-articles connecting-with-marketing-platforms cloud-storage integrations launch-your-platform'),
     ('حالات الاستخدام', 'use-cases use-training-centers use-trainers use-consultants use-companies use-associations'),
     ('المقارنات', 'compare vs-teachable vs-kajabi vs-moodle vs-zoom vs-custom-development vs-separate-tools vs-ai-coding'),
+    ('أدوات مجانية', 'free-tools training-needs-assessment course-plan course-pricing-calculator attendance-sheet course-evaluation-form course-certificate'),
     ('قصص وأدلة', 'customers story-permanent-solutions blog'),
     ('Optional', 'policy cookie-policy'),
 ]
@@ -141,11 +155,12 @@ def write_all(site, posts=()):
     full = [intro.rstrip()] + [texts[s].rstrip() for s in slugs if s not in ('policy', 'cookie-policy')]
     (site / 'llms-full.txt').write_text('\n\n---\n\n'.join(full) + '\n', encoding='utf8')
 
-    urls = []
+    urls, news = [], {}
     for s in slugs:
         html = (site / f'{s}.html').read_text(encoding='utf8')
         urls.append(re.search(r'<link rel="canonical" href="([^"]+)"', html)[1])
-    days = {u: UPDATED for u in urls} | {f'{BASE}blog/{quote(p["slug"])}': p['updated'] for p in posts}
+        news[urls[-1]] = NEW.get(s, UPDATED)
+    days = news | {f'{BASE}blog/{quote(p["slug"])}': p['updated'] for p in posts}
     (site / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + '\n'.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>' for u, d in days.items()) + '\n</urlset>\n', encoding='utf8')
     (site / 'robots.txt').write_text(ROBOTS, encoding='utf8')

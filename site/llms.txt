@@ -78,6 +78,16 @@ Zamn is a Saudi no-code platform for selling courses, consultations and digital 
 - [زامن والأدوات المنفصلة](https://zamn.app/vs-separate-tools.md): منصة واحدة أو عدة أدوات
 - [زامن والبرمجة بالذكاء الاصطناعي](https://zamn.app/vs-ai-coding.md): ما يحتاجه النموذج قبل أول عميل
 
+## أدوات مجانية
+
+- [أدوات مجانية](https://zamn.app/free-tools.md): ست أدوات لدورتك، من الخطة إلى الشهادة
+- [نموذج الاحتياجات التدريبية](https://zamn.app/training-needs-assessment.md): فجوة كل مهارة وأولويات التدريب
+- [مخطط الدورة](https://zamn.app/course-plan.md): أهداف وجدول محسوب بالدقيقة
+- [حاسبة تسعير الدورات](https://zamn.app/course-pricing-calculator.md): السعر ونقطة التعادل من تكاليفك
+- [كشف حضور المتدربين](https://zamn.app/attendance-sheet.md): بعدد أيام دورتك، وبصيغة Word وExcel
+- [نموذج تقييم الدورة](https://zamn.app/course-evaluation-form.md): أسئلة جاهزة للطباعة وWord
+- [أداة شهادات الدورات](https://zamn.app/course-certificate.md): شهادة لكل متدرب من قائمة أسماء
+
 ## قصص وأدلة
 
 - [قصص العملاء](https://zamn.app/customers.md): منصات حقيقية وآراء أصحابها

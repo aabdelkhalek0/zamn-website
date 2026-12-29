@@ -25,6 +25,8 @@ from dom import parse
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
+# Free tools: the logo and the signature are read inside the browser (paper.js) and never sent
+LOCAL_FILES = {'course-certificate.html', 'course-evaluation-form.html', 'attendance-sheet.html', 'course-plan.html', 'training-needs-assessment.html'}
 FRAMES = {'calendly.com', 'www.youtube.com', 'www.youtube-nocookie.com'}   # who may be shown inside our pages
 SECRET = re.compile(r'AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|sk-[A-Za-z0-9_-]{24,}|[sr]k_live_\w+|AIza[\w-]{35}|xox[abpr]-[\w-]{10,}'
                     r'|-----BEGIN [A-Z ]*PRIVATE KEY|eyJ[\w-]{20,}\.eyJ[\w-]+|(?i:password|passwd|secret|api_?key|access_?token)["\']?\s*[:=]\s*["\'][^"\'\s]{8,}["\']')
@@ -73,7 +75,7 @@ def security():
                 add('H4', w, f'frame from a site not on the list: {src[:60]}')
             if x.tag == 'form':
                 add('H5', w, 'a form that can send data')
-            if x.tag == 'input' and a.get('type') in ('password', 'file'):
+            if x.tag == 'input' and a.get('type') in ('password', 'file') and not (a['type'] == 'file' and str(w) in LOCAL_FILES):
                 add('H5', w, f'{a["type"]} field on a public page')
             if x.tag == 'base':
                 add('H1', w, 'base tag')
