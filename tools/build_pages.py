@@ -16,8 +16,11 @@ from pathlib import Path
 import ai_files
 import blog
 import kit
+import office_files
 import pages_company
 import pages_compare
+import pages_free_prep      # adds its pages to pages_free_tools.PAGES
+import pages_free_tools
 import pages_product
 import pages_solutions
 import pages_trust
@@ -35,7 +38,7 @@ ALL = [('features', 'كل الميزات')]
 FOR = [('use-training-centers', 'مراكز ومعاهد التدريب', 'سجّل المتدربين وأصدر الشهادات'), ('use-trainers', 'المدرّبون وصنّاع المحتوى', 'بِع دوراتك من موقع باسمك'),
        ('use-consultants', 'المستشارون والكوتشز', 'جلسات محجوزة ومدفوعة مسبقًا'), ('use-companies', 'الشركات', 'درّب موظفيك وتابع إنجازهم'),
        ('use-associations', 'الجهات غير الربحية', 'منصة تدريب باسم جهتك'), ('use-cases', 'كل حالات الاستخدام', 'اعثر على الأقرب لنشاطك')]
-LEARN = [('blog', 'المدونة'), ('https://help.zamn.app/', 'مركز المساعدة'), ('https://changelog.zamn.app/', 'مركز التحديثات')]
+LEARN = [('blog', 'المدونة'), ('free-tools', 'أدوات مجانية'), ('https://help.zamn.app/', 'مركز المساعدة'), ('https://changelog.zamn.app/', 'مركز التحديثات')]
 DECIDE = [('customers', 'قصص العملاء'), ('compare', 'المقارنات'), ('move-to-zamn', 'الانتقال إلى زامن'), ('launch-your-platform', 'أطلق منصتك'), ('security', 'الأمان وحماية البيانات')]
 US = [('about', 'عن زامن'), ('contact', 'تواصل معنا'), ('demo', 'احجز عرضًا توضيحيًا')]
 # Header: three menus and one direct link. Comparisons live inside "resources" and in the footer.
@@ -118,7 +121,7 @@ def footer(cur, old):
     brand = brand[:end].rstrip() + f'\n          {social}\n        ' + brand[end:]
     bottom = old[old.index('<div class="foot-bottom">'):]
     bottom = re.sub(r'<div class="foot-legal">.*?</div>', lambda m: '<div class="foot-legal">' + a('policy', 'سياسة الاستخدام', cur) + a('cookie-policy', 'سياسة الكوكيز', cur) + '</div>', bottom, flags=re.S)
-    about = [('pricing', 'الأسعار'), ('launch-your-platform', 'أطلق منصتك'), ('move-to-zamn', 'الانتقال إلى زامن'), ('security', 'الأمان وحماية البيانات'), ('demo', 'احجز عرضًا توضيحيًا'), ('about', 'عن زامن'), ('contact', 'تواصل معنا'), ('blog', 'المدونة')]
+    about = [('pricing', 'الأسعار'), ('launch-your-platform', 'أطلق منصتك'), ('move-to-zamn', 'الانتقال إلى زامن'), ('security', 'الأمان وحماية البيانات'), ('demo', 'احجز عرضًا توضيحيًا'), ('about', 'عن زامن'), ('contact', 'تواصل معنا'), ('blog', 'المدونة'), ('free-tools', 'أدوات مجانية')]
     extra = '\n          <a href="https://help.zamn.app/">مركز المساعدة</a>\n          <a href="https://changelog.zamn.app/">مركز التحديثات</a>\n          <a href="https://docs.google.com/forms/d/e/1FAIpQLSeZEPzmxeuyCMt6-_2VTYCWxnxLAAWM52AlEqRYMsMSIFHeig/viewform" target="_blank" rel="noopener">انضم لفريقنا</a>'
     cols = [('الحلول', EDU + SELL, ''), ('الأدوات', TOOLS + ALL, ''), ('حسب نشاطك', USES, ''), ('قارن زامن', VERSUS, ''), ('زامن', about, extra)]
     navs = '\n        '.join(f'<nav aria-label="{t}">\n          <p class="foot-title">{t}</p>\n          {group(i, cur)}{x}\n        </nav>' for t, i, x in cols)
@@ -198,6 +201,9 @@ def page(p, tpl):
     hs, he = cut(pre, 'header')
     fs, fe = cut(post, 'footer')
     tail = post[fe:].replace('<script src="assets/js/solution.js" defer></script>', '<script src="assets/js/solution.js" defer></script>\n  <script src="assets/js/pages.js" defer></script>')
+    own_css = f'\n  <link rel="stylesheet" href="assets/css/{p["css"]}.css">' if p.get('css') else ''
+    if p.get('js'):
+        tail = tail.replace('<script src="assets/js/pages.js" defer></script>', f'<script src="assets/js/pages.js" defer></script>\n  <script src="assets/js/{p["js"]}.js" defer></script>')
     return f'''{head}<title>{e(title)}</title>
   <meta name="description" content="{e(desc)}">{robots}
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -211,7 +217,7 @@ def page(p, tpl):
   {boot}
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/solution.css">
-  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/pages.css">{own_css}
   {chr(10).join('  ' + d for d in data).strip()}
 </head>
 <body class="solution-page pg">
@@ -243,7 +249,7 @@ def stamp():
 
 
 def main():
-    pages = pages_solutions.PAGES + pages_product.PAGES + pages_compare.PAGES + pages_company.PAGES + pages_trust.PAGES
+    pages = pages_solutions.PAGES + pages_product.PAGES + pages_compare.PAGES + pages_company.PAGES + pages_trust.PAGES + pages_free_tools.PAGES
     slugs = {p['slug'] for p in pages} | set(HAND)
     PARENT.update({p['slug']: p['parent'][0] for p in pages if p.get('parent')})
     assert len(slugs) == len(pages) + len(HAND), 'duplicate slug'
@@ -279,6 +285,7 @@ def main():
             f.unlink()
     # some hosts answer /blog with the folder instead of blog.html
     (out / 'index.html').write_text(f'<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>مدونة زامن</title><link rel="canonical" href="{BASE}blog"><meta http-equiv="refresh" content="0;url=../blog.html"><a href="../blog.html">مدونة زامن</a></html>\n', encoding='utf8')
+    office_files.write_all(SITE)
     stamp()
     n = ai_files.write_all(SITE, posts)
     print(f'{len(posts)} blog posts')

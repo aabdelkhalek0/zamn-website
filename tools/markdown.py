@@ -9,7 +9,7 @@ import re
 from dom import Node, parse
 
 BASE = 'https://zamn.app/'
-DRAWN = {'ph-art', 'bn-art', 'row2-art', 'story-screen', 'sol-hero-art', 'stop-screen', 'ai-demo', 'role-sees', 'browser', 'steps-viz', 'panel-art'}
+DRAWN = {'ph-art', 'bn-art', 'row2-art', 'story-screen', 'sol-hero-art', 'stop-screen', 'ai-demo', 'role-sees', 'browser', 'steps-viz', 'panel-art', 'pv-big'}
 DROP = {'script', 'style', 'svg', 'input', 'output', 'canvas', 'form', 'template', 'select', 'textarea', 'video'}
 INLINE = {'a', 'b', 'strong', 'i', 'em', 'span', 'br', 'small', 'bdi', 'time', 's', 'code', 'img', 'sup', 'cite', 'abbr'}
 

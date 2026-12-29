@@ -53,8 +53,8 @@
 ## صفحات مرتبطة
 
 - [الدورات القصيرة: دورات مسجّلة تنشرها وتبيعها](https://zamn.app/online-training.md)
-- [الدروس الخصوصية: حصص فردية بالحجز والمتابعة](https://zamn.app/private-lessons.md)
 - [زامن وZoom: متى يكفي الاجتماع ومتى تحتاج إلى منصة](https://zamn.app/vs-zoom.md)
+- [كشف حضور المتدربين: بعدد أيام دورتك، وبصيغة Word وExcel](https://zamn.app/attendance-sheet.md)
 
 ## افتح أول قاعة اليوم.
 
