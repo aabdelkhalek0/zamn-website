@@ -310,6 +310,15 @@
       run();
     },
 
+    /* A question lights up its answer in the grid */
+    askdata(el) {
+      const btns = $$('[data-hit]', el); const grid = $('.askb-grid', el);
+      btns.forEach((b) => b.addEventListener('click', () => {
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        grid.dataset.on = b.dataset.hit; text($('.askb-a', el), b.dataset.a);
+      }));
+    },
+
     checklist(el) {
       const btns = $$('.lessons button', el);
       const run = () => {

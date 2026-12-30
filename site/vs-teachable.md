@@ -53,7 +53,7 @@
 
 - [زامن باي: وسائل الدفع والتقسيط والاشتراكات](https://zamn.app/zamn-pay.md)
 - [زامن وKajabi: الأسعار وأدوات التسويق](https://zamn.app/vs-kajabi.md)
-- [المدرّبون وصنّاع المحتوى: دورات وجلسات ومنتجات باسمك](https://zamn.app/use-trainers.md)
+- [المدرّبون: دورات وواجبات وشهادات باسمك](https://zamn.app/use-trainers.md)
 
 ## احكم بنفسك في 14 يومًا.
 

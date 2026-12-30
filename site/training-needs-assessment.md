@@ -88,7 +88,7 @@
 
 - [مخطط الدورة: أهداف وجدول محسوب بالدقيقة](https://zamn.app/course-plan.md)
 - [نموذج تقييم الدورة: أسئلة جاهزة للطباعة وWord](https://zamn.app/course-evaluation-form.md)
-- [الشركات وتدريب الموظفين: تأهيل وتدريب ومتابعة إنجاز](https://zamn.app/use-companies.md)
+- [الشركات: بيع التدريب وتأهيل الموظفين](https://zamn.app/use-companies.md)
 
 ## حوّل الأولويات إلى تدريب.
 

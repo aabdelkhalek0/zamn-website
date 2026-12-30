@@ -360,12 +360,12 @@
   topicBtns.forEach((b, i) => b.addEventListener('click', () => { aiSeen.disconnect(); buildCourse(i); }));
   aiSeen.observe(ai);
 
-  /* ---------- Customer story: the 14 days light up once ---------- */
+  /* ---------- Two stories: the results fill in once ---------- */
   const story14 = $('.case');
   const caseSeen = new IntersectionObserver((es) => {
     if (es[0].isIntersecting) { caseSeen.disconnect(); story14.classList.add('is-in'); }
   }, { threshold: 0.2 });
-  caseSeen.observe($('.case-d', story14));
+  caseSeen.observe($('.case-viz', story14));
 
   /* ---------- Trust: roles and copy protection ---------- */
   const roleBtns = $$('.roles button');

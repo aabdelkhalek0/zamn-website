@@ -33,17 +33,22 @@ EDU = [('educational-platforms', 'المنصات التعليمية'), ('e-learn
        ('virtual-classroom', 'الفصول الافتراضية'), ('private-lessons', 'الدروس الخصوصية'), ('nelc', 'ترخيص المركز الوطني')]
 SELL = [('reservations-and-appointments', 'الحجوزات والاستشارات'), ('digital-products', 'المنتجات الرقمية'), ('communities', 'المجتمعات'), ('zamn-pay', 'زامن باي')]
 TOOLS = [('ai', 'زامن AI'), ('page-builder', 'مصمّم المواقع'), ('blogs-and-articles', 'المدونة والمقالات'), ('connecting-with-marketing-platforms', 'أدوات التسويق'),
-         ('cloud-storage', 'التخزين السحابي'), ('integrations', 'التكاملات')]
+         ('learning-analytics', 'تحليلات التعلّم'), ('cloud-storage', 'التخزين السحابي'), ('integrations', 'التكاملات')]
 ALL = [('features', 'كل الميزات')]
-FOR = [('use-training-centers', 'مراكز ومعاهد التدريب', 'سجّل المتدربين وأصدر الشهادات'), ('use-trainers', 'المدرّبون وصنّاع المحتوى', 'بِع دوراتك من موقع باسمك'),
-       ('use-consultants', 'المستشارون والكوتشز', 'جلسات محجوزة ومدفوعة مسبقًا'), ('use-companies', 'الشركات', 'درّب موظفيك وتابع إنجازهم'),
+FOR = [('use-training-centers', 'مراكز ومعاهد التدريب', 'سجّل المتدربين وأصدر الشهادات'), ('use-trainers', 'المدرّبون', 'بِع دورتك من موقع باسمك'),
+       ('use-creators', 'صنّاع المحتوى', 'متجر ومجتمع لمتابعيك'),
+       ('use-consultants', 'المستشارون والكوتشز', 'جلسات محجوزة ومدفوعة مسبقًا'), ('use-companies', 'الشركات', 'بِع تدريبك أو درّب موظفيك'),
        ('use-associations', 'الجهات غير الربحية', 'منصة تدريب باسم جهتك'), ('use-cases', 'كل حالات الاستخدام', 'اعثر على الأقرب لنشاطك')]
 LEARN = [('blog', 'المدونة'), ('free-tools', 'أدوات مجانية'), ('https://help.zamn.app/', 'مركز المساعدة'), ('https://changelog.zamn.app/', 'مركز التحديثات')]
 DECIDE = [('customers', 'قصص العملاء'), ('compare', 'المقارنات'), ('move-to-zamn', 'الانتقال إلى زامن'), ('launch-your-platform', 'أطلق منصتك'), ('security', 'الأمان وحماية البيانات')]
 US = [('about', 'عن زامن'), ('contact', 'تواصل معنا'), ('demo', 'احجز عرضًا توضيحيًا')]
-# Header: three menus and one direct link. Comparisons live inside "resources" and in the footer.
-MENUS = [('product', 'المنتج', [('التعليم والتدريب', EDU), ('البيع والخدمات', SELL), ('الأدوات', TOOLS + ALL)]),
-         ('uses', 'حالات الاستخدام', [('', FOR)]),
+# Header: who it is for, then products, a direct link to pricing, then resources. Comparisons live inside "resources" and in the footer.
+PEOPLE = FOR[1:4]
+TEAMS = [FOR[0], ('use-companies', 'الشركات', 'بِع تدريبك أو درّب موظفيك'), ('educational-platforms', 'المؤسسات التعليمية', 'منصة لمناهجك وطلابك')]
+MAIN = [('educational-platforms', 'المواقع الإلكترونية'), ('nelc', 'باقات المركز الوطني'), ('virtual-classroom', 'الفصول الافتراضية')]
+OFFER = [EDU[2], EDU[1], EDU[4]] + SELL[:3]
+MENUS = [('uses', 'لمن زامن؟', [('الأفراد', PEOPLE), ('الجهات', TEAMS), ('المزيد', FOR[5:])]),
+         ('product', 'المنتجات', [('المنتجات', MAIN), ('ماذا تقدّم؟', OFFER), ('أدوات منصتك', TOOLS[:2] + SELL[3:] + TOOLS[2:] + ALL)]),
          ('resources', 'الموارد', [('تعلّم', LEARN), ('قبل أن تبدأ', DECIDE), ('زامن', US)])]
 
 
@@ -108,7 +113,7 @@ def icon(name):
 
 SOCIAL = [('x', 'زامن على X', 'https://x.com/zamn_app'), ('instagram', 'زامن على إنستغرام', 'https://www.instagram.com/zamn_sa/'), ('linkedin', 'زامن على لينكدإن', 'https://www.linkedin.com/company/zamn/'),
           ('youtube', 'زامن على يوتيوب', 'https://www.youtube.com/@zamn_app'), ('whatsapp', 'قناة زامن على واتساب', 'https://www.whatsapp.com/channel/0029VaEe8Mu17EmyaJBH6y0V')]
-USES = [('use-training-centers', 'مراكز ومعاهد التدريب'), ('use-trainers', 'المدرّبون وصنّاع المحتوى'), ('use-consultants', 'المستشارون والكوتشز'), ('use-companies', 'الشركات'), ('use-associations', 'الجهات غير الربحية'), ('customers', 'قصص العملاء')]
+USES = [('use-training-centers', 'مراكز ومعاهد التدريب'), ('use-trainers', 'المدرّبون'), ('use-creators', 'صنّاع المحتوى'), ('use-consultants', 'المستشارون والكوتشز'), ('use-companies', 'الشركات'), ('use-associations', 'الجهات غير الربحية'), ('customers', 'قصص العملاء')]
 VERSUS = [('vs-teachable', 'زامن وTeachable'), ('vs-kajabi', 'زامن وKajabi'), ('vs-moodle', 'زامن وMoodle'), ('vs-zoom', 'زامن وZoom'), ('vs-custom-development', 'البرمجة الخاصة'), ('vs-separate-tools', 'الأدوات المنفصلة'), ('vs-ai-coding', 'البرمجة بالذكاء الاصطناعي')]
 
 

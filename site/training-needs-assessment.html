@@ -33,9 +33,9 @@
       try { var t = localStorage.getItem('zamn-theme'); if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t); } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=034c5a3e">
-  <link rel="stylesheet" href="assets/css/solution.css?v=72e4b58f">
-  <link rel="stylesheet" href="assets/css/pages.css?v=5a6829c1">
+  <link rel="stylesheet" href="assets/css/style.css?v=d6cf0e07">
+  <link rel="stylesheet" href="assets/css/solution.css?v=f8eaa760">
+  <link rel="stylesheet" href="assets/css/pages.css?v=ca5e95a9">
   <link rel="stylesheet" href="assets/css/paper.css?v=80d44290">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "الاحتياجات التدريبية", "description": "نموذج احتياجات تدريبية يقيس أهمية كل مهارة ومستوى الموظف فيها. عدّل المهارات واطبع النموذج، ثم رتّب الأولويات في ملف Excel مجاني.", "url": "https://zamn.app/training-needs-assessment"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "زامن", "item": "https://zamn.app/"}, {"@type": "ListItem", "position": 2, "name": "أدوات مجانية", "item": "https://zamn.app/free-tools"}, {"@type": "ListItem", "position": 3, "name": "الاحتياجات التدريبية", "item": "https://zamn.app/training-needs-assessment"}]}</script>
@@ -52,8 +52,8 @@
       </a>
 
       <nav class="nav-links" aria-label="الرئيسية">
-        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-product">المنتج <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-uses">حالات الاستخدام <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-uses">لمن زامن؟ <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-product">المنتجات <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <a class="nav-link" href="pricing.html">الأسعار</a>
         <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-resources" aria-current="true">الموارد <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </nav>
@@ -72,44 +72,56 @@
     </div>
 
     <!-- Solutions panel (desktop) -->
+    <div class="mega" id="menu-uses" hidden>
+      <div class="wrap mega-grid">
+        <div class="mega-col">
+          <p class="mega-title">الأفراد</p>
+          <a href="use-trainers.html"><b>المدرّبون</b><small>بِع دورتك من موقع باسمك</small></a>
+          <a href="use-creators.html"><b>صنّاع المحتوى</b><small>متجر ومجتمع لمتابعيك</small></a>
+          <a href="use-consultants.html"><b>المستشارون والكوتشز</b><small>جلسات محجوزة ومدفوعة مسبقًا</small></a>
+        </div>
+        <div class="mega-col">
+          <p class="mega-title">الجهات</p>
+          <a href="use-training-centers.html"><b>مراكز ومعاهد التدريب</b><small>سجّل المتدربين وأصدر الشهادات</small></a>
+          <a href="use-companies.html"><b>الشركات</b><small>بِع تدريبك أو درّب موظفيك</small></a>
+          <a href="educational-platforms.html"><b>المؤسسات التعليمية</b><small>منصة لمناهجك وطلابك</small></a>
+        </div>
+        <div class="mega-col">
+          <p class="mega-title">المزيد</p>
+          <a href="use-associations.html"><b>الجهات غير الربحية</b><small>منصة تدريب باسم جهتك</small></a>
+          <a href="use-cases.html"><b>كل حالات الاستخدام</b><small>اعثر على الأقرب لنشاطك</small></a>
+        </div>
+      </div>
+    </div>
     <div class="mega" id="menu-product" hidden>
       <div class="wrap mega-grid">
         <div class="mega-col">
-          <p class="mega-title">التعليم والتدريب</p>
-          <a href="educational-platforms.html">المنصات التعليمية</a>
-          <a href="e-learning-management.html">الدبلومات والبرامج الطويلة</a>
-          <a href="online-training.html">الدورات القصيرة</a>
+          <p class="mega-title">المنتجات</p>
+          <a href="educational-platforms.html">المواقع الإلكترونية</a>
+          <a href="nelc.html">باقات المركز الوطني</a>
           <a href="virtual-classroom.html">الفصول الافتراضية</a>
-          <a href="private-lessons.html">الدروس الخصوصية</a>
-          <a href="nelc.html">ترخيص المركز الوطني</a>
         </div>
         <div class="mega-col">
-          <p class="mega-title">البيع والخدمات</p>
+          <p class="mega-title">ماذا تقدّم؟</p>
+          <a href="online-training.html">الدورات القصيرة</a>
+          <a href="e-learning-management.html">الدبلومات والبرامج الطويلة</a>
+          <a href="private-lessons.html">الدروس الخصوصية</a>
           <a href="reservations-and-appointments.html">الحجوزات والاستشارات</a>
           <a href="digital-products.html">المنتجات الرقمية</a>
           <a href="communities.html">المجتمعات</a>
-          <a href="zamn-pay.html">زامن باي</a>
         </div>
         <div class="mega-col">
-          <p class="mega-title">الأدوات</p>
+          <p class="mega-title">أدوات منصتك</p>
           <a href="ai.html">زامن AI</a>
           <a href="page-builder.html">مصمّم المواقع</a>
+          <a href="zamn-pay.html">زامن باي</a>
           <a href="blogs-and-articles.html">المدونة والمقالات</a>
           <a href="connecting-with-marketing-platforms.html">أدوات التسويق</a>
+          <a href="learning-analytics.html">تحليلات التعلّم</a>
           <a href="cloud-storage.html">التخزين السحابي</a>
           <a href="integrations.html">التكاملات</a>
           <a href="features.html">كل الميزات</a>
         </div>
-      </div>
-    </div>
-    <div class="mega" id="menu-uses" hidden>
-      <div class="wrap mega-grid is-cards">
-          <a href="use-training-centers.html"><b>مراكز ومعاهد التدريب</b><small>سجّل المتدربين وأصدر الشهادات</small></a>
-          <a href="use-trainers.html"><b>المدرّبون وصنّاع المحتوى</b><small>بِع دوراتك من موقع باسمك</small></a>
-          <a href="use-consultants.html"><b>المستشارون والكوتشز</b><small>جلسات محجوزة ومدفوعة مسبقًا</small></a>
-          <a href="use-companies.html"><b>الشركات</b><small>درّب موظفيك وتابع إنجازهم</small></a>
-          <a href="use-associations.html"><b>الجهات غير الربحية</b><small>منصة تدريب باسم جهتك</small></a>
-          <a href="use-cases.html"><b>كل حالات الاستخدام</b><small>اعثر على الأقرب لنشاطك</small></a>
       </div>
     </div>
     <div class="mega" id="menu-resources" hidden>
@@ -142,36 +154,42 @@
     <div class="mobile-menu" id="mobile-menu" hidden>
       <div class="wrap">
         <details name="mobile-menu">
-          <summary>المنتج <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <p class="mega-title">التعليم والتدريب</p>
-          <a href="educational-platforms.html">المنصات التعليمية</a>
-          <a href="e-learning-management.html">الدبلومات والبرامج الطويلة</a>
-          <a href="online-training.html">الدورات القصيرة</a>
+          <summary>لمن زامن؟ <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p class="mega-title">الأفراد</p>
+          <a href="use-trainers.html"><b>المدرّبون</b><small>بِع دورتك من موقع باسمك</small></a>
+          <a href="use-creators.html"><b>صنّاع المحتوى</b><small>متجر ومجتمع لمتابعيك</small></a>
+          <a href="use-consultants.html"><b>المستشارون والكوتشز</b><small>جلسات محجوزة ومدفوعة مسبقًا</small></a>
+          <p class="mega-title">الجهات</p>
+          <a href="use-training-centers.html"><b>مراكز ومعاهد التدريب</b><small>سجّل المتدربين وأصدر الشهادات</small></a>
+          <a href="use-companies.html"><b>الشركات</b><small>بِع تدريبك أو درّب موظفيك</small></a>
+          <a href="educational-platforms.html"><b>المؤسسات التعليمية</b><small>منصة لمناهجك وطلابك</small></a>
+          <p class="mega-title">المزيد</p>
+          <a href="use-associations.html"><b>الجهات غير الربحية</b><small>منصة تدريب باسم جهتك</small></a>
+          <a href="use-cases.html"><b>كل حالات الاستخدام</b><small>اعثر على الأقرب لنشاطك</small></a>
+        </details>
+        <details name="mobile-menu">
+          <summary>المنتجات <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p class="mega-title">المنتجات</p>
+          <a href="educational-platforms.html">المواقع الإلكترونية</a>
+          <a href="nelc.html">باقات المركز الوطني</a>
           <a href="virtual-classroom.html">الفصول الافتراضية</a>
+          <p class="mega-title">ماذا تقدّم؟</p>
+          <a href="online-training.html">الدورات القصيرة</a>
+          <a href="e-learning-management.html">الدبلومات والبرامج الطويلة</a>
           <a href="private-lessons.html">الدروس الخصوصية</a>
-          <a href="nelc.html">ترخيص المركز الوطني</a>
-          <p class="mega-title">البيع والخدمات</p>
           <a href="reservations-and-appointments.html">الحجوزات والاستشارات</a>
           <a href="digital-products.html">المنتجات الرقمية</a>
           <a href="communities.html">المجتمعات</a>
-          <a href="zamn-pay.html">زامن باي</a>
-          <p class="mega-title">الأدوات</p>
+          <p class="mega-title">أدوات منصتك</p>
           <a href="ai.html">زامن AI</a>
           <a href="page-builder.html">مصمّم المواقع</a>
+          <a href="zamn-pay.html">زامن باي</a>
           <a href="blogs-and-articles.html">المدونة والمقالات</a>
           <a href="connecting-with-marketing-platforms.html">أدوات التسويق</a>
+          <a href="learning-analytics.html">تحليلات التعلّم</a>
           <a href="cloud-storage.html">التخزين السحابي</a>
           <a href="integrations.html">التكاملات</a>
           <a href="features.html">كل الميزات</a>
-        </details>
-        <details name="mobile-menu">
-          <summary>حالات الاستخدام <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <a href="use-training-centers.html"><b>مراكز ومعاهد التدريب</b><small>سجّل المتدربين وأصدر الشهادات</small></a>
-          <a href="use-trainers.html"><b>المدرّبون وصنّاع المحتوى</b><small>بِع دوراتك من موقع باسمك</small></a>
-          <a href="use-consultants.html"><b>المستشارون والكوتشز</b><small>جلسات محجوزة ومدفوعة مسبقًا</small></a>
-          <a href="use-companies.html"><b>الشركات</b><small>درّب موظفيك وتابع إنجازهم</small></a>
-          <a href="use-associations.html"><b>الجهات غير الربحية</b><small>منصة تدريب باسم جهتك</small></a>
-          <a href="use-cases.html"><b>كل حالات الاستخدام</b><small>اعثر على الأقرب لنشاطك</small></a>
         </details>
         <a class="m-top" href="pricing.html">الأسعار</a>
         <details name="mobile-menu" open>
@@ -201,7 +219,7 @@
 <nav class="wrap crumbs" aria-label="مسار الصفحة"><a href="free-tools.html">أدوات مجانية</a> / <span aria-current="page">الاحتياجات التدريبية</span></nav>
 <section class="ph is-tool"><div class="wrap"><div class="ph-copy"><h1 class="display"><span class="h1-name">نموذج الاحتياجات التدريبية المجاني<span class="sr-only">:</span></span> على ماذا تدرّب فريقك أولًا؟</h1><p class="lede">اسأل الموظفين عن أهمية كل مهارة ومستواهم فيها، وابدأ بأكبر فجوة.</p></div><div class="ph-art"><div class="ed" data-paper="needs"><div class="ed-form"><section class="ed-box"><h2>الفريق</h2><div class="opts" data-pick="mode" role="group" aria-label="الفريق"><button type="button" value="any" aria-pressed="true">مهارات عامة</button><button type="button" value="sales" aria-pressed="false">المبيعات</button><button type="button" value="care" aria-pressed="false">خدمة العملاء</button><button type="button" value="lead" aria-pressed="false">المشرفون</button></div></section><section class="ed-box"><h2>المهارات</h2><p class="hint">أزل ما لا يناسب عمل الفريق، وأضف مهاراتك.</p><div data-asks><div data-mode="any"><h3>مهارات عامة</h3><label class="ck"><input type="checkbox" value="any0" checked><span>تنظيم الوقت والأولويات</span></label><label class="ck"><input type="checkbox" value="any1" checked><span>الكتابة المهنية</span></label><label class="ck"><input type="checkbox" value="any2" checked><span>العرض والتقديم</span></label><label class="ck"><input type="checkbox" value="any3" checked><span>العمل مع الفريق</span></label><label class="ck"><input type="checkbox" value="any4" checked><span>استخدام Excel</span></label><label class="ck"><input type="checkbox" value="any5" checked><span>حل المشكلات</span></label><label class="ck"><input type="checkbox" value="any6" checked><span>حماية المعلومات</span></label><label class="ck"><input type="checkbox" value="any7" checked><span>استخدام أدوات الذكاء الاصطناعي</span></label></div><div data-mode="sales" hidden><h3>المبيعات</h3><label class="ck"><input type="checkbox" value="sales0" checked><span>فهم احتياج العميل</span></label><label class="ck"><input type="checkbox" value="sales1" checked><span>عرض المنتج</span></label><label class="ck"><input type="checkbox" value="sales2" checked><span>الرد على الاعتراضات</span></label><label class="ck"><input type="checkbox" value="sales3" checked><span>التفاوض</span></label><label class="ck"><input type="checkbox" value="sales4" checked><span>إغلاق الصفقة</span></label><label class="ck"><input type="checkbox" value="sales5" checked><span>متابعة العملاء</span></label><label class="ck"><input type="checkbox" value="sales6" checked><span>استخدام نظام العملاء</span></label><label class="ck"><input type="checkbox" value="sales7" checked><span>قراءة أرقام المبيعات</span></label></div><div data-mode="care" hidden><h3>خدمة العملاء</h3><label class="ck"><input type="checkbox" value="care0" checked><span>الاستماع للعميل</span></label><label class="ck"><input type="checkbox" value="care1" checked><span>الرد الكتابي</span></label><label class="ck"><input type="checkbox" value="care2" checked><span>التعامل مع الشكاوى</span></label><label class="ck"><input type="checkbox" value="care3" checked><span>معرفة المنتج</span></label><label class="ck"><input type="checkbox" value="care4" checked><span>تصعيد المشكلة</span></label><label class="ck"><input type="checkbox" value="care5" checked><span>توثيق الحالات</span></label><label class="ck"><input type="checkbox" value="care6" checked><span>إدارة وقت الرد</span></label><label class="ck"><input type="checkbox" value="care7" checked><span>التعامل مع عميل غاضب</span></label></div><div data-mode="lead" hidden><h3>المشرفون</h3><label class="ck"><input type="checkbox" value="lead0" checked><span>توزيع المهام</span></label><label class="ck"><input type="checkbox" value="lead1" checked><span>المتابعة وقياس الأداء</span></label><label class="ck"><input type="checkbox" value="lead2" checked><span>تقديم الملاحظات</span></label><label class="ck"><input type="checkbox" value="lead3" checked><span>إدارة الاجتماعات</span></label><label class="ck"><input type="checkbox" value="lead4" checked><span>حل الخلافات</span></label><label class="ck"><input type="checkbox" value="lead5" checked><span>تدريب الموظف الجديد</span></label><label class="ck"><input type="checkbox" value="lead6" checked><span>اتخاذ القرار</span></label><label class="ck"><input type="checkbox" value="lead7" checked><span>التخطيط للفريق</span></label></div><div><h3>أسئلة مفتوحة</h3><label class="ck"><input type="checkbox" value="slow" checked><span>ما المهمة التي تأخذ منك وقتًا أطول مما ينبغي؟</span></label><label class="ck"><input type="checkbox" value="want" checked><span>ما التدريب الذي سيساعدك هذا العام؟</span></label></div><div data-own hidden><h3>مهاراتك</h3></div></div><p class="err" id="e-asks" role="alert" hidden>اختر مهارة واحدة على الأقل.</p><div><label class="fld"><span>أضف مهارة</span><input type="text" data-x="add" maxlength="80" autocomplete="off"></label><button type="button" class="txt-btn" data-add>أضف إلى النموذج</button></div><div><label class="ck"><input type="checkbox" data-x="name"><span>خانة لاسم الموظف</span></label><p class="hint">اطلب الاسم إذا كنت ستبني خطة لكل موظف.</p></div><label class="ck"><input type="checkbox" data-x="credit" checked><span>سطر «صُممت على zamn.app» أسفل الورقة</span></label><p class="hint">تُحفظ قائمة المهارات على جهازك فقط.</p></section><section class="ed-box"><h2>بيانات الجهة</h2><div><label class="fld"><span>اسم الجهة</span><input type="text" data-k="org" aria-describedby="e-org" maxlength="80" autocomplete="organization" placeholder="أكاديمية المهارات"></label><p class="err" id="e-org" role="alert" hidden>اكتب اسم الجهة أولًا.</p></div><div><div class="up"><input type="file" id="f-logo" data-file="logo" accept="image/png,image/jpeg,image/webp" aria-describedby="e-logo"><label for="f-logo">أضف الشعار</label><button type="button" class="txt-btn" data-off="logo" hidden>احذف الشعار</button></div><p class="err" id="e-logo" role="alert" hidden>اختر صورة PNG أو JPG أو WebP بحجم أقل من 5 ميجابايت.</p></div><div><h3>اللون</h3><div class="cols"><button type="button" data-colour value="#0068d6" aria-label="أزرق" aria-pressed="true" style="--sw:#0068d6"></button><button type="button" data-colour value="#0b5d4b" aria-label="أخضر" aria-pressed="false" style="--sw:#0b5d4b"></button><button type="button" data-colour value="#8a2742" aria-label="عنابي" aria-pressed="false" style="--sw:#8a2742"></button><button type="button" data-colour value="#5b3a8c" aria-label="بنفسجي" aria-pressed="false" style="--sw:#5b3a8c"></button><button type="button" data-colour value="#8a5a12" aria-label="بني ذهبي" aria-pressed="false" style="--sw:#8a5a12"></button><button type="button" data-colour value="#1f2937" aria-label="رمادي داكن" aria-pressed="false" style="--sw:#1f2937"></button><label><input type="color" data-k="color" value="#0068d6">لون آخر</label></div></div><div><p class="hint">تُحفظ بيانات الجهة على جهازك فقط.</p><button type="button" class="txt-btn ed-wipe">احذف بياناتي من هذا الجهاز</button></div></section></div><div class="ed-view"><div class="pv-box"><span class="pv-tag">مثال</span><div class="pv is-tall" role="img" aria-label="معاينة نموذج الاحتياجات التدريبية"></div></div><div class="pv-bar"><button type="button" class="btn btn-sm btn-tonal pv-open">كبّر المعاينة</button></div><div class="ed-do"><button type="button" class="btn btn-primary ed-print">اطبع أو احفظ PDF</button></div><div class="ed-files"><a class="btn btn-tonal" data-word="assets/files/training-needs-*.docx" href="assets/files/training-needs-any.docx" download>نزّل نموذج Word</a><a class="btn btn-tonal" href="assets/files/training-needs-results.xlsx" download>نزّل ملف Excel للنتائج</a></div><p class="hint">لحفظ الملف، اختر «حفظ بتنسيق PDF» من نافذة الطباعة.</p><p class="hint">ضع متوسط الإجابات في ملف Excel، ويرتّب المهارات حسب الفجوة.</p><p class="warn" data-note="over" role="status" hidden>النموذج أطول من صفحة واحدة. احذف مهارة أو أكثر.</p><p class="hint ed-say" role="status"></p><noscript><p class="warn">تحتاج هذه الأداة إلى تفعيل JavaScript في المتصفح.</p></noscript></div><dialog class="pv-big" aria-label="معاينة نموذج الاحتياجات التدريبية"><header><span>معاينة الورقة</span><button type="button" class="btn btn-sm btn-tonal pv-close">إغلاق</button></header><div class="pv-pages" tabindex="0" role="region" aria-label="الورقة مكبّرة"></div></dialog></div><script type="application/json" id="paper-asks">{"rows": [["any0", "تنظيم الوقت والأولويات"], ["any1", "الكتابة المهنية"], ["any2", "العرض والتقديم"], ["any3", "العمل مع الفريق"], ["any4", "استخدام Excel"], ["any5", "حل المشكلات"], ["any6", "حماية المعلومات"], ["any7", "استخدام أدوات الذكاء الاصطناعي"], ["sales0", "فهم احتياج العميل"], ["sales1", "عرض المنتج"], ["sales2", "الرد على الاعتراضات"], ["sales3", "التفاوض"], ["sales4", "إغلاق الصفقة"], ["sales5", "متابعة العملاء"], ["sales6", "استخدام نظام العملاء"], ["sales7", "قراءة أرقام المبيعات"], ["care0", "الاستماع للعميل"], ["care1", "الرد الكتابي"], ["care2", "التعامل مع الشكاوى"], ["care3", "معرفة المنتج"], ["care4", "تصعيد المشكلة"], ["care5", "توثيق الحالات"], ["care6", "إدارة وقت الرد"], ["care7", "التعامل مع عميل غاضب"], ["lead0", "توزيع المهام"], ["lead1", "المتابعة وقياس الأداء"], ["lead2", "تقديم الملاحظات"], ["lead3", "إدارة الاجتماعات"], ["lead4", "حل الخلافات"], ["lead5", "تدريب الموظف الجديد"], ["lead6", "اتخاذ القرار"], ["lead7", "التخطيط للفريق"]], "open": [["slow", "ما المهمة التي تأخذ منك وقتًا أطول مما ينبغي؟"], ["want", "ما التدريب الذي سيساعدك هذا العام؟"]]}</script></div></div></section><section class="pg-sec"><div class="wrap"><div class="pg-head center"><h2 class="headline">كيف تحدد الاحتياجات التدريبية؟</h2><p class="lede">قارن أهمية كل مهارة بمستوى الفريق فيها. الفرق بينهما هو الفجوة، وابدأ بأكبرها. مهارة أهميتها 4.6 ومستواها 2.4 فجوتها 2.2.</p></div><div class="panel gap" data-gap><div class="gap-in"><fieldset data-skill><legend>الرد على الاعتراضات</legend><label class="rng"><span>الأهمية<output>4.6</output></span><input type="range" min="1" max="5" step="0.1" value="4.6" ></label><label class="rng"><span>المستوى<output>2.4</output></span><input type="range" min="1" max="5" step="0.1" value="2.4" ></label></fieldset><fieldset data-skill><legend>متابعة العملاء</legend><label class="rng"><span>الأهمية<output>4.4</output></span><input type="range" min="1" max="5" step="0.1" value="4.4" ></label><label class="rng"><span>المستوى<output>3.1</output></span><input type="range" min="1" max="5" step="0.1" value="3.1" ></label></fieldset><fieldset data-skill><legend>عرض المنتج</legend><label class="rng"><span>الأهمية<output>4.5</output></span><input type="range" min="1" max="5" step="0.1" value="4.5" ></label><label class="rng"><span>المستوى<output>3.8</output></span><input type="range" min="1" max="5" step="0.1" value="3.8" ></label></fieldset><fieldset data-skill><legend>استخدام نظام العملاء</legend><label class="rng"><span>الأهمية<output>3.2</output></span><input type="range" min="1" max="5" step="0.1" value="3.2" ></label><label class="rng"><span>المستوى<output>2.9</output></span><input type="range" min="1" max="5" step="0.1" value="2.9" ></label></fieldset></div><div class="gap-out"><h3>ابدأ بأكبر فجوة</h3><ol class="avg" aria-live="polite"><li><span>الرد على الاعتراضات</span><b>2.2</b><i style="--v:0.550"></i></li><li><span>متابعة العملاء</span><b>1.3</b><i style="--v:0.325"></i></li><li><span>عرض المنتج</span><b>0.7</b><i style="--v:0.175"></i></li><li><span>استخدام نظام العملاء</span><b>0.3</b><i style="--v:0.075"></i></li></ol></div></div></div></section><section class="pg-sec band"><div class="wrap"><div class="pg-head center"><h2 class="headline">مهارات جاهزة لأربعة فرق.</h2><p class="lede">ابدأ بالقائمة الأقرب لعمل الفريق، ثم عدّلها.</p></div><div class="cmp-wrap"><table class="cmp asks"><caption class="sr-only">المهارات الجاهزة لكل فريق</caption><colgroup><col class="c0"><col></colgroup><thead><tr><th scope="col">الفريق</th><th scope="col">المهارات</th></tr></thead><tbody><tr><th scope="row">مهارات عامة</th><td data-l="المهارات">تنظيم الوقت والأولويات، الكتابة المهنية، العرض والتقديم، العمل مع الفريق، استخدام Excel، حل المشكلات، حماية المعلومات، استخدام أدوات الذكاء الاصطناعي.</td></tr><tr><th scope="row">المبيعات</th><td data-l="المهارات">فهم احتياج العميل، عرض المنتج، الرد على الاعتراضات، التفاوض، إغلاق الصفقة، متابعة العملاء، استخدام نظام العملاء، قراءة أرقام المبيعات.</td></tr><tr><th scope="row">خدمة العملاء</th><td data-l="المهارات">الاستماع للعميل، الرد الكتابي، التعامل مع الشكاوى، معرفة المنتج، تصعيد المشكلة، توثيق الحالات، إدارة وقت الرد، التعامل مع عميل غاضب.</td></tr><tr><th scope="row">المشرفون</th><td data-l="المهارات">توزيع المهام، المتابعة وقياس الأداء، تقديم الملاحظات، إدارة الاجتماعات، حل الخلافات، تدريب الموظف الجديد، اتخاذ القرار، التخطيط للفريق.</td></tr></tbody></table></div></div></section><section class="pg-sec"><div class="wrap"><div class="pg-head center"><h2 class="headline">قبل أن تحجز الدورة.</h2></div><div class="bento on-canvas"><article class="bn bn-big"><div class="bn-copy"><h3>اسأل المدير أيضًا</h3><p>قد يقيّم الموظف مستواه أعلى أو أقل من الواقع.</p></div></article><article class="bn bn-big is-inverted"><div class="bn-copy"><h3>هل التدريب هو الحل؟</h3><p>قد يكون السبب أداة ناقصة أو إجراءً غير واضح.</p></div></article><article class="bn bn-big"><div class="bn-copy"><h3>راجع الأدلة</h3><p>قارن الإجابات بالشكاوى والأخطاء المتكررة وتقارير الأداء.</p></div></article><article class="bn bn-big"><div class="bn-copy"><h3>ابدأ بمهارة أو اثنتين</h3><p>ثم أعد القياس بعد التدريب.</p></div></article></div><details class="srcs"><summary>المصدر وتاريخ المراجعة</summary><p>فكرة قياس الفجوة، وأن التدريب ليس الحل دائمًا، من <a href="https://www.opm.gov/policy-data-oversight/training-and-development/planning-evaluating/tabs/training-needs-assessment/" rel="noopener nofollow">دليل الاحتياجات التدريبية في مكتب إدارة الموظفين الأمريكي (OPM)</a>. راجعناه يوم 29 ديسمبر 2026.</p></details></div></section><section class="pg-sec band"><div class="wrap"><div class="row2"><div class="row2-copy"><h2 class="headline" style="font-size:var(--t-statement)">عرفت الأولويات. ماذا بعد؟</h2><p>أنشئ في زامن مسارًا لكل فريق، واختبارًا يقيس الفهم، وتابع من أكمل التدريب من لوحة واحدة.</p><a class="link-arrow" href="use-companies.html">شاهد زامن للشركات <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="row2-art"><div class="panel"><ul class="avg" aria-label="مثال لإكمال التدريب حسب الفريق"><li><span>المبيعات</span><b dir="ltr">92%</b><i style="--v:0.92"></i></li><li><span>خدمة العملاء</span><b dir="ltr">78%</b><i style="--v:0.78"></i></li><li><span>المشرفون</span><b dir="ltr">64%</b><i style="--v:0.64"></i></li></ul></div></div></div></div></section>
 <section class="faq" aria-labelledby="faq-title"><div class="wrap faq-grid"><h2 id="faq-title" class="headline">أسئلة عن الاحتياجات.</h2><div class="faq-list"><details><summary>من يملأ النموذج؟</summary><p>الموظف عن نفسه، ومديره عنه في نسخة ثانية. الفرق بين الإجابتين يستحق محادثة.</p></details><details><summary>متى نقيس الاحتياجات؟</summary><p>قبل وضع خطة التدريب السنوية، وعند تغيير الأنظمة أو المهام. واقرأ <a href="https://zamn.app/blog/%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9">طرق تحديد الاحتياجات التدريبية في المؤسسات</a>.</p></details><details><summary>كم مهارة نضع؟</summary><p>ما يتسع في صفحة واحدة. يبدأ النموذج بثماني مهارات.</p></details><details><summary>هل تُحفظ إجابات الموظفين؟</summary><p>لا تصل الإجابات إلى الأداة. تُكتب على الورق أو في ملفك.</p></details></div></div></section>
-<section class="rel" aria-labelledby="rel-title"><div class="wrap"><h2 id="rel-title">صفحات مرتبطة</h2><ul><li><a href="course-plan.html"><b>مخطط الدورة</b><span>أهداف وجدول محسوب بالدقيقة</span></a></li><li><a href="course-evaluation-form.html"><b>نموذج تقييم الدورة</b><span>أسئلة جاهزة للطباعة وWord</span></a></li><li><a href="use-companies.html"><b>الشركات وتدريب الموظفين</b><span>تأهيل وتدريب ومتابعة إنجاز</span></a></li></ul></div></section>
+<section class="rel" aria-labelledby="rel-title"><div class="wrap"><h2 id="rel-title">صفحات مرتبطة</h2><ul><li><a href="course-plan.html"><b>مخطط الدورة</b><span>أهداف وجدول محسوب بالدقيقة</span></a></li><li><a href="course-evaluation-form.html"><b>نموذج تقييم الدورة</b><span>أسئلة جاهزة للطباعة وWord</span></a></li><li><a href="use-companies.html"><b>الشركات</b><span>بيع التدريب وتأهيل الموظفين</span></a></li></ul></div></section>
 <section class="final" aria-labelledby="final-title"><div class="wrap center"><h2 id="final-title" class="display">حوّل الأولويات إلى تدريب.</h2><p class="lede">14 يومًا بكل الميزات.</p><div class="cta-row center"><a class="btn btn-primary" href="https://web.zamn.app/signup" rel="noopener">ابدأ تجربتك المجانية</a><a class="link-arrow" href="demo.html">احجز عرضًا توضيحيًا <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></section>
   </main>
 
@@ -236,6 +254,7 @@
           <a href="page-builder.html">مصمّم المواقع</a>
           <a href="blogs-and-articles.html">المدونة والمقالات</a>
           <a href="connecting-with-marketing-platforms.html">أدوات التسويق</a>
+          <a href="learning-analytics.html">تحليلات التعلّم</a>
           <a href="cloud-storage.html">التخزين السحابي</a>
           <a href="integrations.html">التكاملات</a>
           <a href="features.html">كل الميزات</a>
@@ -243,7 +262,8 @@
         <nav aria-label="حسب نشاطك">
           <p class="foot-title">حسب نشاطك</p>
           <a href="use-training-centers.html">مراكز ومعاهد التدريب</a>
-          <a href="use-trainers.html">المدرّبون وصنّاع المحتوى</a>
+          <a href="use-trainers.html">المدرّبون</a>
+          <a href="use-creators.html">صنّاع المحتوى</a>
           <a href="use-consultants.html">المستشارون والكوتشز</a>
           <a href="use-companies.html">الشركات</a>
           <a href="use-associations.html">الجهات غير الربحية</a>
@@ -292,8 +312,8 @@
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
   </a>
 
-  <script src="assets/js/solution.js?v=75ddc43f" defer></script>
-  <script src="assets/js/pages.js?v=9c18c5fe" defer></script>
+  <script src="assets/js/solution.js?v=e8064185" defer></script>
+  <script src="assets/js/pages.js?v=b2bd8cb9" defer></script>
   <script src="assets/js/paper.js?v=b7008fed" defer></script>
 </body>
 </html>
