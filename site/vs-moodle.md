@@ -66,7 +66,7 @@
 
 - [الدبلومات والبرامج الطويلة: مقررات ومجموعات وفصول دراسية](https://zamn.app/e-learning-management.md)
 - [زامن والبرمجة الخاصة: أن تبني منصتك أو تبدأ بمنصة جاهزة](https://zamn.app/vs-custom-development.md)
-- [الشركات وتدريب الموظفين: تأهيل وتدريب ومتابعة إنجاز](https://zamn.app/use-companies.md)
+- [الشركات: بيع التدريب وتأهيل الموظفين](https://zamn.app/use-companies.md)
 
 ## احكم بنفسك في 14 يومًا.
 

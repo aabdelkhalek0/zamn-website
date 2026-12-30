@@ -33,8 +33,8 @@
       try { var t = localStorage.getItem('zamn-theme'); if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t); } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=034c5a3e">
-  <link rel="stylesheet" href="assets/css/solution.css?v=72e4b58f">
+  <link rel="stylesheet" href="assets/css/style.css?v=d6cf0e07">
+  <link rel="stylesheet" href="assets/css/solution.css?v=f8eaa760">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "المنصات التعليمية من زامن", "serviceType": "منصة تعليم إلكتروني", "description": "أنشئ منصة تعليمية باسمك ونطاقك: دورات وبرامج، وتسجيل وقبول، واختبارات وشهادات، وفصول مباشرة، ومدفوعات بدون عمولة. جرّب زامن 14 يومًا مجانًا.", "provider": {"@type": "Organization", "name": "زامن", "url": "https://zamn.app/"}, "areaServed": "SA", "url": "https://zamn.app/educational-platforms"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "زامن", "item": "https://zamn.app/"}, {"@type": "ListItem", "position": 2, "name": "المنصات التعليمية", "item": "https://zamn.app/educational-platforms"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل أحتاج إلى خبرة تقنية لإنشاء أكاديميتي؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. تنشئ حسابك وتجهّز منصتك في دقائق من لوحة تحكم واضحة، وفريق الدعم معك في كل خطوة."}}, {"@type": "Question", "name": "هل أستطيع نقل طلابي الحاليين؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. تضيف بيانات الطلاب يدويًا، أو تستوردها دفعة واحدة من ملف."}}, {"@type": "Question", "name": "هل أستطيع تقديم دروس مباشرة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، عبر الفصول الافتراضية من زامن: سبورة تفاعلية وتسجيل للقاءات ودردشة وتقارير حضور، دون خدمات خارجية. لها خطط مستقلة حسب عدد طلابك، اطّلع على أسعارها."}}, {"@type": "Question", "name": "هل تأخذ زامن عمولة على مبيعاتي؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. كل خطط المنصات التعليمية بدون عمولة على المبيعات وبدون رسوم تأسيس، وتتم تسوية أرباحك تلقائيًا."}}, {"@type": "Question", "name": "هل تناسب المنصة متطلبات ترخيص المركز الوطني للتعليم الإلكتروني؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. باقات المركز الوطني صُمّمت لمتطلبات الترخيص، ونتولى معك مسؤولية تأهيل منصتك للحصول على الرخصة. اعرف التفاصيل."}}]}</script>
@@ -49,8 +49,8 @@
       </a>
 
       <nav class="nav-links" aria-label="الرئيسية">
-        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-product" aria-current="true">المنتج <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-uses">حالات الاستخدام <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-uses" aria-current="true">لمن زامن؟ <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-product" aria-current="true">المنتجات <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <a class="nav-link" href="pricing.html">الأسعار</a>
         <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-resources">الموارد <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </nav>
@@ -69,44 +69,56 @@
     </div>
 
     <!-- Solutions panel (desktop) -->
+    <div class="mega" id="menu-uses" hidden>
+      <div class="wrap mega-grid">
+        <div class="mega-col">
+          <p class="mega-title">الأفراد</p>
+          <a href="use-trainers.html"><b>المدرّبون</b><small>بِع دورتك من موقع باسمك</small></a>
+          <a href="use-creators.html"><b>صنّاع المحتوى</b><small>متجر ومجتمع لمتابعيك</small></a>
+          <a href="use-consultants.html"><b>المستشارون والكوتشز</b><small>جلسات محجوزة ومدفوعة مسبقًا</small></a>
+        </div>
+        <div class="mega-col">
+          <p class="mega-title">الجهات</p>
+          <a href="use-training-centers.html"><b>مراكز ومعاهد التدريب</b><small>سجّل المتدربين وأصدر الشهادات</small></a>
+          <a href="use-companies.html"><b>الشركات</b><small>بِع تدريبك أو درّب موظفيك</small></a>
+          <a href="educational-platforms.html" aria-current="page"><b>المؤسسات التعليمية</b><small>منصة لمناهجك وطلابك</small></a>
+        </div>
+        <div class="mega-col">
+          <p class="mega-title">المزيد</p>
+          <a href="use-associations.html"><b>الجهات غير الربحية</b><small>منصة تدريب باسم جهتك</small></a>
+          <a href="use-cases.html"><b>كل حالات الاستخدام</b><small>اعثر على الأقرب لنشاطك</small></a>
+        </div>
+      </div>
+    </div>
     <div class="mega" id="menu-product" hidden>
       <div class="wrap mega-grid">
         <div class="mega-col">
-          <p class="mega-title">التعليم والتدريب</p>
-          <a href="educational-platforms.html" aria-current="page">المنصات التعليمية</a>
-          <a href="e-learning-management.html">الدبلومات والبرامج الطويلة</a>
-          <a href="online-training.html">الدورات القصيرة</a>
+          <p class="mega-title">المنتجات</p>
+          <a href="educational-platforms.html" aria-current="page">المواقع الإلكترونية</a>
+          <a href="nelc.html">باقات المركز الوطني</a>
           <a href="virtual-classroom.html">الفصول الافتراضية</a>
-          <a href="private-lessons.html">الدروس الخصوصية</a>
-          <a href="nelc.html">ترخيص المركز الوطني</a>
         </div>
         <div class="mega-col">
-          <p class="mega-title">البيع والخدمات</p>
+          <p class="mega-title">ماذا تقدّم؟</p>
+          <a href="online-training.html">الدورات القصيرة</a>
+          <a href="e-learning-management.html">الدبلومات والبرامج الطويلة</a>
+          <a href="private-lessons.html">الدروس الخصوصية</a>
           <a href="reservations-and-appointments.html">الحجوزات والاستشارات</a>
           <a href="digital-products.html">المنتجات الرقمية</a>
           <a href="communities.html">المجتمعات</a>
-          <a href="zamn-pay.html">زامن باي</a>
         </div>
         <div class="mega-col">
-          <p class="mega-title">الأدوات</p>
+          <p class="mega-title">أدوات منصتك</p>
           <a href="ai.html">زامن AI</a>
           <a href="page-builder.html">مصمّم المواقع</a>
+          <a href="zamn-pay.html">زامن باي</a>
           <a href="blogs-and-articles.html">المدونة والمقالات</a>
           <a href="connecting-with-marketing-platforms.html">أدوات التسويق</a>
+          <a href="learning-analytics.html">تحليلات التعلّم</a>
           <a href="cloud-storage.html">التخزين السحابي</a>
           <a href="integrations.html">التكاملات</a>
           <a href="features.html">كل الميزات</a>
         </div>
-      </div>
-    </div>
-    <div class="mega" id="menu-uses" hidden>
-      <div class="wrap mega-grid is-cards">
-          <a href="use-training-centers.html"><b>مراكز ومعاهد التدريب</b><small>سجّل المتدربين وأصدر الشهادات</small></a>
-          <a href="use-trainers.html"><b>المدرّبون وصنّاع المحتوى</b><small>بِع دوراتك من موقع باسمك</small></a>
-          <a href="use-consultants.html"><b>المستشارون والكوتشز</b><small>جلسات محجوزة ومدفوعة مسبقًا</small></a>
-          <a href="use-companies.html"><b>الشركات</b><small>درّب موظفيك وتابع إنجازهم</small></a>
-          <a href="use-associations.html"><b>الجهات غير الربحية</b><small>منصة تدريب باسم جهتك</small></a>
-          <a href="use-cases.html"><b>كل حالات الاستخدام</b><small>اعثر على الأقرب لنشاطك</small></a>
       </div>
     </div>
     <div class="mega" id="menu-resources" hidden>
@@ -139,36 +151,42 @@
     <div class="mobile-menu" id="mobile-menu" hidden>
       <div class="wrap">
         <details name="mobile-menu" open>
-          <summary>المنتج <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <p class="mega-title">التعليم والتدريب</p>
-          <a href="educational-platforms.html" aria-current="page">المنصات التعليمية</a>
-          <a href="e-learning-management.html">الدبلومات والبرامج الطويلة</a>
-          <a href="online-training.html">الدورات القصيرة</a>
+          <summary>لمن زامن؟ <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p class="mega-title">الأفراد</p>
+          <a href="use-trainers.html"><b>المدرّبون</b><small>بِع دورتك من موقع باسمك</small></a>
+          <a href="use-creators.html"><b>صنّاع المحتوى</b><small>متجر ومجتمع لمتابعيك</small></a>
+          <a href="use-consultants.html"><b>المستشارون والكوتشز</b><small>جلسات محجوزة ومدفوعة مسبقًا</small></a>
+          <p class="mega-title">الجهات</p>
+          <a href="use-training-centers.html"><b>مراكز ومعاهد التدريب</b><small>سجّل المتدربين وأصدر الشهادات</small></a>
+          <a href="use-companies.html"><b>الشركات</b><small>بِع تدريبك أو درّب موظفيك</small></a>
+          <a href="educational-platforms.html" aria-current="page"><b>المؤسسات التعليمية</b><small>منصة لمناهجك وطلابك</small></a>
+          <p class="mega-title">المزيد</p>
+          <a href="use-associations.html"><b>الجهات غير الربحية</b><small>منصة تدريب باسم جهتك</small></a>
+          <a href="use-cases.html"><b>كل حالات الاستخدام</b><small>اعثر على الأقرب لنشاطك</small></a>
+        </details>
+        <details name="mobile-menu" open>
+          <summary>المنتجات <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p class="mega-title">المنتجات</p>
+          <a href="educational-platforms.html" aria-current="page">المواقع الإلكترونية</a>
+          <a href="nelc.html">باقات المركز الوطني</a>
           <a href="virtual-classroom.html">الفصول الافتراضية</a>
+          <p class="mega-title">ماذا تقدّم؟</p>
+          <a href="online-training.html">الدورات القصيرة</a>
+          <a href="e-learning-management.html">الدبلومات والبرامج الطويلة</a>
           <a href="private-lessons.html">الدروس الخصوصية</a>
-          <a href="nelc.html">ترخيص المركز الوطني</a>
-          <p class="mega-title">البيع والخدمات</p>
           <a href="reservations-and-appointments.html">الحجوزات والاستشارات</a>
           <a href="digital-products.html">المنتجات الرقمية</a>
           <a href="communities.html">المجتمعات</a>
-          <a href="zamn-pay.html">زامن باي</a>
-          <p class="mega-title">الأدوات</p>
+          <p class="mega-title">أدوات منصتك</p>
           <a href="ai.html">زامن AI</a>
           <a href="page-builder.html">مصمّم المواقع</a>
+          <a href="zamn-pay.html">زامن باي</a>
           <a href="blogs-and-articles.html">المدونة والمقالات</a>
           <a href="connecting-with-marketing-platforms.html">أدوات التسويق</a>
+          <a href="learning-analytics.html">تحليلات التعلّم</a>
           <a href="cloud-storage.html">التخزين السحابي</a>
           <a href="integrations.html">التكاملات</a>
           <a href="features.html">كل الميزات</a>
-        </details>
-        <details name="mobile-menu">
-          <summary>حالات الاستخدام <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <a href="use-training-centers.html"><b>مراكز ومعاهد التدريب</b><small>سجّل المتدربين وأصدر الشهادات</small></a>
-          <a href="use-trainers.html"><b>المدرّبون وصنّاع المحتوى</b><small>بِع دوراتك من موقع باسمك</small></a>
-          <a href="use-consultants.html"><b>المستشارون والكوتشز</b><small>جلسات محجوزة ومدفوعة مسبقًا</small></a>
-          <a href="use-companies.html"><b>الشركات</b><small>درّب موظفيك وتابع إنجازهم</small></a>
-          <a href="use-associations.html"><b>الجهات غير الربحية</b><small>منصة تدريب باسم جهتك</small></a>
-          <a href="use-cases.html"><b>كل حالات الاستخدام</b><small>اعثر على الأقرب لنشاطك</small></a>
         </details>
         <a class="m-top" href="pricing.html">الأسعار</a>
         <details name="mobile-menu">
@@ -229,7 +247,7 @@
       <div class="wrap journey-head">
         <p class="kicker">رحلة المتعلم</p>
         <h2 id="journey-title" class="headline">من أول زيارة، إلى الشهادة.</h2>
-        <p class="lede">تابع سارة وهي تنضم إلى أكاديميتك، وشاهد ما يحدث لديك في كل خطوة.</p>
+        <p class="lede">تابع ريم وهي تنضم إلى أكاديميتك، وشاهد ما يحدث لديك في كل خطوة.</p>
       </div>
       <div class="journey-track">
         <div class="journey-stage">
@@ -240,98 +258,75 @@
                 <div class="stop-copy">
                   <span class="stop-n" aria-hidden="true">1</span>
                   <h3 class="statement">تكتشف الدورة وتدفع.</h3>
-                  <p class="who"><span class="who-tag">الطالب<span class="sr-only">: </span></span>تجد سارة الدورة في صفحتها، وتطبّق كوبون الخصم، وتدفع بمدى أو تقسّط مع تمارا وتابي.</p>
+                  <p class="who"><span class="who-tag">الطالب<span class="sr-only">: </span></span>تجد ريم الدورة في صفحتها، وتضيف كوبون الخصم، وتدفع بمدى أو Apple Pay أو بالتقسيط.</p>
                   <p class="who"><span class="who-tag is-you">أنت<span class="sr-only">: </span></span>تصمّم صفحات الهبوط، وتضع السعر قبل الخصم وبعده، وتنشئ الكوبونات.</p>
                 </div>
                 <figure class="stop-screen">
                   <div class="browser">
-                <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="10" height="12" viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M3 5V3.6a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>example.sa/courses/marketing</span></span></div>
-                <div class="jscreen" role="img" aria-label="صفحة دورة فيها السعر قبل الخصم وبعده وكوبون خصم مطبّق وزر الدفع وخيار التقسيط"><div class="js-ui ui-buy">
-                  <div class="buy-course"><span class="course-img big" style="--h:206"><i class="play" aria-hidden="true"></i></span><b>أساسيات التسويق الرقمي</b><small>12 درسًا · 6 ساعات · شهادة إتمام</small><ul><li>استراتيجية المحتوى</li><li>الإعلانات الممولة</li><li>قياس النتائج</li></ul></div>
-                  <div class="buy-box"><p class="buy-price"><s>299 ر.س</s><b>239 ر.س</b></p><p class="coupon"><span dir="ltr">SAVE20</span><em>خصم 20% مطبّق</em></p><span class="buy-btn">ادفع الآن</span><small>أو قسّطها على 4 دفعات مع تمارا وتابي</small><span class="lgs is-mini" aria-hidden="true"><span><img src="assets/logos/color/tamara.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span><span><img src="assets/logos/color/tabby.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span></span></div>
-                </div></div>
-              </div>
+                <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="10" height="12" viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M3 5V3.6a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>example.sa/checkout</span></span></div>
+                <div class="jscreen"><picture><source media="(max-width: 560px)" srcset="assets/img/v4-journey-pay-phone.webp" width="480" height="712"><img src="assets/img/v2-checkout-1279.webp" width="1279" height="831" loading="lazy" decoding="async" alt="صفحة إتمام الطلب: دورة أساسيات التسويق الرقمي بسعر 299 ريالًا، والدفع بمدى أو البطاقة أو Apple Pay أو التحويل البنكي"></picture></div>
+                  </div>
+                  <figcaption>لقطة من زامن ببيانات توضيحية.</figcaption>
                 </figure>
               </li>
               <li class="stop" data-i="1">
                 <div class="stop-copy">
                   <span class="stop-n" aria-hidden="true">2</span>
-                  <h3 class="statement">تسجّل وتُقبل فورًا.</h3>
-                  <p class="who"><span class="who-tag">الطالب<span class="sr-only">: </span></span>تملأ سارة نموذجًا قصيرًا، وتُقبل تلقائيًا بمجرد الدفع.</p>
-                  <p class="who"><span class="who-tag is-you">أنت<span class="sr-only">: </span></span>تخصّص نموذج التسجيل، وتختار القبول الآلي أو اليدوي لكل دورة.</p>
+                  <h3 class="statement">تدخل الدورة فور الدفع.</h3>
+                  <p class="who"><span class="who-tag">الطالب<span class="sr-only">: </span></span>تملأ ريم نموذجًا قصيرًا، ثم تُفتح لها الدورة بعد الدفع.</p>
+                  <p class="who"><span class="who-tag is-you">أنت<span class="sr-only">: </span></span>تجدها في قائمة طلابك، وتضمّها إلى مجموعة. ويمكنك جعل القبول يدويًا.</p>
                 </div>
                 <figure class="stop-screen">
                   <div class="browser">
-                <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="10" height="12" viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M3 5V3.6a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>example.sa/admin/enrollments</span></span></div>
-                <div class="jscreen" role="img" aria-label="قائمة طلبات التسجيل في لوحة التحكم، بعضها مقبول تلقائيًا بعد الدفع وبعضها بانتظار القبول اليدوي"><div class="js-ui ui-enroll">
-                  <div class="ui-top"><p class="ui-h">طلبات التسجيل</p><span class="chip">نموذج التسجيل: 4 حقول</span></div>
-                  <ul class="enroll">
-                    <li><span class="av" style="--h:330">س</span><b>سارة العتيبي</b><small>أساسيات التسويق الرقمي</small><em class="st ok">دُفع وقُبل تلقائيًا</em></li>
-                    <li><span class="av" style="--h:200">م</span><b>محمد الشهري</b><small>دبلوم إدارة المشاريع</small><span class="acts"><i class="yes">قبول</i><i>رفض</i></span></li>
-                    <li><span class="av" style="--h:30">ن</span><b>نورة القحطاني</b><small>تحليل البيانات بإكسل</small><em class="st ok">دُفع وقُبل تلقائيًا</em></li>
-                    <li><span class="av" style="--h:140">ع</span><b>عبدالله الحربي</b><small>دبلوم إدارة المشاريع</small><span class="acts"><i class="yes">قبول</i><i>رفض</i></span></li>
-                  </ul>
-                </div></div>
-              </div>
+                <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="10" height="12" viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M3 5V3.6a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>example.sa/students</span></span></div>
+                <div class="jscreen"><picture><source media="(max-width: 560px)" srcset="assets/img/v4-journey-students-phone.webp" width="520" height="400"><img src="assets/img/v4-journey-students.webp" width="1000" height="650" loading="lazy" decoding="async" alt="قائمة طلاب الدورة: ريم عبدالله وخالد إبراهيم ونورة سالم، ومع كل اسم مجموعته"></picture></div>
+                  </div>
+                  <figcaption>لقطة من زامن ببيانات توضيحية.</figcaption>
                 </figure>
               </li>
               <li class="stop" data-i="2">
                 <div class="stop-copy">
                   <span class="stop-n" aria-hidden="true">3</span>
                   <h3 class="statement">تتعلّم بطريقتها.</h3>
-                  <p class="who"><span class="who-tag">الطالب<span class="sr-only">: </span></span>دروس فيديو وصوت ونصوص واختبارات، مرتبة في وحدات، وتقدّمها محفوظ دائمًا.</p>
+                  <p class="who"><span class="who-tag">الطالب<span class="sr-only">: </span></span>دروس فيديو وصوت ونصوص واختبارات، مرتبة في وحدات. وتعرف دائمًا ما أكملته.</p>
                   <p class="who"><span class="who-tag is-you">أنت<span class="sr-only">: </span></span>تنظّم الدروس في وحدات ومسارات، وتضيف الاختبارات بين الدروس.</p>
                 </div>
                 <figure class="stop-screen">
                   <div class="browser">
-                <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="10" height="12" viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M3 5V3.6a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>example.sa/learn/marketing</span></span></div>
-                <div class="jscreen" role="img" aria-label="مشغّل درس فيديو بجانب قائمة وحدات الدورة وشريط تقدم الطالبة"><div class="js-ui ui-lesson">
-                  <aside class="units"><p class="ui-h">المحتوى</p><ol>
-                    <li class="done">مقدمة الدورة</li><li class="done">جمهورك المستهدف</li><li class="now">استراتيجية المحتوى</li><li>اختبار الوحدة الأولى</li><li>الإعلانات الممولة</li></ol>
-                    <div class="prog"><span>تقدّمك</span><b>42%</b><i style="--p:.42"></i></div></aside>
-                  <div class="player"><div class="video"><i class="play" aria-hidden="true"></i><span class="vbar"><i></i></span></div><b>الدرس 3: استراتيجية المحتوى</b><small>فيديو 14 دقيقة · ملف ملاحظات PDF</small></div>
-                </div></div>
-              </div>
+                <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="10" height="12" viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M3 5V3.6a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>example.sa/courses/marketing</span></span></div>
+                <div class="jscreen"><picture><source media="(max-width: 560px)" srcset="assets/img/v4-journey-lesson-phone.webp" width="460" height="310"><img src="assets/img/v4-journey-lesson.webp" width="1279" height="831" loading="lazy" decoding="async" alt="صفحة الدورة عند الطالب: الوحدة الأولى وفيها ثلاثة دروس، اكتمل منها درسان"></picture></div>
+                  </div>
+                  <figcaption>لقطة من زامن ببيانات توضيحية.</figcaption>
                 </figure>
               </li>
               <li class="stop" data-i="3">
                 <div class="stop-copy">
                   <span class="stop-n" aria-hidden="true">4</span>
                   <h3 class="statement">تحضر فصلًا مباشرًا.</h3>
-                  <p class="who"><span class="who-tag">الطالب<span class="sr-only">: </span></span>تدخل سارة الفصل من المنصة نفسها، وتتابع السبورة، وتسأل في الدردشة.</p>
-                  <p class="who"><span class="who-tag is-you">أنت<span class="sr-only">: </span></span>تدير الجلسة دون خدمات خارجية، وتتابع الحضور والتفاعل في تقارير.</p>
+                  <p class="who"><span class="who-tag">الطالب<span class="sr-only">: </span></span>تدخل ريم الفصل من المنصة نفسها، وتتابع السبورة، وتسأل في الدردشة.</p>
+                  <p class="who"><span class="who-tag is-you">أنت<span class="sr-only">: </span></span>تعرف من حضر، ومتى دخل، وكم بقي، من تقرير اللقاء.</p>
                 </div>
                 <figure class="stop-screen">
                   <div class="browser">
-                <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="10" height="12" viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M3 5V3.6a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>example.sa/live/workshop</span></span></div>
-                <div class="jscreen" role="img" aria-label="فصل مباشر فيه سبورة تفاعلية ومربعات المشاركين وشريط التحكم ورسالة في الدردشة"><div class="js-ui ui-live">
-                  <div class="live-top"><span class="live-dot">مباشر</span><span>ورشة كتابة المحتوى</span><span class="live-n">38 حاضرًا</span></div>
-                  <div class="live-main">
-                    <div class="board"><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M30 110 C 70 40, 110 40, 140 90 S 210 130, 260 50" fill="none" stroke="#0787ff" stroke-width="4" stroke-linecap="round"/><path d="M40 40h90M40 58h60" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round"/><circle cx="240" cy="110" r="18" fill="none" stroke="#e5484d" stroke-width="4"/></svg></div>
-                    <div class="tiles"><i style="--h:330">س</i><i style="--h:200">م</i><i style="--h:30">ن</i><i style="--h:140">+35</i></div>
+                <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="10" height="12" viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M3 5V3.6a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>example.sa/live/report</span></span></div>
+                <div class="jscreen"><picture><source media="(max-width: 560px)" srcset="assets/img/v4-journey-live-phone.webp" width="530" height="540"><img src="assets/img/v4-journey-live.webp" width="1000" height="650" loading="lazy" decoding="async" alt="تقرير لقاء مباشر: مدته 58 دقيقة، وحضره خمسة طلاب، ومدة حضور كل واحد"></picture></div>
                   </div>
-                  <div class="live-bar"><i></i><i></i><i></i><i class="end"></i><span class="chat">نورة: هل نقدر نحمّل الشرائح؟</span></div>
-                </div></div>
-              </div>
+                  <figcaption>لقطة من زامن ببيانات توضيحية.</figcaption>
                 </figure>
               </li>
               <li class="stop" data-i="4">
                 <div class="stop-copy">
                   <span class="stop-n" aria-hidden="true">5</span>
                   <h3 class="statement">تتخرّج بشهادة موثّقة.</h3>
-                  <p class="who"><span class="who-tag">الطالب<span class="sr-only">: </span></span>تصل سارة شهادتها تلقائيًا، باسمها ورمز QR ورابط تحقق فريد.</p>
+                  <p class="who"><span class="who-tag">الطالب<span class="sr-only">: </span></span>تصل ريم شهادتها تلقائيًا، باسمها ورمز QR ورابط تحقق فريد.</p>
                   <p class="who"><span class="who-tag is-you">أنت<span class="sr-only">: </span></span>تتابع تقدّم كل دفعة، وتصمّم شهادتك مرة واحدة فتصدر وحدها.</p>
                 </div>
                 <figure class="stop-screen">
                   <div class="browser">
                 <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="10" height="12" viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M3 5V3.6a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>example.sa/verify/8F2K</span></span></div>
-                <div class="jscreen" role="img" aria-label="شهادة إتمام باسم الطالبة مع رمز QR ورابط تحقق، وبجانبها نسب تقدم طلاب الدفعة"><div class="js-ui ui-cert">
-                  <div class="cert-doc"><p class="c-k">شهادة إتمام</p><p class="c-name">سارة العتيبي</p><p class="c-c">أتمّت بنجاح دورة «أساسيات التسويق الرقمي»</p>
-                    <div class="c-foot"><span class="qr" aria-hidden="true"></span><span><small>تحقّق من الشهادة</small><b dir="ltr">example.sa/verify/8F2K</b></span></div></div>
-                  <div class="cohort"><p class="ui-h">تقدّم الدفعة</p><ul>
-                    <li><span>سارة العتيبي</span><i style="--p:1"></i><b>100%</b></li><li><span>نورة القحطاني</span><i style="--p:.78"></i><b>78%</b></li><li><span>محمد الشهري</span><i style="--p:.55"></i><b>55%</b></li></ul></div>
-                </div></div>
-              </div>
+                <div class="jscreen"><picture><source media="(max-width: 560px)" srcset="assets/img/v4-journey-cert-phone.webp" width="978" height="678"><img src="assets/img/v4-journey-cert.webp" width="1279" height="831" loading="lazy" decoding="async" alt="شهادة إتمام باسم ريم عبدالله لدورة أساسيات التسويق الرقمي، وعليها رمز QR للتحقق"></picture></div>
+                  </div>
+                  <figcaption>لقطة من زامن ببيانات توضيحية.</figcaption>
                 </figure>
               </li>
             </ol>
@@ -340,6 +335,51 @@
       </div>
       <div class="wrap journey-after">
         <a class="btn btn-primary" href="https://web.zamn.app/signup">ابدأ تجربتك المجانية</a>
+      </div>
+    </section>
+
+    <section class="try-sec band" aria-labelledby="try-title">
+      <div class="wrap">
+        <div class="section-head split">
+          <h2 id="try-title" class="headline">جرّب سؤالًا.</h2>
+          <p class="lede">أجب كما يجيب طالبك، وشاهد ما يصله لحظة الإرسال. تكتب أنت التلميح والملاحظة مرة واحدة.</p>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="quiz-ask">
+            <p class="quiz-top">أساسيات التسويق الرقمي · الدرس 1</p>
+            <fieldset>
+              <legend>أي وصف أقرب إلى عميل محدّد؟</legend>
+              <label class="opt"><input type="radio" name="answer" value="0" data-hint="هذا وصف واسع. من منهم سيشتري منك هذا الشهر؟"><span>كل من يهتم بالتعلّم</span></label>
+              <label class="opt"><input type="radio" name="answer" value="1" data-ok data-hint="أحسنت. حدّدت المهنة والمدينة والحاجة."><span>معلّمة في جدة تبحث عن دورة مسائية</span></label>
+              <label class="opt"><input type="radio" name="answer" value="2" data-hint="العمر وحده لا يكفي. ما الذي يبحثون عنه؟"><span>الشباب من 18 إلى 40 عامًا</span></label>
+            </fieldset>
+            <div class="quiz-go"><button class="btn btn-primary" type="button">أرسل إجابتك</button><p class="quiz-msg" role="alert"></p></div>
+          </div>
+          <div class="quiz-out" aria-live="polite">
+            <p class="quiz-state" data-out="state">إجابة صحيحة</p>
+            <dl>
+              <div><dt>إجابتك</dt><dd data-out="mine">معلّمة في جدة تبحث عن دورة مسائية</dd></div>
+              <div class="is-hint"><dt>تلميح لهذه الإجابة</dt><dd data-out="hint">أحسنت. حدّدت المهنة والمدينة والحاجة.</dd></div>
+              <div><dt>الإجابة الصحيحة</dt><dd data-out="right">معلّمة في جدة تبحث عن دورة مسائية</dd></div>
+              <div><dt>ملاحظة المدرّب</dt><dd data-out="note">كلما كان الوصف أدق، سهل عليك اختيار الرسالة والقناة.</dd></div>
+            </dl>
+            <p class="quiz-next"><span>الدرس 2: اختر قناتك الأولى</span><b data-out="next">فُتح لك</b></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grade-sec" aria-labelledby="grade-title">
+      <div class="wrap grade">
+        <div class="grade-copy">
+          <h2 id="grade-title" class="headline">من التسليم إلى الدرجة.</h2>
+          <ol class="grade-steps">
+            <li><h3>يسلّم الطالب واجبه.</h3><p>نص أو رابط أو ملف أو تسجيل صوتي.</p></li>
+            <li><h3>تقيّمه بمعاييرك.</h3><p>درجة لكل معيار، ولكل درجة اسم مثل «ممتاز».</p></li>
+            <li><h3>تصله ملاحظتك.</h3><p>تقبل الواجب، أو تطلب منه أن يسلّمه من جديد.</p></li>
+          </ol>
+        </div>
+        <figure class="grade-shot"><img src="assets/img/v2-st-feedback-746.webp" srcset="assets/img/v2-st-feedback-480.webp 480w, assets/img/v2-st-feedback-746.webp 746w" sizes="(min-width: 734px) 380px, 80vw" width="746" height="1240" loading="lazy" decoding="async" alt="واجب مكتمل عند الطالب: إجابته، ودرجة 5 من 5 في معيار وضوح الفكرة، وملاحظة من المدرّب"><figcaption>لقطة من زامن ببيانات توضيحية.</figcaption></figure>
       </div>
     </section>
 
@@ -366,8 +406,8 @@
             </div>
           </article>
           <article class="bn">
-            <div class="bn-copy"><h3>تعلّم يتكيّف مع الطالب.</h3><p>أسئلة ومسارات تتغيّر حسب أدائه.</p></div>
-            <svg class="bn-art paths" viewBox="0 0 220 90" aria-hidden="true"><path d="M200 45H140" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M140 45C110 45 110 18 80 18H20M140 45C110 45 110 72 80 72H20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".35"/><path class="hl" d="M140 45C110 45 110 18 80 18H20" fill="none" stroke-width="3" stroke-linecap="round"/><circle cx="200" cy="45" r="7" fill="currentColor"/><circle class="hl-f" cx="20" cy="18" r="7"/><circle cx="20" cy="72" r="7" fill="currentColor" opacity=".35"/></svg>
+            <div class="bn-copy"><h3>كل درس في وقته.</h3><p>حدّد ما يكمله الطالب أولًا، ثم يُفتح له الدرس التالي.</p></div>
+            <svg class="bn-art paths" viewBox="0 0 220 90" aria-hidden="true"><path class="hl" d="M176 45H132" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M88 45H46" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/><circle class="hl-f" cx="196" cy="45" r="16"/><path d="m189 45.500 5 5L203.500 40" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="hl" cx="110" cy="45" r="18" fill="none" stroke-width="3"/><path class="hl-f" d="M116 37v16l-13-8z"/><circle cx="24" cy="45" r="16" fill="currentColor"/><path d="M20 44v-3.500a4 4 0 0 1 8 0V44" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="17.500" y="44" width="13" height="9" rx="2.500" fill="var(--ink)"/></svg>
           </article>
           <article class="bn">
             <div class="bn-copy"><h3>مجتمع حول محتواك.</h3><p>منتدى نقاشات وتعليقات داخل الدروس.</p></div>
@@ -410,8 +450,13 @@
         <div class="proof-cards">
           <a class="pcard" href="pricing.html#nelc">
             <img class="nelc-logo" src="assets/img/nelc.png" width="110" height="40" alt="المركز الوطني للتعليم الإلكتروني" loading="lazy">
-            <p><b>تحتاج ترخيص المركز الوطني؟</b> باقات مجهّزة لمتطلبات الترخيص، ونتولى معك مسؤولية التأهيل.</p>
+            <p><b>تحتاج إلى ترخيص المركز الوطني؟</b> باقات مجهّزة لمتطلبات الترخيص، ونتولى معك مسؤولية التأهيل.</p>
             <span class="btn btn-tonal btn-split">باقات المركز الوطني <svg class="cta-arrow" width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="pcard" href="virtual-classroom.html">
+            <span class="live-faces" aria-hidden="true"><img src="assets/img/avatar-f.svg" width="56" height="56" alt="" loading="lazy"><img src="assets/img/avatar-m.svg" width="56" height="56" alt="" loading="lazy"><i>+3</i></span>
+            <p><b>تحتاج إلى لقاءات مباشرة؟</b> قاعات بسبورة وتسجيل وتقارير حضور داخل منصتك. لها خطط مستقلة.</p>
+            <span class="btn btn-tonal btn-split">الفصول الافتراضية <svg class="cta-arrow" width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
           <a class="pcard" href="pricing.html">
             <p class="pc-price">تبدأ من <b>100</b> ر.س شهريًا</p>
@@ -499,6 +544,7 @@
           <a href="page-builder.html">مصمّم المواقع</a>
           <a href="blogs-and-articles.html">المدونة والمقالات</a>
           <a href="connecting-with-marketing-platforms.html">أدوات التسويق</a>
+          <a href="learning-analytics.html">تحليلات التعلّم</a>
           <a href="cloud-storage.html">التخزين السحابي</a>
           <a href="integrations.html">التكاملات</a>
           <a href="features.html">كل الميزات</a>
@@ -506,7 +552,8 @@
         <nav aria-label="حسب نشاطك">
           <p class="foot-title">حسب نشاطك</p>
           <a href="use-training-centers.html">مراكز ومعاهد التدريب</a>
-          <a href="use-trainers.html">المدرّبون وصنّاع المحتوى</a>
+          <a href="use-trainers.html">المدرّبون</a>
+          <a href="use-creators.html">صنّاع المحتوى</a>
           <a href="use-consultants.html">المستشارون والكوتشز</a>
           <a href="use-companies.html">الشركات</a>
           <a href="use-associations.html">الجهات غير الربحية</a>
@@ -554,6 +601,6 @@
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
   </a>
 
-  <script src="assets/js/solution.js?v=75ddc43f" defer></script>
+  <script src="assets/js/solution.js?v=e8064185" defer></script>
 </body>
 </html>

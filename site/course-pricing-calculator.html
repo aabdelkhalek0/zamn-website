@@ -33,9 +33,9 @@
       try { var t = localStorage.getItem('zamn-theme'); if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t); } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=034c5a3e">
-  <link rel="stylesheet" href="assets/css/solution.css?v=72e4b58f">
-  <link rel="stylesheet" href="assets/css/pages.css?v=5a6829c1">
+  <link rel="stylesheet" href="assets/css/style.css?v=d6cf0e07">
+  <link rel="stylesheet" href="assets/css/solution.css?v=f8eaa760">
+  <link rel="stylesheet" href="assets/css/pages.css?v=ca5e95a9">
   <link rel="stylesheet" href="assets/css/paper.css?v=80d44290">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "حاسبة التسعير", "description": "احسب سعر دورتك التدريبية من التكاليف وعدد المتدربين والربح الذي تريده، واعرف كم متدربًا يغطي التكلفة. حاسبة مجانية بالريال ودون تسجيل.", "url": "https://zamn.app/course-pricing-calculator"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "زامن", "item": "https://zamn.app/"}, {"@type": "ListItem", "position": 2, "name": "أدوات مجانية", "item": "https://zamn.app/free-tools"}, {"@type": "ListItem", "position": 3, "name": "حاسبة التسعير", "item": "https://zamn.app/course-pricing-calculator"}]}</script>
@@ -52,8 +52,8 @@
       </a>
 
       <nav class="nav-links" aria-label="الرئيسية">
-        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-product">المنتج <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-uses">حالات الاستخدام <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-uses">لمن زامن؟ <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-product">المنتجات <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <a class="nav-link" href="pricing.html">الأسعار</a>
         <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu-resources" aria-current="true">الموارد <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </nav>
@@ -72,44 +72,56 @@
     </div>
 
     <!-- Solutions panel (desktop) -->
+    <div class="mega" id="menu-uses" hidden>
+      <div class="wrap mega-grid">
+        <div class="mega-col">
+          <p class="mega-title">الأفراد</p>
+          <a href="use-trainers.html"><b>المدرّبون</b><small>بِع دورتك من موقع باسمك</small></a>
+          <a href="use-creators.html"><b>صنّاع المحتوى</b><small>متجر ومجتمع لمتابعيك</small></a>
+          <a href="use-consultants.html"><b>المستشارون والكوتشز</b><small>جلسات محجوزة ومدفوعة مسبقًا</small></a>
+        </div>
+        <div class="mega-col">
+          <p class="mega-title">الجهات</p>
+          <a href="use-training-centers.html"><b>مراكز ومعاهد التدريب</b><small>سجّل المتدربين وأصدر الشهادات</small></a>
+          <a href="use-companies.html"><b>الشركات</b><small>بِع تدريبك أو درّب موظفيك</small></a>
+          <a href="educational-platforms.html"><b>المؤسسات التعليمية</b><small>منصة لمناهجك وطلابك</small></a>
+        </div>
+        <div class="mega-col">
+          <p class="mega-title">المزيد</p>
+          <a href="use-associations.html"><b>الجهات غير الربحية</b><small>منصة تدريب باسم جهتك</small></a>
+          <a href="use-cases.html"><b>كل حالات الاستخدام</b><small>اعثر على الأقرب لنشاطك</small></a>
+        </div>
+      </div>
+    </div>
     <div class="mega" id="menu-product" hidden>
       <div class="wrap mega-grid">
         <div class="mega-col">
-          <p class="mega-title">التعليم والتدريب</p>
-          <a href="educational-platforms.html">المنصات التعليمية</a>
-          <a href="e-learning-management.html">الدبلومات والبرامج الطويلة</a>
-          <a href="online-training.html">الدورات القصيرة</a>
+          <p class="mega-title">المنتجات</p>
+          <a href="educational-platforms.html">المواقع الإلكترونية</a>
+          <a href="nelc.html">باقات المركز الوطني</a>
           <a href="virtual-classroom.html">الفصول الافتراضية</a>
-          <a href="private-lessons.html">الدروس الخصوصية</a>
-          <a href="nelc.html">ترخيص المركز الوطني</a>
         </div>
         <div class="mega-col">
-          <p class="mega-title">البيع والخدمات</p>
+          <p class="mega-title">ماذا تقدّم؟</p>
+          <a href="online-training.html">الدورات القصيرة</a>
+          <a href="e-learning-management.html">الدبلومات والبرامج الطويلة</a>
+          <a href="private-lessons.html">الدروس الخصوصية</a>
           <a href="reservations-and-appointments.html">الحجوزات والاستشارات</a>
           <a href="digital-products.html">المنتجات الرقمية</a>
           <a href="communities.html">المجتمعات</a>
-          <a href="zamn-pay.html">زامن باي</a>
         </div>
         <div class="mega-col">
-          <p class="mega-title">الأدوات</p>
+          <p class="mega-title">أدوات منصتك</p>
           <a href="ai.html">زامن AI</a>
           <a href="page-builder.html">مصمّم المواقع</a>
+          <a href="zamn-pay.html">زامن باي</a>
           <a href="blogs-and-articles.html">المدونة والمقالات</a>
           <a href="connecting-with-marketing-platforms.html">أدوات التسويق</a>
+          <a href="learning-analytics.html">تحليلات التعلّم</a>
           <a href="cloud-storage.html">التخزين السحابي</a>
           <a href="integrations.html">التكاملات</a>
           <a href="features.html">كل الميزات</a>
         </div>
-      </div>
-    </div>
-    <div class="mega" id="menu-uses" hidden>
-      <div class="wrap mega-grid is-cards">
-          <a href="use-training-centers.html"><b>مراكز ومعاهد التدريب</b><small>سجّل المتدربين وأصدر الشهادات</small></a>
-          <a href="use-trainers.html"><b>المدرّبون وصنّاع المحتوى</b><small>بِع دوراتك من موقع باسمك</small></a>
-          <a href="use-consultants.html"><b>المستشارون والكوتشز</b><small>جلسات محجوزة ومدفوعة مسبقًا</small></a>
-          <a href="use-companies.html"><b>الشركات</b><small>درّب موظفيك وتابع إنجازهم</small></a>
-          <a href="use-associations.html"><b>الجهات غير الربحية</b><small>منصة تدريب باسم جهتك</small></a>
-          <a href="use-cases.html"><b>كل حالات الاستخدام</b><small>اعثر على الأقرب لنشاطك</small></a>
       </div>
     </div>
     <div class="mega" id="menu-resources" hidden>
@@ -142,36 +154,42 @@
     <div class="mobile-menu" id="mobile-menu" hidden>
       <div class="wrap">
         <details name="mobile-menu">
-          <summary>المنتج <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <p class="mega-title">التعليم والتدريب</p>
-          <a href="educational-platforms.html">المنصات التعليمية</a>
-          <a href="e-learning-management.html">الدبلومات والبرامج الطويلة</a>
-          <a href="online-training.html">الدورات القصيرة</a>
+          <summary>لمن زامن؟ <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p class="mega-title">الأفراد</p>
+          <a href="use-trainers.html"><b>المدرّبون</b><small>بِع دورتك من موقع باسمك</small></a>
+          <a href="use-creators.html"><b>صنّاع المحتوى</b><small>متجر ومجتمع لمتابعيك</small></a>
+          <a href="use-consultants.html"><b>المستشارون والكوتشز</b><small>جلسات محجوزة ومدفوعة مسبقًا</small></a>
+          <p class="mega-title">الجهات</p>
+          <a href="use-training-centers.html"><b>مراكز ومعاهد التدريب</b><small>سجّل المتدربين وأصدر الشهادات</small></a>
+          <a href="use-companies.html"><b>الشركات</b><small>بِع تدريبك أو درّب موظفيك</small></a>
+          <a href="educational-platforms.html"><b>المؤسسات التعليمية</b><small>منصة لمناهجك وطلابك</small></a>
+          <p class="mega-title">المزيد</p>
+          <a href="use-associations.html"><b>الجهات غير الربحية</b><small>منصة تدريب باسم جهتك</small></a>
+          <a href="use-cases.html"><b>كل حالات الاستخدام</b><small>اعثر على الأقرب لنشاطك</small></a>
+        </details>
+        <details name="mobile-menu">
+          <summary>المنتجات <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p class="mega-title">المنتجات</p>
+          <a href="educational-platforms.html">المواقع الإلكترونية</a>
+          <a href="nelc.html">باقات المركز الوطني</a>
           <a href="virtual-classroom.html">الفصول الافتراضية</a>
+          <p class="mega-title">ماذا تقدّم؟</p>
+          <a href="online-training.html">الدورات القصيرة</a>
+          <a href="e-learning-management.html">الدبلومات والبرامج الطويلة</a>
           <a href="private-lessons.html">الدروس الخصوصية</a>
-          <a href="nelc.html">ترخيص المركز الوطني</a>
-          <p class="mega-title">البيع والخدمات</p>
           <a href="reservations-and-appointments.html">الحجوزات والاستشارات</a>
           <a href="digital-products.html">المنتجات الرقمية</a>
           <a href="communities.html">المجتمعات</a>
-          <a href="zamn-pay.html">زامن باي</a>
-          <p class="mega-title">الأدوات</p>
+          <p class="mega-title">أدوات منصتك</p>
           <a href="ai.html">زامن AI</a>
           <a href="page-builder.html">مصمّم المواقع</a>
+          <a href="zamn-pay.html">زامن باي</a>
           <a href="blogs-and-articles.html">المدونة والمقالات</a>
           <a href="connecting-with-marketing-platforms.html">أدوات التسويق</a>
+          <a href="learning-analytics.html">تحليلات التعلّم</a>
           <a href="cloud-storage.html">التخزين السحابي</a>
           <a href="integrations.html">التكاملات</a>
           <a href="features.html">كل الميزات</a>
-        </details>
-        <details name="mobile-menu">
-          <summary>حالات الاستخدام <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <a href="use-training-centers.html"><b>مراكز ومعاهد التدريب</b><small>سجّل المتدربين وأصدر الشهادات</small></a>
-          <a href="use-trainers.html"><b>المدرّبون وصنّاع المحتوى</b><small>بِع دوراتك من موقع باسمك</small></a>
-          <a href="use-consultants.html"><b>المستشارون والكوتشز</b><small>جلسات محجوزة ومدفوعة مسبقًا</small></a>
-          <a href="use-companies.html"><b>الشركات</b><small>درّب موظفيك وتابع إنجازهم</small></a>
-          <a href="use-associations.html"><b>الجهات غير الربحية</b><small>منصة تدريب باسم جهتك</small></a>
-          <a href="use-cases.html"><b>كل حالات الاستخدام</b><small>اعثر على الأقرب لنشاطك</small></a>
         </details>
         <a class="m-top" href="pricing.html">الأسعار</a>
         <details name="mobile-menu" open>
@@ -201,7 +219,7 @@
 <nav class="wrap crumbs" aria-label="مسار الصفحة"><a href="free-tools.html">أدوات مجانية</a> / <span aria-current="page">حاسبة التسعير</span></nav>
 <section class="ph is-tool"><div class="wrap"><div class="ph-copy"><h1 class="display"><span class="h1-name">حاسبة التسعير المجانية للدورات<span class="sr-only">:</span></span> كم سعر دورتك؟ ابدأ من التكلفة.</h1><p class="lede">اكتب تكاليفك وعدد المتدربين، وشاهد السعر والمقعد الذي يبدأ عنده الربح.</p></div><div class="ph-art"><div class="ed pr" data-price><div class="ed-form"><section class="ed-box"><h2>طريقة التدريب</h2><div class="opts" data-pick="mode" role="group" aria-label="طريقة التدريب"><button type="button" value="room" aria-pressed="true">حضوري</button><button type="button" value="live" aria-pressed="false">عن بُعد مباشر</button><button type="button" value="video" aria-pressed="false">مسجّل</button></div></section><section class="ed-box"><h2>تكاليف ثابتة</h2><p class="hint">تدفعها مهما كان عدد المتدربين.</p><div><label class="fld"><span><span>أجر المدرّب</span><small>ريال</small></span><input type="number" data-n="trainer" value="6000" min="0" step="any" inputmode="decimal" autocomplete="off"></label><p class="hint">إن كنت أنت المدرّب، فاكتب أجر وقتك أيضًا.</p></div><div data-for="room"><label class="fld"><span><span>القاعة</span><small>ريال</small></span><input type="number" data-n="hall" value="3000" min="0" step="any" inputmode="decimal" autocomplete="off"></label></div><div data-for="video"><label class="fld"><span><span>التصوير والمونتاج</span><small>ريال</small></span><input type="number" data-n="film" value="4000" min="0" step="any" inputmode="decimal" autocomplete="off"></label></div><div class="ed-two"><div><label class="fld"><span><span>التسويق</span><small>ريال</small></span><input type="number" data-n="ads" value="1500" min="0" step="any" inputmode="decimal" autocomplete="off"></label></div><div><label class="fld"><span><span>تكاليف أخرى</span><small>ريال</small></span><input type="number" data-n="other" value="0" min="0" step="any" inputmode="decimal" autocomplete="off"></label></div></div></section><section class="ed-box"><h2>تكلفة كل متدرب</h2><div><label class="fld"><span><span data-video="المواد والدعم">المواد والضيافة</span><small>ريال</small></span><input type="number" data-n="each" value="100" min="0" step="any" inputmode="decimal" autocomplete="off"></label></div><div><label class="fld"><span><span>رسوم الدفع الإلكتروني</span><small>%</small></span><input type="number" data-n="fee" value="2.5" min="0" step="any" inputmode="decimal" autocomplete="off"></label><p class="hint">الرقم مثال. اكتب النسبة من عقدك مع مزود الدفع.</p></div></section><section class="ed-box"><h2>هدفك</h2><div><label class="fld"><span><span data-video="عدد المبيعات المتوقع خلال سنة">عدد المتدربين المتوقع</span><small></small></span><input type="number" data-n="count" value="20" min="0" step="any" inputmode="decimal" autocomplete="off"></label></div><div><label class="fld"><span><span>الربح الذي تريده</span><small>ريال</small></span><input type="number" data-n="profit" value="6000" min="0" step="any" inputmode="decimal" autocomplete="off"></label></div><div><label class="ck"><input type="checkbox" data-n="vat"><span>أضف ضريبة القيمة المضافة 15%</span></label><p class="hint">فعّله إذا كانت جهتك مسجّلة في الضريبة.</p></div><button type="button" class="txt-btn" data-clear>امسح الأرقام</button></section></div><div class="ed-view"><div class="pv-box pr-box"><span class="pv-tag">مثال</span><div class="pr-top"><span>سعر المتدرب</span><b class="pr-sum" data-sum>950 ريالًا</b><span data-out="vat" hidden></span><span data-out="goal" hidden></span><span class="warn" data-out="wrong" role="status" hidden></span></div><div class="pr-live"><div class="seats" aria-hidden="true"></div><p class="pr-even" data-out="even" role="status">المقعد 13 يغطي التكلفة، وما بعده ربح.</p><span class="hint" data-out="scale" hidden></span><div><label class="rng"><span>جرّب سعرًا آخر</span><input type="range" min="470" max="1900" step="10" value="950" data-try></label><button type="button" class="txt-btn" data-back hidden>ارجع إلى السعر المحسوب</button></div><ul class="pr-cases"><li data-case><span>نصف العدد</span><small></small><b></b></li><li data-case><span>العدد المتوقع</span><small></small><b></b></li><li data-case><span>زيادة الربع</span><small></small><b></b></li></ul></div></div><div class="ed-do"><p class="pr-stick" aria-hidden="true"><span>سعر المتدرب</span><b data-sum>950 ريالًا</b></p><button type="button" class="btn btn-primary" data-copy>انسخ النتيجة</button></div><p class="hint">نتيجة تقديرية للتخطيط، ولا تشمل الزكاة أو ضريبة الدخل.</p><p class="hint ed-say" role="status"></p><noscript><p class="warn">تحتاج هذه الأداة إلى تفعيل JavaScript في المتصفح.</p></noscript></div></div></div></div></section><section class="pg-sec"><div class="wrap"><div class="pg-head center"><h2 class="headline">كيف تحدد سعر دورة تدريبية؟</h2><p class="lede">اجمع التكاليف الثابتة والربح الذي تريده، واقسمها على عدد المتدربين المتوقع. ثم أضف تكلفة المتدرب الواحد ورسوم الدفع.</p></div><ol class="seq"><li style="--v:0.333"><b>اجمع</b><p>تكاليف 10,500 ريال، وربح 6,000 ريال، والمجموع 16,500 ريال.</p></li><li style="--v:0.667"><b>اقسم وأضف</b><p>على 20 متدربًا، ثم أضف 100 ريال لكل متدرب. الناتج 925 ريالًا.</p></li><li style="--v:1.000"><b>احسب الرسوم</b><p>مع رسوم 2.5% والتقريب إلى أقرب عشرة أعلى، السعر 950 ريالًا.</p></li></ol></div></section><section class="pg-sec band"><div class="wrap"><div class="pg-head center"><h2 class="headline">أخطاء تأكل الربح.</h2></div><div class="bento"><article class="bn bn-big"><div class="bn-copy"><h3>نسيان أجر وقتك</h3><p>التحضير والتقديم والمتابعة ساعات عمل، فاحسبها.</p></div></article><article class="bn bn-big is-inverted"><div class="bn-copy"><h3>خصم بلا حساب</h3><p>خصم 20% على سعر 950 يرفع نقطة التعادل من 13 متدربًا إلى 17.</p></div></article><article class="bn bn-big"><div class="bn-copy"><h3>التسعير على قاعة ممتلئة</h3><p>جرّب نصف العدد قبل أن تعلن السعر.</p></div></article><article class="bn bn-big"><div class="bn-copy"><h3>سعر دون توضيح الضريبة</h3><p>اكتب للمتدرب المبلغ الذي سيدفعه فعلًا.</p></div></article></div></div></section><section class="pg-sec"><div class="wrap"><div class="row2"><div class="row2-copy"><h2 class="headline" style="font-size:var(--t-statement)">وحين يبدأ البيع؟</h2><p>لا تأخذ زامن نسبة من مبيعاتك. أنشئ كوبونًا بعدد مرات وتاريخ انتهاء، ودع المتدرب يقسّط عبر تابي أو تمارا أو جيل باي.</p><a class="link-arrow" href="zamn-pay.html">شاهد زامن باي <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="row2-art"><div class="panel"><div class="plate cpn" role="img" aria-label="مثال لكوبون خصم في زامن"><span>كوبون</span><b dir="ltr">EARLY10</b><p>خصم 10% لأول 20 متدربًا</p></div><ul class="lgs "><li><img src="assets/logos/color/tabby.webp" width="40" height="40" alt="تابي" loading="lazy" decoding="async"></li><li><img src="assets/logos/color/tamara.webp" width="40" height="40" alt="تمارا" loading="lazy" decoding="async"></li><li><img src="assets/logos/color/jeel.webp" width="40" height="40" alt="جيل باي" loading="lazy" decoding="async"></li></ul></div></div></div></div></section>
 <section class="faq" aria-labelledby="faq-title"><div class="wrap faq-grid"><h2 id="faq-title" class="headline">أسئلة عن التسعير.</h2><div class="faq-list"><details><summary>ما نقطة التعادل؟</summary><p>عدد المتدربين الذي يغطي التكاليف دون ربح أو خسارة. إذا كانت 13 متدربًا، فكل متدرب بعدهم يضيف إلى ربحك.</p></details><details><summary>كيف أسعّر دورة مسجّلة؟</summary><p>اختر «مسجّل»، واكتب عدد المبيعات الذي تتوقعه خلال سنة. تكلفة التصوير ثابتة، فكل عملية بيع بعد التعادل تضيف إلى ربحك.</p></details><details><summary>هل أضيف ضريبة القيمة المضافة؟</summary><p>إذا كانت جهتك مسجّلة فيها. وإن لم تكن متأكدًا، فراجع <a href="https://zatca.gov.sa/ar/RulesRegulations/VAT/Pages/default.aspx" rel="noopener">هيئة الزكاة والضريبة والجمارك</a> أو محاسبك.</p></details><details><summary>هل السعر المحسوب مناسب للسوق؟</summary><p>الحاسبة تعطيك السعر الذي يحقق هدفك. قارنه بدورات مشابهة، وإن كان مرتفعًا فراجع التكاليف أو العدد. واقرأ <a href="https://zamn.app/blog/%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AF%D9%88%D8%B1%D8%A9-%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9">خطوات إعداد دورة تدريبية</a>.</p></details><details><summary>هل تُحفظ أرقامي؟</summary><p>لا. تُحسب في متصفحك، وتختفي عند إغلاق الصفحة.</p></details></div></div></section>
-<section class="rel" aria-labelledby="rel-title"><div class="wrap"><h2 id="rel-title">صفحات مرتبطة</h2><ul><li><a href="course-plan.html"><b>مخطط الدورة</b><span>أهداف وجدول محسوب بالدقيقة</span></a></li><li><a href="zamn-pay.html"><b>زامن باي</b><span>وسائل الدفع والتقسيط والاشتراكات</span></a></li><li><a href="use-trainers.html"><b>المدرّبون وصنّاع المحتوى</b><span>دورات وجلسات ومنتجات باسمك</span></a></li></ul></div></section>
+<section class="rel" aria-labelledby="rel-title"><div class="wrap"><h2 id="rel-title">صفحات مرتبطة</h2><ul><li><a href="course-plan.html"><b>مخطط الدورة</b><span>أهداف وجدول محسوب بالدقيقة</span></a></li><li><a href="zamn-pay.html"><b>زامن باي</b><span>وسائل الدفع والتقسيط والاشتراكات</span></a></li><li><a href="use-trainers.html"><b>المدرّبون</b><span>دورات وواجبات وشهادات باسمك</span></a></li></ul></div></section>
 <section class="final" aria-labelledby="final-title"><div class="wrap center"><h2 id="final-title" class="display">السعر جاهز. ابدأ البيع.</h2><p class="lede">14 يومًا بكل الميزات.</p><div class="cta-row center"><a class="btn btn-primary" href="https://web.zamn.app/signup" rel="noopener">ابدأ تجربتك المجانية</a><a class="link-arrow" href="demo.html">احجز عرضًا توضيحيًا <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1.5 1.8 6 6 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></section>
   </main>
 
@@ -236,6 +254,7 @@
           <a href="page-builder.html">مصمّم المواقع</a>
           <a href="blogs-and-articles.html">المدونة والمقالات</a>
           <a href="connecting-with-marketing-platforms.html">أدوات التسويق</a>
+          <a href="learning-analytics.html">تحليلات التعلّم</a>
           <a href="cloud-storage.html">التخزين السحابي</a>
           <a href="integrations.html">التكاملات</a>
           <a href="features.html">كل الميزات</a>
@@ -243,7 +262,8 @@
         <nav aria-label="حسب نشاطك">
           <p class="foot-title">حسب نشاطك</p>
           <a href="use-training-centers.html">مراكز ومعاهد التدريب</a>
-          <a href="use-trainers.html">المدرّبون وصنّاع المحتوى</a>
+          <a href="use-trainers.html">المدرّبون</a>
+          <a href="use-creators.html">صنّاع المحتوى</a>
           <a href="use-consultants.html">المستشارون والكوتشز</a>
           <a href="use-companies.html">الشركات</a>
           <a href="use-associations.html">الجهات غير الربحية</a>
@@ -292,8 +312,8 @@
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
   </a>
 
-  <script src="assets/js/solution.js?v=75ddc43f" defer></script>
-  <script src="assets/js/pages.js?v=9c18c5fe" defer></script>
+  <script src="assets/js/solution.js?v=e8064185" defer></script>
+  <script src="assets/js/pages.js?v=b2bd8cb9" defer></script>
   <script src="assets/js/pricing-tool.js?v=f9e1d452" defer></script>
 </body>
 </html>

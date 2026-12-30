@@ -69,7 +69,7 @@ Kajabi قوية في التسويق، وسعرها يعكس ذلك. هذه ال�
 
 - [أدوات التسويق: بكسل وكوبونات وتسويق بالعمولة](https://zamn.app/connecting-with-marketing-platforms.md)
 - [زامن وTeachable: الرسوم ودول الدفع والميزات](https://zamn.app/vs-teachable.md)
-- [المدرّبون وصنّاع المحتوى: دورات وجلسات ومنتجات باسمك](https://zamn.app/use-trainers.md)
+- [المدرّبون: دورات وواجبات وشهادات باسمك](https://zamn.app/use-trainers.md)
 
 ## احكم بنفسك في 14 يومًا.
 

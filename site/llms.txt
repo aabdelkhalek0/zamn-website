@@ -1,6 +1,6 @@
 # زامن (Zamn)
 
-> زامن منصة سعودية تنشئ بها موقعًا باسمك لبيع الدورات والاستشارات والمنتجات الرقمية وإدارة الفصول المباشرة، دون برمجة. وهي علامة تابعة لشركة عتاد الرقمية في الرياض منذ 2020.
+> زامن منصة عربية تنشئ بها موقعًا باسمك لبيع الدورات والاستشارات والمنتجات الرقمية وإدارة الفصول المباشرة، دون برمجة. وهي علامة تابعة لشركة عتاد الرقمية في الرياض منذ 2020.
 
 Zamn is a Saudi no-code platform for selling courses, consultations and digital products and running live classes on your own domain. It is a brand of Etad Digital, Riyadh, since 2020. The site is in Arabic.
 
@@ -39,6 +39,7 @@ Zamn is a Saudi no-code platform for selling courses, consultations and digital 
 - [الدورات القصيرة](https://zamn.app/online-training.md): دورات مسجّلة تنشرها وتبيعها
 - [الفصول الافتراضية](https://zamn.app/virtual-classroom.md): لقاءات مباشرة من المتصفح بسبورة وتسجيل
 - [الدروس الخصوصية](https://zamn.app/private-lessons.md): حصص فردية بالحجز والمتابعة
+- [تحليلات التعلّم](https://zamn.app/learning-analytics.md): تقدّم كل متدرب وحضوره واختباراته
 - [ترخيص المركز الوطني](https://zamn.app/nelc.md): خطوات الترخيص وقائمة الجاهزية والباقات
 
 ## البيع والخدمات
@@ -60,11 +61,12 @@ Zamn is a Saudi no-code platform for selling courses, consultations and digital 
 
 ## حالات الاستخدام
 
-- [حالات الاستخدام](https://zamn.app/use-cases.md): أمثلة لخمسة أنواع من الأنشطة
+- [حالات الاستخدام](https://zamn.app/use-cases.md): أمثلة لستة أنواع من الأنشطة
 - [مراكز ومعاهد التدريب](https://zamn.app/use-training-centers.md): برامج ومدرّبون وترخيص
-- [المدرّبون وصنّاع المحتوى](https://zamn.app/use-trainers.md): دورات وجلسات ومنتجات باسمك
-- [المستشارون والكوتشز](https://zamn.app/use-consultants.md): مواعيد مدفوعة وباقات متابعة
-- [الشركات وتدريب الموظفين](https://zamn.app/use-companies.md): تأهيل وتدريب ومتابعة إنجاز
+- [المدرّبون](https://zamn.app/use-trainers.md): دورات وواجبات وشهادات باسمك
+- [صنّاع المحتوى](https://zamn.app/use-creators.md): منتجات واشتراكات ومجتمع لمتابعيك
+- [المستشارون والكوتشز](https://zamn.app/use-consultants.md): مواعيد مدفوعة ومتابعة شهرية
+- [الشركات](https://zamn.app/use-companies.md): بيع التدريب وتأهيل الموظفين
 - [الجمعيات والجهات غير الربحية](https://zamn.app/use-associations.md): برامج مجانية وموافقة على الطلبات
 
 ## المقارنات

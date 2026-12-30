@@ -22,6 +22,7 @@ ABOUT = {
     'e-learning-management': ('الدبلومات والبرامج الطويلة', 'مقررات ومجموعات وفصول دراسية'),
     'online-training': ('الدورات القصيرة', 'دورات مسجّلة تنشرها وتبيعها'),
     'virtual-classroom': ('الفصول الافتراضية', 'لقاءات مباشرة من المتصفح بسبورة وتسجيل'),
+    'learning-analytics': ('تحليلات التعلّم', 'تقدّم كل متدرب وحضوره واختباراته'),
     'private-lessons': ('الدروس الخصوصية', 'حصص فردية بالحجز والمتابعة'),
     'nelc': ('ترخيص المركز الوطني', 'خطوات الترخيص وقائمة الجاهزية والباقات'),
     'reservations-and-appointments': ('الحجوزات والاستشارات', 'مواعيد مدفوعة وتذكير تلقائي'),
@@ -36,11 +37,12 @@ ABOUT = {
     'integrations': ('التكاملات', 'التطبيقات التي تعمل مع منصتك'),
     'features': ('كل الميزات', 'ابحث عن أي ميزة واعرف خطتها'),
     'launch-your-platform': ('أطلق منصتك', 'ثلاث خطوات من الاسم إلى أول دورة'),
-    'use-cases': ('حالات الاستخدام', 'أمثلة لخمسة أنواع من الأنشطة'),
+    'use-cases': ('حالات الاستخدام', 'أمثلة لستة أنواع من الأنشطة'),
     'use-training-centers': ('مراكز ومعاهد التدريب', 'برامج ومدرّبون وترخيص'),
-    'use-trainers': ('المدرّبون وصنّاع المحتوى', 'دورات وجلسات ومنتجات باسمك'),
-    'use-consultants': ('المستشارون والكوتشز', 'مواعيد مدفوعة وباقات متابعة'),
-    'use-companies': ('الشركات وتدريب الموظفين', 'تأهيل وتدريب ومتابعة إنجاز'),
+    'use-trainers': ('المدرّبون', 'دورات وواجبات وشهادات باسمك'),
+    'use-creators': ('صنّاع المحتوى', 'منتجات واشتراكات ومجتمع لمتابعيك'),
+    'use-consultants': ('المستشارون والكوتشز', 'مواعيد مدفوعة ومتابعة شهرية'),
+    'use-companies': ('الشركات', 'بيع التدريب وتأهيل الموظفين'),
     'use-associations': ('الجمعيات والجهات غير الربحية', 'برامج مجانية وموافقة على الطلبات'),
     'compare': ('المقارنات', 'متى تختار زامن ومتى تختار البديل'),
     'vs-teachable': ('زامن وTeachable', 'الرسوم ودول الدفع والميزات'),
@@ -68,13 +70,14 @@ ABOUT = {
 
 RELATED = {
     'move-to-zamn': 'launch-your-platform page-builder pricing', 'security': 'zamn-pay nelc cloud-storage', 'contact': 'about pricing blog',
-    'virtual-classroom': 'online-training vs-zoom attendance-sheet', 'e-learning-management': 'nelc virtual-classroom use-training-centers',
+    'virtual-classroom': 'online-training vs-zoom attendance-sheet', 'e-learning-management': 'nelc learning-analytics use-training-centers',
+    'learning-analytics': 'use-training-centers use-companies virtual-classroom',
     'online-training': 'digital-products communities course-certificate', 'private-lessons': 'reservations-and-appointments virtual-classroom use-consultants',
-    'reservations-and-appointments': 'private-lessons use-consultants zamn-pay', 'digital-products': 'online-training cloud-storage connecting-with-marketing-platforms',
-    'zamn-pay': 'digital-products security vs-teachable', 'communities': 'online-training use-trainers vs-separate-tools',
+    'reservations-and-appointments': 'private-lessons use-consultants zamn-pay', 'digital-products': 'online-training use-creators connecting-with-marketing-platforms',
+    'zamn-pay': 'digital-products security vs-teachable', 'communities': 'online-training use-creators vs-separate-tools',
     'nelc': 'e-learning-management use-training-centers story-permanent-solutions', 'ai': 'online-training blogs-and-articles vs-ai-coding',
     'page-builder': 'launch-your-platform blogs-and-articles vs-custom-development', 'blogs-and-articles': 'page-builder connecting-with-marketing-platforms blog',
-    'connecting-with-marketing-platforms': 'digital-products integrations vs-kajabi', 'cloud-storage': 'digital-products online-training features',
+    'connecting-with-marketing-platforms': 'digital-products use-creators vs-kajabi', 'cloud-storage': 'digital-products online-training features',
     'integrations': 'connecting-with-marketing-platforms zamn-pay vs-separate-tools', 'features': 'integrations cloud-storage compare',
     'launch-your-platform': 'page-builder zamn-pay move-to-zamn', 'use-cases': 'educational-platforms customers use-associations',
     'compare': 'features customers launch-your-platform', 'vs-teachable': 'zamn-pay vs-kajabi use-trainers', 'vs-kajabi': 'connecting-with-marketing-platforms vs-teachable use-trainers',
@@ -91,10 +94,10 @@ RELATED = {
 
 SECTIONS = [
     ('الأساسيات', 'index pricing features move-to-zamn security about demo contact'),
-    ('التعليم والتدريب', 'educational-platforms e-learning-management online-training virtual-classroom private-lessons nelc'),
+    ('التعليم والتدريب', 'educational-platforms e-learning-management online-training virtual-classroom private-lessons learning-analytics nelc'),
     ('البيع والخدمات', 'reservations-and-appointments digital-products communities zamn-pay'),
     ('الأدوات', 'ai page-builder blogs-and-articles connecting-with-marketing-platforms cloud-storage integrations launch-your-platform'),
-    ('حالات الاستخدام', 'use-cases use-training-centers use-trainers use-consultants use-companies use-associations'),
+    ('حالات الاستخدام', 'use-cases use-training-centers use-trainers use-creators use-consultants use-companies use-associations'),
     ('المقارنات', 'compare vs-teachable vs-kajabi vs-moodle vs-zoom vs-custom-development vs-separate-tools vs-ai-coding'),
     ('أدوات مجانية', 'free-tools training-needs-assessment course-plan course-pricing-calculator attendance-sheet course-evaluation-form course-certificate'),
     ('قصص وأدلة', 'customers story-permanent-solutions blog'),
@@ -103,7 +106,7 @@ SECTIONS = [
 
 INTRO = '''# زامن (Zamn)
 
-> زامن منصة سعودية تنشئ بها موقعًا باسمك لبيع الدورات والاستشارات والمنتجات الرقمية وإدارة الفصول المباشرة، دون برمجة. وهي علامة تابعة لشركة عتاد الرقمية في الرياض منذ 2020.
+> زامن منصة عربية تنشئ بها موقعًا باسمك لبيع الدورات والاستشارات والمنتجات الرقمية وإدارة الفصول المباشرة، دون برمجة. وهي علامة تابعة لشركة عتاد الرقمية في الرياض منذ 2020.
 
 Zamn is a Saudi no-code platform for selling courses, consultations and digital products and running live classes on your own domain. It is a brand of Etad Digital, Riyadh, since 2020. The site is in Arabic.
 

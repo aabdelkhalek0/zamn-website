@@ -40,8 +40,8 @@
 ## حالات أخرى.
 
 - [مراكز ومعاهد التدريب: برامج ومدرّبون وترخيص](https://zamn.app/use-training-centers.md)
-- [المدرّبون وصنّاع المحتوى: دورات وجلسات ومنتجات باسمك](https://zamn.app/use-trainers.md)
-- [المستشارون والكوتشز: مواعيد مدفوعة وباقات متابعة](https://zamn.app/use-consultants.md)
+- [المدرّبون: دوراتك وواجباتك وشهاداتك باسمك](https://zamn.app/use-trainers.md)
+- [صنّاع المحتوى: منتجات واشتراكات ومجتمع باسمك](https://zamn.app/use-creators.md)
 
 ## أسئلة قبل البدء.
 
