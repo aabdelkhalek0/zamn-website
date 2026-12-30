@@ -541,9 +541,3 @@
   .ai-draft .ai-map li { padding: 12px 14px; gap: 10px; }
   .ai-draft .blks { display: none; }
 }
-.case-grid.is-one { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 861px) {
-  .is-one .case-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 28px clamp(32px, 5vw, 80px); }
-  .is-one .case-btn { justify-self: start; }
-  .is-one .case-viz { grid-column: 2; grid-row: 1 / 3; margin-block: auto; }
-}
