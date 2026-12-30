@@ -228,6 +228,7 @@ ol, ul { padding: 0; list-style: none; }
 .mega .is-cards a:hover { background: var(--mist); }
 .mega small { font-size: var(--t-small); font-weight: 400; color: var(--ink-2); }
 .mega a[aria-current], .mobile-menu a[aria-current] { color: var(--link); }
+.mega-col small { display: block; margin-block: 0 6px; }
 .mega-col { display: flex; flex-direction: column; gap: 4px; }
 .mega-title { font-size: .8125rem; color: var(--ink-2); margin-block-end: 8px; }
 .mega a, .mobile-menu a { font-size: var(--t-body); font-weight: 500; padding-block: 4px; color: var(--ink); }

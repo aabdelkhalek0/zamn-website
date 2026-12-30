@@ -3,6 +3,7 @@ from pathlib import Path
 
 from features import GROUPS, NEWS
 from kit import *  # noqa: F401,F403
+from pages_people import shot
 
 PAGES = []
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +47,7 @@ PB = ('<div class="pb" data-w="builder"><div class="pb-side"><p class="pb-t">أ�
 add('page-builder', 'مصمّم المواقع', 'مصمّم المواقع بالسحب والإفلات | صفحات لدوراتك من زامن',
     'صمّم موقع أكاديميتك بالسحب والإفلات: أقسام جاهزة، ومعاينة على كل جهاز، وتحسين لمحركات البحث، ونطاقك الخاص. جرّب زامن 14 يومًا مجانًا.',
     hero('رتّبها كما تتخيّلها.', 'هذا مصمّم مصغّر يعمل الآن. أضف قسمًا، وغيّر الترتيب واللون، وشاهد الجوال.', PB, tool=True)
+    + rows(row2('أقسام مرسومة، تنتظر كلامك.', 'اختر القسم من صورته، ثم ضع نصك وصورتك. ولكل قسم أكثر من شكل.', shot('v5-sections', 812, 644, 'نافذة إضافة قسم في مصمّم زامن: قوالب جاهزة تختار منها بالصورة', phone=(404, 522))), band=True)
     + sec('كل ما تحتاجه الصفحة الجيدة.', '', bento(
         bn('ابدأ من قالب', 'صفحة هبوط أو تعريف أو بيع، وعدّل عليها.', 'bn-big'), bn('حفظ تلقائي', 'أغلق المتصفح وارجع لتجد عملك.', 'bn-big tinted'),
         bn('جاهز لمحركات البحث', 'عنوان ووصف ورابط لكل صفحة، وبيانات Schema.', 'bn-big is-inverted', cta(btn('جرّب معاينة جوجل', 'blogs-and-articles.html#preview', 'tonal'), center=False)),
@@ -88,8 +90,9 @@ add('connecting-with-marketing-platforms', 'أدوات التسويق', 'أدو�
     hero('من أين جاء هذا المشترك؟', 'اربط قنواتك مرة، وتتبّع كل عملية بيع حتى الإعلان الذي بدأت منه.', FLOW, split=True)
     + sec('لكل قناة طريق، ولكل طريق قياس.', '', WAYS)
     + rows(row2('بريد يصل في وقته.', 'اربط MailerLite وابنِ سلسلة رسائل تعمل وحدها، من قوالب جاهزة.', '<ol class="mails">' + ''.join(f'<li><small>{d}</small><span>{t}</span></li>' for d, t in [('فورًا', 'أهلًا بك، هذا درسك المجاني'), ('بعد يومين', 'كيف طبّقت سارة ما تعلّمته'), ('بعد 5 أيام', 'خصم ينتهي الخميس على الدورة كاملة')]) + '</ol>', ['جدولة الإرسال حسب وقت جمهورك', 'رسالة لمن ترك السلة قبل الدفع'], more=logos('mailerlite')), band=True)
-    + sec('أدوات البيع داخل منصتك.', '', bento(
-        bn('أكواد خصم', 'لكل حملة كود، فتعرف أثرها.', 'bn-big', '<div class="opts"><span class="pill hot" dir="ltr">SNAP15</span><span class="pill hot" dir="ltr">EMAIL20</span></div>'), bn('التسويق بالعمولة', 'امنح شركاءك روابط خاصة ونسبة من كل بيع.', 'bn-big is-inverted'),
+    + rows(row2('لكل حملة كود، فتعرف أثرها.', 'خصم بنسبة أو مبلغ، بعدد مرات وتاريخ انتهاء. وترى كم مرة استُخدم كل كود.', shot('v3-coupons-phone', 510, 538, 'أكواد خصم في زامن مع قيمة كل كود وعدد مرات استخدامه')),
+           row2('شركاؤك يبيعون معك.', 'لكل مسوّق رمز إحالة، وترى الزيارات والمبيعات التي جاءت منه وعمولته.', shot('v3-referrals-phone', 580, 276, 'أرقام الإحالات في زامن'), flip=True))
+    + sec('وتصل إلى أدواتك الأخرى.', '', bento(
         bn('إدارة علامات جوجل', 'كل أكواد التتبع في مكان واحد دون تعديل الموقع.', 'bn-big tinted', logos('googletagmanager', 'googleanalytics')), bn('CRM مع HubSpot', 'بيانات المهتمين تصل إلى فريق المبيعات.', 'bn-big', logos('hubspot'))))
     + '<div class="wrap">' + cta(btn('شاهد كل التكاملات', 'integrations.html', 'tonal')) + '</div>',
     ('أسئلة عن التسويق.', [('هل أحتاج إلى مبرمج لإضافة البكسل؟', 'لا. تضع معرّف الحساب في الإعدادات، أو تضيف كل الأكواد عبر Google Tag Manager.'),
@@ -102,7 +105,7 @@ TANK = ('<div class="duo panel" data-w="storage"><div style="display:flex;flex-d
         + '<p class="fineprint">تقدير منّا: ساعة الفيديو 0.7 جيجا، والصوت 60 ميجا، والعرض 20 ميجا، وملف PDF خمسة ميجا. تختلف حسب الجودة.</p></div><div class="tank" aria-live="polite"><div><span class="big" data-gb>8.3</span> جيجا</div><p style="font-weight:700">المساحة التي تحتاج إليها</p></div></div>')
 add('cloud-storage', 'التخزين السحابي', 'التخزين السحابي لملفات الدورات | زامن',
     'احفظ ملفات دوراتك وفريقك في مكان واحد مشفّر، وشاركها برابط، ووسّع المساحة عند الحاجة. احسب المساحة التي تكفيك وجرّب زامن 14 يومًا مجانًا.',
-    hero('كم مساحة تكفي دوراتك؟', 'حرّك الأرقام لتعرف المساحة التي تحتاج إليها قبل أن تشترك.', TANK, tool=True)
+    hero('كم مساحة تكفي دوراتك؟', 'مساحة إضافية فوق خطتك، ترقّيها عندما تحتاجها. حرّك الأرقام لتعرف ما يكفيك.', TANK, tool=True)
     + rows(row2('الملف مع الدورة، لا في بريد قديم.', 'فيديو الدرس وعرضه وواجبه في مكان واحد، يصل إليها فريقك من أي جهاز.', '<div class="panel"><div class="groups"><ul>' + ''.join(f'<li style="background:var(--card)"><span>{a}</span><i>{b}</i></li>' for a, b in [('الوحدة الأولى، فيديو', '640 ميجا'), ('عرض اللقاء المباشر', '18 ميجا'), ('نموذج الواجب', '2 ميجا')]) + '</ul></div></div>', ['مشاركة برابط مع من تختار', 'تعديل مشترك على الملف نفسه', 'ملفات مشفّرة']), band=True),
     ('أسئلة عن التخزين.', [('ماذا لو امتلأت المساحة؟', 'تضيف مساحة باشتراك شهري أو سنوي، والسنوي أوفر.'),
                            ('هل أستطيع استضافة الفيديو خارج زامن؟', 'نعم. ضمّن مقاطع YouTube وملفات Google Drive داخل الدروس، فلا تُحسب من مساحتك.')]),
@@ -122,9 +125,15 @@ GRID = ('<div data-w="filter"><div class="finder"><label class="fld"><span class
         '<div class="opts" role="group" aria-label="نوع التكامل" data-set="f"><button type="button" value="*" aria-pressed="true">الكل</button>' + ''.join(f'<button type="button" value="{k}" aria-pressed="false">{t}</button>' for k, t, _ in APPS)
         + '</div><p class="count" aria-live="polite" data-tpl="النتائج: # من التكاملات" data-none="لا نتيجة بهذا الاسم. اسألنا عبر واتساب، فقد يصل إليه Zapier أو Make."></p></div><div class="grid-apps">'
         + ''.join(f'<article class="app" data-f="{k}">{logo(i)}<b>{n}</b><p>{d}</p>{"<span class=sr-only>زووم</span>" if n == "Zoom" else ""}</article>' for k, _, xs in APPS for n, d, i in xs) + '</div></div>')
+FAN = ('<div class="fan"><div class="fan-sale is-inverted"><small>عملية شراء جديدة</small><b>أساسيات التسويق</b><span>ريم عبدالله، 299 ر.س</span></div><ul>'
+       + ''.join(f'<li>{mark(i, n)}<b>{n}</b><span>{d}</span></li>' for i, n, d in [('meta', 'Meta Pixel', 'يحسب الشراء لإعلانك'), ('googlesheets', 'Google Sheets', 'يضيف ريم إلى جدول المتدربين'), ('mailerlite', 'MailerLite', 'يضمّها إلى قائمة رسائلك'), ('webhooks', 'Webhooks', 'يبلّغ نظام جهتك بالدفع'), ('zapier', 'Zapier', 'يرسل تنبيهًا إلى فريقك')]) + '</ul></div>')
+HOW = trio([('مفتاح تنسخه مرة', '<p>تنسخ مفتاح الربط من حسابك هناك، وتضعه في إعدادات زامن.</p>' + logos('zoom', 'calendly', 'mailerlite', cls='is-small')), ('معرّف للتتبع', '<p>رقم حساب الإعلانات أو التحليل، وتبدأ القياس.</p>' + logos('meta', 'googletagmanager', 'googleanalytics', cls='is-small')),
+            ('تضمين في الدرس', '<p>تلصق الرابط فيظهر المحتوى بين دروسك.</p>' + logos('youtube', 'genially', 'googledrive', cls='is-small')), ('للمطوّرين', '<p>إشعار عند الدفع أو طالب جديد أو تسليم أو تذكرة، ومعه API.</p>' + logos('webhooks', 'api', cls='is-small'))]).replace('class="trio"', 'class="trio is-four"')
 add('integrations', 'التكاملات', f'تكاملات زامن | {total} تطبيقًا للدفع والتسويق والذكاء الاصطناعي',
     'اربط منصتك مع مدى وApple Pay وتابي وZoom وChatGPT وGemini وZapier وغيرها. ابحث عن التطبيق الذي تستخدمه في قائمة تكاملات زامن.',
     hero('أدواتك التي تعرفها، موصولة.', 'ابحث عن التطبيق الذي تستخدمه، أو تصفّح حسب المهمة.', GRID, tool=True)
+    + sec('عملية شراء واحدة. كل أدواتك تعرف.', 'اشترت ريم دورة التسويق. هذا ما يصل بعدها، دون أن تنسخ شيئًا بيدك.', FAN, band=True)
+    + sec('كيف يتم الربط؟', 'أربع طرق، ومعظمها لا يحتاج إلى مبرمج.', HOW)
     + rows(row2('لم تجد تطبيقك؟ صِله بنفسك.', 'عندما يشتري متدرب، يصل الإشعار إلى الأداة التي تريدها: جدول أو CRM أو رسالة لفريقك.', '<div class="panel"><ol class="flow" style="--n:3"><li><b>شراء جديد</b><p>في منصتك</p></li><li><b>Zapier أو Make</b><p>يستلم الحدث</p>' + logos('zapier', 'make', 'n8n', cls='is-small') + '</li><li><b>أداتك</b><p>تنفّذ الخطوة</p></li></ol></div>', ['Zapier وMake وn8n دون برمجة', 'API وWebhooks لفريقك التقني']), band=True)
     + sec('وتصل إلى هذه عبر Zapier.', 'أمثلة تعمل وحدها بعد كل عملية شراء.', '<div class="grid-apps">' + ''.join(f'<article class="app">{logo(i)}<b>{n}</b><p>{d}</p></article>' for n, d, i in VIA) + '</div>'),
     ('أسئلة عن التكاملات.', [('هل التكاملات ضمن الاشتراك؟', 'معظمها ضمن الاشتراك، والربط مع المركز الوطني باقة منفصلة. تجد القائمة الكاملة في <a href="pricing.html">صفحة الأسعار</a>.'),

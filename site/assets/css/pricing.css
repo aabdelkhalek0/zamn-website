@@ -333,3 +333,17 @@ html:not(.js) .panel > h2.sr-only {
   :root:not([data-theme="light"]) .plan.is-featured { background: #232326; box-shadow: 0 0 0 2px #2997ff; }
 }
 :root[data-theme="dark"] .plan.is-featured { background: #232326; box-shadow: 0 0 0 2px #2997ff; }
+
+/* ---------- Worked example for individuals ---------- */
+.worked { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 40px; align-items: center; margin-block-start: 28px; padding: clamp(24px, 3vw, 40px); border-radius: var(--r-card); background: var(--card); }
+.worked h3 { font-size: 1.5rem; line-height: 1.4; }
+.worked-t p, .worked-n, .worked small { color: var(--ink-2); }
+.worked-sum { display: flex; align-items: center; gap: clamp(10px, 1.6vw, 22px); }
+.worked-sum span { display: grid; text-align: center; }
+.worked-sum b { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); white-space: nowrap; }
+.worked-sum .is-total b { color: var(--link); font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.5rem); }
+.worked-sum i { font-style: normal; font-size: 1.5rem; color: var(--ink-2); }
+.worked-n { grid-column: 1 / -1; }
+.worked-n a { color: var(--link); }
+@media (max-width: 860px) { .worked { grid-template-columns: minmax(0, 1fr); } .worked-sum { justify-content: space-between; } }
+@media (max-width: 480px) { .worked-sum { gap: 6px; } .worked-sum b { font-size: 1.0625rem; } .worked-sum .is-total b { font-size: 1.375rem; } .worked-sum i { font-size: 1.125rem; } }

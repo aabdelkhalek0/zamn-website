@@ -103,6 +103,46 @@
   };
   pinned.addEventListener('change', resetJourney);
 
+  /* ---------- Try a question: the visitor answers and sees what a student sees ---------- */
+  const quiz = $('[data-quiz]');
+  if (quiz) {
+    const panel = $('.quiz-out', quiz);
+    const out = (k) => $(`[data-out="${k}"]`, quiz);
+    const msg = $('.quiz-msg', quiz);
+    const button = $('button', quiz);
+    const note = out('note').textContent;
+    const text = (input) => input.nextElementSibling.textContent;
+    const right = text($('[data-ok]', quiz));
+    const reset = () => {
+      panel.classList.add('is-wait');
+      panel.classList.remove('is-new');
+      out('state').textContent = 'بانتظار إجابتك';
+      out('state').classList.remove('is-no');
+      ['mine', 'hint', 'right', 'note'].forEach((k) => { out(k).textContent = ''; });
+      out('next').textContent = 'مقفل';
+      button.textContent = 'أرسل إجابتك';
+    };
+    reset();
+    quiz.addEventListener('change', () => { msg.textContent = ''; if (!panel.classList.contains('is-wait')) reset(); });
+    button.addEventListener('click', () => {
+      const pick = $('input:checked', quiz);
+      if (pick && !panel.classList.contains('is-wait')) { pick.checked = false; reset(); $('input', quiz).focus(); return; }
+      if (!pick) { msg.textContent = 'اختر إجابة أولًا.'; $('input', quiz).focus(); return; }
+      const ok = pick.hasAttribute('data-ok');
+      out('state').textContent = ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة';
+      out('state').classList.toggle('is-no', !ok);
+      out('mine').textContent = text(pick);
+      out('hint').textContent = pick.dataset.hint;
+      out('right').textContent = right;
+      out('note').textContent = note;
+      out('next').textContent = 'فُتح لك';
+      panel.classList.remove('is-wait');
+      panel.classList.add('is-new');
+      button.textContent = 'جرّب إجابة أخرى';
+      if (innerWidth < 861) panel.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    });
+  }
+
   /* ---------- AI card: types its answer once, when seen ---------- */
   const aiOut = $('[data-type]');
   if (aiOut && !reduceMotion.matches && 'IntersectionObserver' in window) {
